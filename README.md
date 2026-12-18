@@ -3,7 +3,7 @@
 **Ilyas Ezzahrioui and Rania Khaoudane**  
 School of Science and Engineering, Al Akhawayn University in Ifrane, Morocco
 
-[Final six-page paper](documentation/paper/revised/cnn_paper.pdf) · [LaTeX package](documentation/paper/revised/revised_overleaf.zip) · [Submitted presentation](documentation/presentation/final_presentation.pdf) · [Documentation](documentation/README.md) · [Prediction evidence](documentation/evidence/README.md)
+[Final six-page paper](documentation/paper/revised/cnn_paper.pdf) · [LaTeX package](documentation/paper/revised/revised_overleaf.zip) · [Final presentation (PowerPoint)](documentation/presentation/final_presentation.pptx) · [Documentation](documentation/README.md) · [Prediction evidence](documentation/evidence/README.md)
 
 This university research project asks when denoising autoencoders outperform conventional tabular imputers as missingness rate, dataset characteristics and neural architecture vary.
 

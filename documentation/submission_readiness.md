@@ -1,6 +1,6 @@
 ﻿# Submission readiness
 
-> Historical snapshot. See the [cleanup report](repository_cleanup_report.md) for current file selection and final PDF verification.
+> Historical snapshot. See the [submission index](README.md) for the final paper and both presentations.
 
 The local evidence package is ready for student-led drafting. A public or instructor-facing repository package still needs a staging review. No publication was attempted.
 

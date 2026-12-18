@@ -204,3 +204,10 @@ secrets.*
 *.secrets
 *credentials*.json
 *secrets*.json
+
+# Local manuscript review and publication preparation records
+/documentation/repository_submission_audit.md
+/documentation/repository_cleanup_report.md
+/documentation/paper/paper_audit.md
+/documentation/paper/revision_log.md
+/documentation/paper/author_review_required.md
