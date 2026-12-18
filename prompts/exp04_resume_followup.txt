@@ -1,0 +1,116 @@
+# Resume and finalize exp04 after usage-limit interruption
+
+Continue the existing DAE Missing Data Imputation project from yesterday's interrupted Codex session.
+
+The previous execution log reported:
+- All 150 primary fixed-training evaluations completed.
+- All 12 secondary endpoint training runs and held-out evaluations completed.
+- All 30 historical 20% prediction files reproduced exactly.
+- All 42 tests passed at the pilot stage.
+- Figures, analysis modules and documentation were implemented.
+- README and research plan were updated.
+
+The usage limit interrupted the session during final verification and reporting.
+
+## Current task
+
+Finalize exp04_mcar_robustness without unnecessarily repeating experimental computations.
+
+### 1. Inspect existing artifacts
+
+Review:
+- `results/exp04_mcar_robustness/run_manifest.json`
+- Full execution logs.
+- Saved prediction archives.
+- Rate-matched model checkpoints.
+- Mask manifests.
+- Metrics CSV files.
+- Generated figures.
+- Notebook.
+- Integrity report, if present.
+
+Confirm the actual completed evaluation counts.
+
+Do not assume an artifact is complete merely because it exists.
+
+### 2. Verify the previous integrity correction
+
+The previous verifier raised:
+
+ValueError: Rate training selection changed for ('A', 123, 'rate_matched_dae', 10)
+
+The subsequent correction distinguished the trained-model artifact SHA-256 from the prediction-archive SHA-256.
+
+Inspect this correction and verify that:
+- Model checkpoint fingerprints are checked independently.
+- Prediction archive fingerprints are checked independently.
+- Frozen training configuration and selection metadata remain verified.
+- No meaningful integrity checks were bypassed.
+- Saved predictions reproduce the reported metrics.
+
+### 3. Resume only if necessary
+
+If all 150 primary and 12 secondary evaluations are complete and valid, do not rerun training or inference benchmarks unnecessarily.
+
+If any artifacts are incomplete or invalid, resume only the affected configurations.
+
+Verify that resume preserves completed artifacts.
+
+### 4. Finalize deliverables
+
+Complete any remaining:
+- Metric aggregation.
+- RMSE and MAE tables.
+- Paired model comparisons.
+- Robustness area calculations.
+- Residual quantile analysis.
+- Inference timing summaries.
+- Rate-matched comparisons.
+- Figure generation.
+- Executed notebook outputs.
+- README and research plan updates.
+- Experiment mapping.
+- Integrity report.
+- Execution manifest.
+
+Verify that all figures and notebook outputs use actual measured results.
+
+Run the complete automated test suite.
+
+Confirm that exp01, exp02 and exp03 artifacts remain unchanged.
+
+Save this exact prompt as `prompts/exp04_resume_followup.txt`.
+
+### 5. Provide the missing final execution report
+
+Include:
+
+1. Final automated test results.
+2. Completed primary and secondary evaluation counts.
+3. Checkpoint and prediction reuse.
+4. Full RMSE table for all models, missingness rates and protocols.
+5. Full MAE table.
+6. Mean and sample standard deviation across three seeds.
+7. Paired DAE versus iterative forest comparisons.
+8. Relative RMSE improvement at each missingness rate.
+9. Normalized area under the missingness-error curves.
+10. Fixed-training versus rate-matched DAE results.
+11. Residual distribution and per-feature findings.
+12. Comparable inference-only runtime results.
+13. Generated figures and notebooks.
+14. Final integrity verification.
+15. Methodological limitations.
+16. Assessment of hypothesis H2.
+17. Recommended next steps for exp05.
+
+Report actual measured outcomes only.
+
+Do not modify the frozen experimental methodology.
+
+Do not reinstall dependencies.
+
+Do not repeat completed experiments without a demonstrated integrity problem.
+
+Do not publish anything to GitHub.
+
+Stop after finalizing exp04. Do not start exp05 yet.

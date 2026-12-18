@@ -1,0 +1,40 @@
+{
+  "status": "completed",
+  "config_sha256": "95cfc8f2295e9a8e3decdef45d9cbbe5e8b3da74f578f9b60359a32292928b64",
+  "mode": "full",
+  "resources": {
+    "python": "3.11.9",
+    "logical_cpus": 8,
+    "physical_cpus": 4,
+    "ram_bytes": 16965230592,
+    "available_ram_bytes": 5431160832,
+    "disk_free_bytes": 40890036224,
+    "process_rss_bytes": 387293184,
+    "process_peak_working_set_bytes": 521592832
+  },
+  "workers": 4,
+  "timing": {
+    "threads": 1,
+    "working_memory_mib": 64,
+    "warmup_rows": 128,
+    "repeats": 2,
+    "boundary": "prepared masked inputs to full transform output",
+    "serial": true
+  },
+  "chronological_protocols": [
+    "A"
+  ],
+  "optional_dimensionality": "omitted to prioritize primary and chronological Protocol A",
+  "work_plan_sha256": "33e9eec52ff2c44f66373dcda6c16f1dbc03c4a21193bfadfa10ffee8d7f1de5",
+  "records_on_disk": {
+    "training": 15,
+    "fits": 36,
+    "evaluations": 180
+  },
+  "selection_sha256": "a9a739fca74167986ef35a1f33441fa3af49df98bd7da9911227508b2f3c9141",
+  "primary_trained": 12,
+  "primary_evaluations": 150,
+  "chronological_selection_sha256": "85713c7c5cfb63a4c9e1302271db45cff6f668da838fd313c9114d8c0c99f2d0",
+  "chronological_trained": 3,
+  "chronological_evaluations": 30
+}

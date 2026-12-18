@@ -1,0 +1,17 @@
+{
+  "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+  "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+  "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+  "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+  "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+  "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+  "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+  "results\\exp04_mcar_robustness\\config.json": "8d09d538201aad28ff2d51f52c4abd47ee12d11a9319c67809ca7aaf70fe8992",
+  "results\\exp04_mcar_robustness\\run_manifest.json": "5030ce8b57c3b9e2ed9bc609dd7af6326c5e2092f7581fce040bd85b99d7358c",
+  "results\\exp04_mcar_robustness\\integrity.json": "a4b546a15172c31731f33137042b1c347be90fede8427755246dea7a69eb5bcb",
+  "results\\exp04_mcar_robustness\\metrics_per_seed.csv": "80d0de6820188380340ccedaab785dad0f45fa49c3b58a6ed9f3ad389c682d1b",
+  "results\\exp05_cross_dataset\\config.json": "95cfc8f2295e9a8e3decdef45d9cbbe5e8b3da74f578f9b60359a32292928b64",
+  "results\\exp05_cross_dataset\\run_manifest.json": "7ed7e172e6836402b3fb0e7feef33bcece41cbd7b0d19633d668d63a5cee3ae8",
+  "results\\exp05_cross_dataset\\integrity.json": "3b67b543b07d96d1e7b60b69b6f4ab77efb5c1bc15839b1196b2b17f68fbc810",
+  "results\\exp05_cross_dataset\\metrics_per_seed.csv": "4b75700f5dc6713a885518903a8a0e3f890891bef8c2f4c66ad2023dad356b99"
+}

@@ -1,0 +1,10 @@
+stage,protocol,seed,hidden,mask_input,objective,activation,learning_rate,batch_size,max_epochs,dynamic_rate,source_path,settings_source,parameters,patience,dropout,weight_decay,architecture,alpha
+archived prototype,historical exploratory,split 42 only,"[30, 37, 44, 37, 30]",False,full MSE,BatchNorm + Tanh,0.001,64,50,0.2,notebooks/archive/DAE_research.ipynb,documentation/project_audit.md,,,,,,
+exp02 DAE-04,A,42,"[30, 37, 44, 37, 30]",True,full available MSE,ReLU,0.001,128,100,0.2,results/exp02_dae_architectures/validation_selection.json,results/exp02_dae_architectures/config.json,7747,10,0,0,,
+exp02 DAE-04,A,123,"[30, 37, 44, 37, 30]",True,full available MSE,ReLU,0.001,128,100,0.2,results/exp02_dae_architectures/validation_selection.json,results/exp02_dae_architectures/config.json,7747,10,0,0,,
+exp02 DAE-04,A,2026,"[30, 37, 44, 37, 30]",True,full available MSE,ReLU,0.001,128,100,0.2,results/exp02_dae_architectures/validation_selection.json,results/exp02_dae_architectures/config.json,7747,10,0,0,,
+exp02 DAE-04,B,42,"[30, 37, 44, 37, 30]",True,full available MSE,ReLU,0.001,128,100,0.2,results/exp02_dae_architectures/validation_selection.json,results/exp02_dae_architectures/config.json,7747,10,0,0,,
+exp02 DAE-04,B,123,"[30, 37, 44, 37, 30]",True,full available MSE,ReLU,0.001,128,100,0.2,results/exp02_dae_architectures/validation_selection.json,results/exp02_dae_architectures/config.json,7747,10,0,0,,
+exp02 DAE-04,B,2026,"[30, 37, 44, 37, 30]",True,full available MSE,ReLU,0.001,128,100,0.2,results/exp02_dae_architectures/validation_selection.json,results/exp02_dae_architectures/config.json,7747,10,0,0,,
+exp03 optimized,A,all,"[64, 128, 64]",True,hybrid,ReLU,0.001,128,150,0.2,results/exp03_hyperparameter_tuning/final_selection.json,,21079,15,0.1,0.001,DAE-04,0.8
+exp03 optimized,B,all,"[64, 128, 64]",True,hybrid,ReLU,0.0003,64,150,0.2,results/exp03_hyperparameter_tuning/final_selection.json,,21079,15,0,0.0001,DAE-04,0.8

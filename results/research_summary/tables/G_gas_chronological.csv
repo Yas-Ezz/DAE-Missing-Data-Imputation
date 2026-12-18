@@ -1,0 +1,21 @@
+dataset,strategy,protocol,model,requested_pct,metric,count,mean,std,phase,aggregation,source_path,source_line
+Gas Sensor,chronological,A,iterative_bayesian,20,rmse,3,1.0727395546985596,0.12589239629537863,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,2
+Gas Sensor,chronological,A,iterative_bayesian,20,mae,3,0.5506709524277262,0.004220474211576465,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,3
+Gas Sensor,chronological,A,iterative_bayesian,50,rmse,3,1.3267344183646124,0.04312623764677907,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,5
+Gas Sensor,chronological,A,iterative_bayesian,50,mae,3,0.7673225851796595,0.0012950909174179546,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,6
+Gas Sensor,chronological,A,iterative_forest,20,rmse,3,0.7094526929465063,0.19571735096874837,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,8
+Gas Sensor,chronological,A,iterative_forest,20,mae,3,0.23792079787492584,0.006340274434447226,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,9
+Gas Sensor,chronological,A,iterative_forest,50,rmse,3,0.9352384069519492,0.06780105707950554,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,11
+Gas Sensor,chronological,A,iterative_forest,50,mae,3,0.4344073885630763,0.0034183154679902714,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,12
+Gas Sensor,chronological,A,knn,20,rmse,3,0.742425844484922,0.1620598948588891,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,14
+Gas Sensor,chronological,A,knn,20,mae,3,0.2813743723121222,0.0011557606230578191,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,15
+Gas Sensor,chronological,A,knn,50,rmse,3,0.7444381479971399,0.07237185413830007,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,17
+Gas Sensor,chronological,A,knn,50,mae,3,0.28570970844415333,0.0004031468006288516,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,18
+Gas Sensor,chronological,A,mean,20,rmse,3,1.2934324952961358,0.10264143905003065,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,20
+Gas Sensor,chronological,A,mean,20,mae,3,0.822153846579992,0.004961648013616953,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,21
+Gas Sensor,chronological,A,mean,50,rmse,3,1.2915577693395932,0.043029176109819794,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,23
+Gas Sensor,chronological,A,mean,50,mae,3,0.8229369466748016,0.0008842924502170278,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,24
+Gas Sensor,chronological,A,optimized_dae,20,rmse,3,0.6939686632809874,0.17155139183995796,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,26
+Gas Sensor,chronological,A,optimized_dae,20,mae,3,0.25914713242900794,0.0022553942345462452,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,27
+Gas Sensor,chronological,A,optimized_dae,50,rmse,3,0.8136317025945331,0.07587935958004378,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,29
+Gas Sensor,chronological,A,optimized_dae,50,mae,3,0.38929631858989255,0.008967955545006408,test,seed arithmetic mean and sample SD,results/exp05_cross_dataset/metrics_summary.csv,30

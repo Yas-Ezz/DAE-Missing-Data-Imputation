@@ -1,0 +1,473 @@
+# Milestone 3D — Experiment 07: ReMasker Comparison
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+## 1. Current project status
+
+The project foundation and exp01 through exp06 are completed.
+
+Exp06 verified:
+- 56 automated tests passed.
+- 240 held-out evaluations completed.
+- 48 saved classical fitted models reused.
+- 12 frozen DAE checkpoints reused.
+- No refitting or neural retraining.
+- 13,005,720 masked entries independently replayed.
+- 24 missingness masks verified.
+- 60 model fingerprints verified.
+- Eight publication figures and an executed notebook.
+
+The main findings from previous experiments are:
+- Hybrid reconstruction loss substantially improved the original DAE.
+- The optimized DAE becomes increasingly competitive against iterative forest at higher Credit Card MCAR missingness rates.
+- Gas Sensor results favor different classical methods depending on training protocol and evaluation metric.
+- The DAE provides competitive inference efficiency.
+- Under MAR, the Credit Card Protocol B DAE achieved the lowest mean RMSE at both tested rates, while the iterative forest retained lower MAE.
+- KNN achieved the lowest mean RMSE and MAE in all Gas Sensor MAR conditions.
+
+These are measured benchmark findings, not universal claims.
+
+Your task is to implement and execute exp07_remasker_comparison only.
+
+Read the existing research plan, evaluation protocol, exp03–exp06 configurations, frozen selections, preprocessing artifacts, saved metrics and integrity reports before making changes.
+
+## 2. Preserve previous work
+
+- Do not overwrite exp01–exp06 results.
+- Do not modify archived original research artifacts.
+- Do not retrain previously completed DAE or classical models.
+- Do not reinstall or upgrade existing dependencies unnecessarily.
+- Do not fabricate results.
+- Do not publish or push anything to GitHub.
+- Do not draft the final academic paper.
+- Save this exact prompt as `prompts/exp07_remasker_comparison.txt`.
+
+## 3. Research reference
+
+Use the original ReMasker paper:
+
+T. Du, L. Melis, and T. Wang, "ReMasker: Imputing Tabular Data with Masked Autoencoding," International Conference on Learning Representations, 2024.
+
+Official paper:
+https://openreview.net/forum?id=KI9NqjLVDT
+
+Official repository:
+https://github.com/alps-lab/remasker
+
+Inspect the original source code and paper before implementation.
+
+Verify:
+- Repository version or commit.
+- License and redistribution conditions.
+- Original model architecture.
+- Feature embedding method.
+- Masking and re-masking procedure.
+- Reconstruction loss.
+- Original preprocessing.
+- Training hyperparameters.
+- Inference behavior.
+- Handling of naturally unavailable entries.
+
+Document the verified implementation details.
+
+Do not invent reference settings.
+
+## 4. Environment and acquisition
+
+The existing isolated environment uses:
+- Python 3.11.9.
+- PyTorch 2.7.1+cpu.
+- NumPy.
+- Pandas.
+- scikit-learn.
+
+Check compatibility with the official ReMasker implementation.
+
+Prefer using the existing environment and installing only essential compatible dependencies.
+
+Do not blindly install all original repository dependencies if they are unnecessary for the selected model.
+
+Do not reinstall PyTorch.
+
+If external downloads fail with Windows socket permission error 10013:
+- Report the exact blocker.
+- Provide exact manual download or installation instructions.
+- Continue only with tasks that can be verified locally.
+- Do not claim ReMasker has been executed when its source or dependencies are unavailable.
+
+If using an adapted implementation rather than the original source directly, document every significant deviation.
+
+Respect the upstream license and retain required copyright notices.
+
+## 5. Fair inductive comparison
+
+The existing project uses strict train, validation and test separation.
+
+ReMasker must follow the same protocol.
+
+Do not call fit_transform on the held-out test matrix.
+
+Do not fit preprocessing statistics using validation or test observations.
+
+Implement a fit-on-training and transform-on-held-out-data interface.
+
+If the official implementation requires modification to support inductive inference, document the adaptation.
+
+Use the label "ReMasker (inductive adaptation)" where appropriate.
+
+If a substantially simplified architecture is necessary, label it "ReMasker-inspired" rather than claiming it is the exact published method.
+
+## 6. Reuse exact experimental inputs
+
+Use:
+- Credit Card dataset.
+- Gas Sensor dataset.
+- Seeds 42, 123 and 2026.
+- Exact random-split partitions used in exp06.
+- Exact protocol-specific training availability masks.
+- Exact protected matched-MCAR and MAR test masks from exp06.
+- Existing feature ordering.
+- Existing evaluation functions.
+- Existing discrete decoding policy.
+
+Verify all relevant fingerprints.
+
+Do not introduce new test splits.
+
+If ReMasker requires a different internal preprocessing transformation, fit that transformation exclusively on permitted training observations.
+
+Convert predictions back into the common exp06 evaluation scale before calculating metrics.
+
+Record both internal model preprocessing and the common evaluation preprocessing.
+
+Preserve all finite Gas Sensor observations.
+
+## 7. Training information regimes
+
+Protocol A:
+- All complete training observations are available.
+- ReMasker dynamically hides observed entries for reconstruction supervision.
+
+Protocol B:
+- Retain the exact fixed 20% training availability mask.
+- Additional re-masking may affect originally observed entries only.
+- Originally unavailable values must not contribute to preprocessing, model inputs, loss or supervision.
+
+The training information available to ReMasker must match that available to the existing DAE within each protocol.
+
+Do not expose hidden ground-truth training values under Protocol B.
+
+Do not train on held-out test rows.
+
+## 8. Validation and model selection
+
+Use the existing 20% MCAR validation masks from exp04 and exp05 for checkpoint selection, unless the official method requires a documented compatible alternative.
+
+Use validation masked RMSE as the primary selection metric.
+
+Keep the architecture and training budget manageable.
+
+Start with a verified original or upstream-recommended configuration.
+
+Use a lightweight pilot to assess:
+- CPU training time.
+- Memory consumption.
+- Encoder and decoder sequence dimensions.
+- Compatibility with 23 and 128 features.
+- Effective training corruption.
+- Correct reconstruction targets.
+- Inference time.
+
+Predefine a small number of candidate configurations if the original model is computationally expensive.
+
+Limit any validation search to a small, documented budget.
+
+Use the same selection rule for both datasets and protocols.
+
+Where possible, select configurations using all three seeds or confirm a screening winner across all three seeds before test evaluation.
+
+Record all attempted configurations.
+
+Do not select hyperparameters using exp06 test scores or new ReMasker test scores.
+
+Freeze final configurations and checkpoint fingerprints before held-out evaluation.
+
+## 9. Computational budget
+
+This is the final experiment, and the final paper has a strict six-page limit.
+
+Avoid excessive hyperparameter optimization.
+
+Use CPU execution initially.
+
+Before full training:
+- Run a small synthetic unit test.
+- Run a lightweight dataset pilot.
+- Record seconds per epoch.
+- Estimate full training computation.
+- Inspect peak memory usage.
+
+If the original ReMasker configuration is too expensive on CPU, define a bounded, architecture-faithful configuration before evaluating the test set.
+
+Clearly distinguish a reduced-budget comparison from reproduction of published benchmark results.
+
+If GPU execution is necessary, preserve a reproducible local-to-Colab workflow using existing data, split, mask and configuration artifacts.
+
+Do not start an expensive GPU workflow automatically.
+
+Use incremental checkpointing and resumable execution.
+
+Save training progress at epoch boundaries where feasible.
+
+Do not launch duplicate processes.
+
+Avoid excessive progress polling that consumes unnecessary Codex usage.
+
+## 10. Held-out evaluation
+
+Evaluate the selected ReMasker checkpoints on the exact exp06 test conditions:
+
+- Two datasets.
+- Two training information regimes.
+- Three seeds.
+- Matched MCAR and MAR.
+- 20% and 40% target eligible-cell missingness.
+
+Expected selected checkpoints: 12.
+
+Expected new test evaluations: 48.
+
+Restore each selected model once and evaluate all four masks associated with its dataset, protocol and seed.
+
+Preserve originally observed values.
+
+Do not retrain separately for MCAR and MAR test masks.
+
+This evaluates generalization of models trained using random re-masking to different test missingness mechanisms.
+
+Keep all metrics directly comparable with exp06.
+
+## 11. Comparative baselines
+
+Reuse the verified exp06 results for:
+- Mean.
+- KNN.
+- Iterative Bayes.
+- Iterative forest.
+- Optimized DAE.
+
+Do not refit these models.
+
+Verify that their split, mask, protocol and scoring fingerprints match the ReMasker evaluation records.
+
+Combine results only when experimental conditions match exactly.
+
+The resulting comparative benchmark should contain 240 existing evaluations and 48 new ReMasker evaluations.
+
+## 12. Evaluation metrics
+
+Report:
+- Standardized masked RMSE.
+- Standardized masked MAE.
+- Continuous-feature RMSE and MAE.
+- Credit Card categorical exact-match accuracy.
+- Credit Card ordinal metrics.
+- Documented-code metrics where applicable.
+- Per-feature standardized reconstruction errors.
+- Per-feature raw-scale reconstruction errors.
+- Training time.
+- Inference time.
+- Parameter count.
+- Best validation epoch.
+- Total training epochs.
+- Requested and achieved missingness.
+- Split and mask fingerprints.
+
+Aggregate across all three seeds using mean and sample standard deviation.
+
+Use paired seed-level comparisons.
+
+Report relative RMSE and MAE changes.
+
+Do not claim statistical significance from three seeds alone.
+
+## 13. Neural architecture comparison
+
+Compare the optimized DAE and ReMasker directly.
+
+Investigate:
+- Reconstruction accuracy.
+- Sensitivity to missingness rate.
+- Sensitivity to MAR.
+- Complete versus incomplete training behavior.
+- Cross-dataset differences.
+- Model parameter counts.
+- Training costs.
+- Inference costs.
+- Error concentration and residual distributions.
+
+Do not assume ReMasker must outperform the DAE.
+
+If the DAE is more accurate or efficient, report the measured evidence.
+
+If ReMasker is more accurate, report whether the gain justifies the additional computation.
+
+Account for differences in training budgets and architecture capacity.
+
+## 14. Runtime comparison
+
+Measure ReMasker and the existing DAE using comparable inference boundaries.
+
+Use:
+- Identical dataset dimensions.
+- Identical test masks.
+- Same hardware for direct timing comparisons.
+- Documented CPU thread settings.
+- Warm-up.
+- A small predefined number of timed transforms.
+
+If ReMasker is trained or evaluated on a GPU while previous models used CPU, do not present the timing ratios as direct hardware-controlled comparisons.
+
+Use saved exp04 and exp05 timings as historical context only where conditions differ.
+
+Avoid repeating expensive KNN inference solely to reproduce previously reported timings.
+
+## 15. Repository deliverables
+
+Create:
+- `src/experiments/exp07_remasker_comparison.py`
+- `configs/exp07_remasker_comparison.yaml`
+- `notebooks/exp07_remasker_comparison.ipynb`
+- ReMasker adapter or model modules.
+- Exp07 analysis module.
+- Exp07 figure generation module.
+- Exp07 integrity verifier.
+- Appropriate automated tests.
+
+Add third-party attribution and license documentation where necessary.
+
+Save results under:
+
+`results/exp07_remasker_comparison/`
+
+Include:
+- Upstream source provenance.
+- Implementation adaptation documentation.
+- Configuration.
+- Pilot results.
+- Validation results.
+- Frozen selection manifest.
+- Training histories.
+- Model checkpoints.
+- Model parameter counts.
+- Metrics per seed.
+- Aggregate metrics.
+- Paired DAE and ReMasker comparisons.
+- Classical baseline comparisons.
+- Mechanism sensitivity results.
+- Runtime summaries.
+- Per-feature metrics.
+- Prediction archives.
+- Logs.
+- Run manifest.
+- Integrity report.
+
+Provide pilot, full and resume execution options.
+
+Keep large checkpoints, raw datasets and prediction archives excluded from Git where appropriate while retaining reproduction instructions.
+
+## 16. Figures and notebook
+
+Generate publication-quality figures from actual measured results:
+
+1. Credit Card DAE versus ReMasker RMSE.
+2. Gas Sensor DAE versus ReMasker RMSE.
+3. MAE comparison.
+4. MCAR versus MAR mechanism sensitivity.
+5. Complete versus incomplete training comparison.
+6. Accuracy versus inference time.
+7. Model parameter and training cost comparison.
+8. Final benchmark comparison including classical methods.
+
+Use clear IEEE-compatible figure sizing.
+
+Save PNG and PDF versions.
+
+The notebook must contain executed outputs showing actual saved results.
+
+Clearly distinguish validation results, held-out metrics and historical reference results.
+
+## 17. Testing and integrity verification
+
+Run all existing tests.
+
+Add tests verifying:
+- Correct feature-token input and output dimensions.
+- Correct re-masking.
+- No supervision from originally unavailable training targets.
+- Training-only preprocessing.
+- Inductive inference without test fitting.
+- Correct restoration of feature ordering.
+- Observed-value preservation.
+- Identical exp06 mask fingerprints.
+- Correct masked metrics.
+- Checkpoint restoration.
+- Resume functionality.
+- Independent metric reproduction from saved predictions.
+
+Verify every completed ReMasker prediction artifact.
+
+Verify that exp01 through exp06 artifacts remain unchanged.
+
+## 18. Documentation
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol.
+- Prompt log.
+- Execution instructions.
+
+Document:
+- Original ReMasker reference and implementation provenance.
+- Adaptations required for inductive evaluation.
+- Training information regimes.
+- Computational budget.
+- Hyperparameter selection.
+- Comparison limitations.
+- Differences from published ReMasker benchmarks.
+
+Do not claim that the measured results reproduce the original paper unless its experimental protocol was actually reproduced.
+
+## 19. Completion report
+
+Provide:
+1. Environment and dependency status.
+2. ReMasker source provenance.
+3. Implementation adaptation details.
+4. Automated test results.
+5. Pilot results and runtime assessment.
+6. Architecture and parameter counts.
+7. Final selected configurations.
+8. Completed training runs.
+9. Completed held-out evaluations.
+10. Full ReMasker RMSE and MAE results.
+11. Paired comparisons against the optimized DAE.
+12. Comparisons against classical methods.
+13. MCAR and MAR robustness.
+14. Complete and incomplete training comparison.
+15. Cross-dataset findings.
+16. Training and inference efficiency.
+17. Generated files and figures.
+18. Integrity verification.
+19. Remaining methodological limitations.
+20. Final scientific assessment.
+21. Whether all seven planned experiments are complete.
+
+Report actual measured outcomes only.
+
+If computational constraints prevent completion, report partial results and preserve resumable checkpoints.
+
+Stop after exp07.
+
+Do not draft the final paper, create the final presentation or publish the GitHub repository yet.

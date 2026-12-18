@@ -1,0 +1,122 @@
+[
+  {
+    "protocol": "A",
+    "seed": 42,
+    "requested_pct": 10,
+    "additional_rate": 0.1,
+    "original_unavailability": 0.0,
+    "expected_effective": 0.1,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "A",
+    "seed": 42,
+    "requested_pct": 50,
+    "additional_rate": 0.5,
+    "original_unavailability": 0.0,
+    "expected_effective": 0.5,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "B",
+    "seed": 42,
+    "requested_pct": 10,
+    "additional_rate": 0.05,
+    "original_unavailability": 0.19940786749482398,
+    "expected_effective": 0.2394374741200828,
+    "exact_feasible": false,
+    "matching": "below_fixed_unavailability"
+  },
+  {
+    "protocol": "B",
+    "seed": 42,
+    "requested_pct": 50,
+    "additional_rate": 0.3754622613696902,
+    "original_unavailability": 0.19940786749482398,
+    "expected_effective": 0.5,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "A",
+    "seed": 123,
+    "requested_pct": 10,
+    "additional_rate": 0.1,
+    "original_unavailability": 0.0,
+    "expected_effective": 0.1,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "A",
+    "seed": 123,
+    "requested_pct": 50,
+    "additional_rate": 0.5,
+    "original_unavailability": 0.0,
+    "expected_effective": 0.5,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "B",
+    "seed": 123,
+    "requested_pct": 10,
+    "additional_rate": 0.05,
+    "original_unavailability": 0.1999482401656315,
+    "expected_effective": 0.23995082815734994,
+    "exact_feasible": false,
+    "matching": "below_fixed_unavailability"
+  },
+  {
+    "protocol": "B",
+    "seed": 123,
+    "requested_pct": 50,
+    "additional_rate": 0.3750404347544801,
+    "original_unavailability": 0.1999482401656315,
+    "expected_effective": 0.5,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "A",
+    "seed": 2026,
+    "requested_pct": 10,
+    "additional_rate": 0.1,
+    "original_unavailability": 0.0,
+    "expected_effective": 0.1,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "A",
+    "seed": 2026,
+    "requested_pct": 50,
+    "additional_rate": 0.5,
+    "original_unavailability": 0.0,
+    "expected_effective": 0.5,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  },
+  {
+    "protocol": "B",
+    "seed": 2026,
+    "requested_pct": 10,
+    "additional_rate": 0.05,
+    "original_unavailability": 0.19948447204968944,
+    "expected_effective": 0.23951024844720498,
+    "exact_feasible": false,
+    "matching": "below_fixed_unavailability"
+  },
+  {
+    "protocol": "B",
+    "seed": 2026,
+    "requested_pct": 50,
+    "additional_rate": 0.3754024968382176,
+    "original_unavailability": 0.19948447204968944,
+    "expected_effective": 0.5,
+    "exact_feasible": true,
+    "matching": "exact_in_expectation"
+  }
+]

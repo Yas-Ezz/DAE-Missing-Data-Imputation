@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "run_sha256": "4a7e59b3b8cfabcdf49c3975b3354cddcfbee42aa1b56be991f32450d11faf92",
+  "resources": {
+    "python": "3.11.9",
+    "logical_cpus": 8,
+    "physical_cpus": 4,
+    "ram_bytes": 16965230592,
+    "available_ram_bytes": 5162749952,
+    "disk_free_bytes": 40785981440,
+    "process_rss_bytes": 301572096,
+    "process_peak_working_set_bytes": 318660608
+  },
+  "workers": 4,
+  "stages": {
+    "loss_ablation": {
+      "attempts": 48,
+      "completed": 48,
+      "failed": 0
+    },
+    "validation_search": {
+      "attempts": 32,
+      "completed": 32,
+      "failed": 0
+    },
+    "confirmation": {
+      "attempts": 24,
+      "completed": 24,
+      "failed": 0
+    },
+    "corruption_sensitivity": {
+      "attempts": 9,
+      "completed": 9,
+      "failed": 0
+    }
+  },
+  "legacy_reuse": {
+    "compatible_sources": true,
+    "reused": 12,
+    "reason": "Verified source, settings, dataset inputs and checkpoint"
+  },
+  "selection_sha256": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+  "test_runs": 6,
+  "trained_checkpoints": 90
+}

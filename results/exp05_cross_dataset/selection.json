@@ -1,0 +1,316 @@
+{
+  "ranking": {
+    "A": [
+      {
+        "architecture": "compact",
+        "count": 3,
+        "mean": 1.9852413384505636,
+        "std": 3.0472571939772246,
+        "by_seed": {
+          "42": 0.2255670458759847,
+          "123": 0.226246130402878,
+          "2026": 5.5039108390728275
+        }
+      },
+      {
+        "architecture": "wide",
+        "count": 3,
+        "mean": 3.1072655682627595,
+        "std": 4.988329819727846,
+        "by_seed": {
+          "42": 0.22673477493846347,
+          "123": 0.22776926409939552,
+          "2026": 8.86729266575042
+        }
+      }
+    ],
+    "B": [
+      {
+        "architecture": "compact",
+        "count": 3,
+        "mean": 2.5959053958345932,
+        "std": 4.144406164431978,
+        "by_seed": {
+          "42": 0.19178738746689108,
+          "123": 0.21449333034823242,
+          "2026": 7.381435469688656
+        }
+      },
+      {
+        "architecture": "wide",
+        "count": 3,
+        "mean": 3.76856438217197,
+        "std": 6.192185011768395,
+        "by_seed": {
+          "42": 0.2105888520600129,
+          "123": 0.17644771561311023,
+          "2026": 10.918656578842787
+        }
+      }
+    ]
+  },
+  "selected": {
+    "A": "compact",
+    "B": "compact"
+  },
+  "checkpoints": [
+    {
+      "strategy": "random",
+      "protocol": "A",
+      "seed": 42,
+      "architecture": "compact",
+      "spec": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.001,
+        "max_epochs": 150,
+        "patience": 15,
+        "dynamic_rate": 0.2,
+        "widths": [
+          256,
+          128,
+          256,
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "output": "linear",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "optimizer": "Adam"
+      },
+      "parameters": 115328,
+      "train_rows": 9737,
+      "validation_rows": 2086,
+      "validation_rmse": 0.2255670458759847,
+      "validation_mae": 0.13019476032865038,
+      "best_epoch": 55,
+      "epochs": 70,
+      "fit_seconds": 43.54789069946855,
+      "validation_seconds": 2.1232530005509034,
+      "stop_reason": "patience",
+      "checkpoint": "results\\exp05_cross_dataset\\checkpoints\\random_A_42_compact.pt",
+      "model_sha256": "90c1e2b684a172582af86532a4b1b27861792d33f9738bd1ce7c0ac9e463eaa5",
+      "training_mask_sha256": "d83e3108560bf7a8e76c81649fae1a097c059b769d0396e67d1aa4e21121c96e",
+      "validation_mask_sha256": "0b51b6077836c63cde8fb47771fe0218892d7e2cefa5eb5447bef1417ad551d1",
+      "peak_working_set": 504287232,
+      "artifact_sha256": "90c1e2b684a172582af86532a4b1b27861792d33f9738bd1ce7c0ac9e463eaa5"
+    },
+    {
+      "strategy": "random",
+      "protocol": "A",
+      "seed": 123,
+      "architecture": "compact",
+      "spec": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.001,
+        "max_epochs": 150,
+        "patience": 15,
+        "dynamic_rate": 0.2,
+        "widths": [
+          256,
+          128,
+          256,
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "output": "linear",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "optimizer": "Adam"
+      },
+      "parameters": 115328,
+      "train_rows": 9737,
+      "validation_rows": 2086,
+      "validation_rmse": 0.226246130402878,
+      "validation_mae": 0.12673596341765114,
+      "best_epoch": 58,
+      "epochs": 73,
+      "fit_seconds": 50.08821059984621,
+      "validation_seconds": 2.7648088998394087,
+      "stop_reason": "patience",
+      "checkpoint": "results\\exp05_cross_dataset\\checkpoints\\random_A_123_compact.pt",
+      "model_sha256": "7dc9329f0bda8c3604072cdba9a637b8982f7bdbaaedcbf6dadb398f61fc842f",
+      "training_mask_sha256": "d83e3108560bf7a8e76c81649fae1a097c059b769d0396e67d1aa4e21121c96e",
+      "validation_mask_sha256": "2bbfe4906e698354035fc8f6bf26e8c6edbdb24e2f9f3cf4172362ab834d78f5",
+      "peak_working_set": 540794880,
+      "artifact_sha256": "7dc9329f0bda8c3604072cdba9a637b8982f7bdbaaedcbf6dadb398f61fc842f"
+    },
+    {
+      "strategy": "random",
+      "protocol": "A",
+      "seed": 2026,
+      "architecture": "compact",
+      "spec": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.001,
+        "max_epochs": 150,
+        "patience": 15,
+        "dynamic_rate": 0.2,
+        "widths": [
+          256,
+          128,
+          256,
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "output": "linear",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "optimizer": "Adam"
+      },
+      "parameters": 115328,
+      "train_rows": 9737,
+      "validation_rows": 2086,
+      "validation_rmse": 5.5039108390728275,
+      "validation_mae": 0.3853808873303883,
+      "best_epoch": 1,
+      "epochs": 16,
+      "fit_seconds": 9.243067400180735,
+      "validation_seconds": 0.3776406003162265,
+      "stop_reason": "patience",
+      "checkpoint": "results\\exp05_cross_dataset\\checkpoints\\random_A_2026_compact.pt",
+      "model_sha256": "51409361e4047b98973982005c306bf4d31d62139e3f7701b2092d426e538a14",
+      "training_mask_sha256": "d83e3108560bf7a8e76c81649fae1a097c059b769d0396e67d1aa4e21121c96e",
+      "validation_mask_sha256": "f7717a3b07c037ba98fd07ade1f2437f28fb577989f414fac3a63e95f576ee59",
+      "peak_working_set": 568725504,
+      "artifact_sha256": "51409361e4047b98973982005c306bf4d31d62139e3f7701b2092d426e538a14"
+    },
+    {
+      "strategy": "random",
+      "protocol": "B",
+      "seed": 42,
+      "architecture": "compact",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "max_epochs": 150,
+        "patience": 15,
+        "dynamic_rate": 0.2,
+        "widths": [
+          256,
+          128,
+          256,
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "output": "linear",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "optimizer": "Adam"
+      },
+      "parameters": 115328,
+      "train_rows": 9737,
+      "validation_rows": 2086,
+      "validation_rmse": 0.19178738746689108,
+      "validation_mae": 0.11224708421666948,
+      "best_epoch": 130,
+      "epochs": 145,
+      "fit_seconds": 113.67846990004182,
+      "validation_seconds": 5.4560796996811405,
+      "stop_reason": "patience",
+      "checkpoint": "results\\exp05_cross_dataset\\checkpoints\\random_B_42_compact.pt",
+      "model_sha256": "c0982b2f23cacb54e2afab492b241ca2704dccc6c8939a03a54e961185f10e51",
+      "training_mask_sha256": "cac557afeadaf3a73d6f974f7779d58704f982474bc38c1086bb48025f6cf8eb",
+      "validation_mask_sha256": "0b51b6077836c63cde8fb47771fe0218892d7e2cefa5eb5447bef1417ad551d1",
+      "peak_working_set": 501370880,
+      "artifact_sha256": "c0982b2f23cacb54e2afab492b241ca2704dccc6c8939a03a54e961185f10e51"
+    },
+    {
+      "strategy": "random",
+      "protocol": "B",
+      "seed": 123,
+      "architecture": "compact",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "max_epochs": 150,
+        "patience": 15,
+        "dynamic_rate": 0.2,
+        "widths": [
+          256,
+          128,
+          256,
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "output": "linear",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "optimizer": "Adam"
+      },
+      "parameters": 115328,
+      "train_rows": 9737,
+      "validation_rows": 2086,
+      "validation_rmse": 0.21449333034823242,
+      "validation_mae": 0.12655128343637656,
+      "best_epoch": 103,
+      "epochs": 118,
+      "fit_seconds": 80.40053510072175,
+      "validation_seconds": 3.6031707001384348,
+      "stop_reason": "patience",
+      "checkpoint": "results\\exp05_cross_dataset\\checkpoints\\random_B_123_compact.pt",
+      "model_sha256": "7a41e5a4996022c007b913c5af2937cf49f8f2dca15b7bcae92fc228795d18f9",
+      "training_mask_sha256": "89613aa93f43b51e9a43245b55b34dad8fc07400e1bd72b887a983ae3ae52a8c",
+      "validation_mask_sha256": "2bbfe4906e698354035fc8f6bf26e8c6edbdb24e2f9f3cf4172362ab834d78f5",
+      "peak_working_set": 540794880,
+      "artifact_sha256": "7a41e5a4996022c007b913c5af2937cf49f8f2dca15b7bcae92fc228795d18f9"
+    },
+    {
+      "strategy": "random",
+      "protocol": "B",
+      "seed": 2026,
+      "architecture": "compact",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "max_epochs": 150,
+        "patience": 15,
+        "dynamic_rate": 0.2,
+        "widths": [
+          256,
+          128,
+          256,
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "output": "linear",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "optimizer": "Adam"
+      },
+      "parameters": 115328,
+      "train_rows": 9737,
+      "validation_rows": 2086,
+      "validation_rmse": 7.381435469688656,
+      "validation_mae": 0.47034308290265037,
+      "best_epoch": 1,
+      "epochs": 16,
+      "fit_seconds": 11.09567959990818,
+      "validation_seconds": 0.4177412000717595,
+      "stop_reason": "patience",
+      "checkpoint": "results\\exp05_cross_dataset\\checkpoints\\random_B_2026_compact.pt",
+      "model_sha256": "985a13fcc9842bb67909faab35e5718d403dd8807e9b049584852899ff049f05",
+      "training_mask_sha256": "9dc0f5f435eb6e0770fcbf5346c525967101b735332c6814bf897986d3c002c4",
+      "validation_mask_sha256": "f7717a3b07c037ba98fd07ade1f2437f28fb577989f414fac3a63e95f576ee59",
+      "peak_working_set": 568725504,
+      "artifact_sha256": "985a13fcc9842bb67909faab35e5718d403dd8807e9b049584852899ff049f05"
+    }
+  ]
+}

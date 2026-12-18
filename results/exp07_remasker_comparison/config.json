@@ -1,0 +1,19 @@
+{
+  "reference": "results/exp06_mar_evaluation",
+  "output": "results/exp07_remasker_comparison",
+  "pilot_rows": 256,
+  "training": {
+    "architecture": {
+      "width": 16,
+      "heads": 4,
+      "encoder_depth": 2,
+      "decoder_depth": 1,
+      "mlp_ratio": 4
+    },
+    "lr": 0.001,
+    "batch": 128,
+    "epochs": 5,
+    "patience": 3,
+    "mask_ratio": 0.5
+  }
+}

@@ -1,0 +1,405 @@
+# Milestone 2B — Experiment 02: DAE Architecture Comparison
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+## 1. Current project status
+
+Milestone 1 and exp01_classical_baselines are completed.
+
+Verified exp01 results:
+- 21 automated tests passed.
+- 36 validation trials.
+- 24 held-out test runs.
+- 495,000 masked predictions independently checked by the experiment verifier.
+- Duplicate-safe 70/15/15 splits.
+- Seeds: 42, 123, 2026.
+- Both complete-training and incomplete-training protocols.
+
+The strongest measured classical baseline is the iterative random-forest imputer:
+- Protocol A: RMSE 0.6774 ± 0.0238.
+- Protocol B: RMSE 0.6435 ± 0.0402.
+
+These are reference results, not targets that must be achieved.
+
+Read the existing repository, evaluation protocol, configurations, exp01 implementation, manifests, saved splits, masks, metrics and archived notebook before making changes.
+
+Your task is to implement and execute exp02_dae_architectures only.
+
+## 2. Preserve existing work
+
+- Do not overwrite exp01 results.
+- Do not modify archived research artifacts.
+- Do not change the existing experimental splits or holdout masks.
+- Do not fabricate results.
+- Do not publish or push anything to GitHub.
+- Save this exact prompt in `prompts/exp02_dae_architectures.txt`.
+- Do not draft the final academic paper.
+
+## 3. Environment and computational resources
+
+Inspect the isolated Python environment.
+
+Check:
+- PyTorch availability.
+- Python compatibility.
+- CPU and RAM resources.
+- CUDA availability.
+- Available disk space.
+
+Use a compatible PyTorch release if installation is necessary.
+
+Do not change the global Python environment.
+
+If dependency installation is blocked by network or permission restrictions, report the blocker and provide exact installation instructions.
+
+The DAE architectures are small. CPU execution is acceptable if the pilot establishes reasonable runtime.
+
+## 4. Reuse the exp01 experimental protocol
+
+Use the Credit Card dataset with 23 predictive features.
+
+Reuse the exact exp01:
+- Group-aware train, validation and test partitions.
+- Training availability masks.
+- Validation masks.
+- Test masks.
+- Seed values.
+- Training-derived preprocessing statistics.
+- Discrete decoding policy.
+- Evaluation functions.
+
+Verify compatibility using saved fingerprints.
+
+If exp01 artifacts must be regenerated from deterministic configuration, verify that the regenerated fingerprints exactly match exp01 before continuing.
+
+Do not create alternative splits for neural models.
+
+## 5. Implement four DAE architectures
+
+Create reusable PyTorch models in `src/models.py`.
+
+Implement:
+
+### DAE-01: Undercomplete
+
+23 → 12 → 6 → 12 → 23
+
+### DAE-02: Overcomplete
+
+23 → 30 → 37 → 44 → 37 → 30 → 23
+
+This reproduces the layer dimensions of the original archived notebook.
+
+### DAE-03: Mask-aware undercomplete
+
+46 → 12 → 6 → 12 → 23
+
+### DAE-04: Mask-aware overcomplete
+
+46 → 30 → 37 → 44 → 37 → 30 → 23
+
+For mask-aware models, concatenate the zero-filled standardized feature vector with the binary observation mask.
+
+Mask convention:
+- 1 means observed.
+- 0 means missing.
+
+Use a linear output layer.
+
+Use ReLU hidden activations for the controlled architecture comparison unless a verified compatibility issue requires otherwise.
+
+Record the exact activation functions and architecture definitions.
+
+Calculate and report trainable parameter counts for every architecture.
+
+Explain that the mask-aware architectures have additional input parameters and that the overcomplete comparison refers to the original feature dimensionality.
+
+## 6. Protocol A — Complete-training DAE
+
+All original training entries are available.
+
+For every training batch:
+- Generate fresh MCAR corruption at approximately 20%.
+- Replace corrupted standardized entries with zero.
+- Pass the mask explicitly to mask-aware architectures.
+- Use the original complete training vector as the reconstruction target.
+
+For exp02, use full reconstruction MSE on clean targets.
+
+The missing-only versus full reconstruction loss comparison is reserved for exp03.
+
+Never use validation or test rows for gradient updates.
+
+## 7. Protocol B — Incomplete-training DAE
+
+Reuse the exact fixed training availability mask from exp01.
+
+Originally unavailable entries must never influence:
+- Scaling statistics.
+- Model inputs.
+- Reconstruction targets.
+- Reconstruction loss.
+- Hyperparameter selection.
+
+During training:
+- Apply additional random corruption only to originally observed entries.
+- Combine the original availability mask and the dynamic corruption mask.
+- Use the combined observation mask for model inputs.
+- Compute reconstruction loss only on originally available entries, including deliberately hidden available entries.
+
+Use approximately 20% dynamic corruption of available training entries initially.
+
+Record:
+- Original training missingness.
+- Additional corruption rate.
+- Effective combined missingness.
+- Number of eligible supervised targets.
+
+Explain that 20% original missingness combined with an additional 20% corruption of available entries produces approximately 36% effective input missingness.
+
+Do not treat naturally or originally unavailable targets as known zeros.
+
+Keep Protocol A and Protocol B results separate.
+
+## 8. Controlled training configuration
+
+Use the following initial settings across all four architectures:
+
+- Optimizer: Adam.
+- Learning rate: 0.001.
+- Batch size: 128.
+- Maximum epochs: 100.
+- Early stopping patience: 10 epochs.
+- Dropout: 0.
+- Weight decay: 0.
+- Hidden activation: ReLU.
+- Output activation: linear.
+- Seeds: 42, 123, 2026.
+
+Set Python, NumPy and PyTorch seeds.
+
+Configure deterministic behavior where supported and record any reproducibility limitations.
+
+Control CPU threading to avoid resource oversubscription.
+
+Use validation masked RMSE for early stopping.
+
+Restore the best validation checkpoint before final evaluation.
+
+Do not select models or training settings based on test scores.
+
+## 9. Training infrastructure
+
+Create `src/training.py` and any additional reusable modules required.
+
+Implement:
+- Dynamic corruption.
+- Protocol-aware reconstruction losses.
+- Training loop.
+- Validation loop.
+- Early stopping.
+- Checkpoint saving.
+- Training history recording.
+- Finite-loss checks.
+- Inference.
+- Preservation of observed values.
+
+Record both full or eligible-entry training loss and masked validation reconstruction metrics.
+
+Do not compare full training MSE directly against classical masked test RMSE.
+
+Save model state dictionaries and the metadata necessary to reload them.
+
+## 10. Pilot before full training
+
+Run a lightweight pilot using small training and validation subsets.
+
+Verify:
+- Input and output dimensions.
+- Correct mask concatenation.
+- Finite reconstruction predictions.
+- Gradients and parameter updates.
+- Correct loss calculations.
+- Correct checkpoint restoration.
+- Observed-value preservation.
+- No supervision from unavailable Protocol B targets.
+- Validation masked RMSE calculation.
+
+Estimate runtime and memory requirements.
+
+Do not silently use a reduced dataset in final experiments.
+
+## 11. Full experiment
+
+Run the four architectures across both protocols and all three seeds.
+
+Expected total: 24 final architecture training runs.
+
+Implement incremental checkpoints and resumable execution.
+
+Save completed configurations independently.
+
+Before accessing the test metrics:
+- Freeze training settings.
+- Select the best checkpoint of each run using validation RMSE.
+- Determine architecture rankings using aggregated validation results.
+- Save the validation-based selection manifest.
+
+Evaluate all frozen architecture configurations on the shared test masks for reporting the planned ablation.
+
+Do not use those test results to select the architecture for exp03.
+
+## 12. Evaluation metrics
+
+Reuse the exp01 scoring policy.
+
+For each architecture, protocol and seed, record:
+- Standardized masked RMSE.
+- Standardized masked MAE.
+- Continuous-feature RMSE and MAE.
+- Categorical accuracy.
+- Ordinal accuracy.
+- Documented-code metrics.
+- Per-feature errors.
+- Trainable parameters.
+- Training time.
+- Validation time.
+- Test inference time.
+- Number of epochs executed.
+- Best validation epoch.
+- Best validation RMSE.
+- Actual missingness.
+- Split and mask fingerprints.
+
+Aggregate across seeds using mean and sample standard deviation.
+
+Compare DAE and classical results using paired seed-level differences within each protocol.
+
+Do not make strong statistical significance claims from three seeds alone.
+
+## 13. Architectural analysis
+
+The experiment forms a 2 × 2 design:
+- Undercomplete versus overcomplete.
+- Without explicit mask versus with explicit mask.
+
+Analyze:
+- DAE-01 versus DAE-02.
+- DAE-03 versus DAE-04.
+- DAE-01 versus DAE-03.
+- DAE-02 versus DAE-04.
+
+Report whether explicit masks and wider representations consistently improve validation reconstruction.
+
+Account for differences in model capacity.
+
+Do not claim that architectural width alone causes all differences when layer depth and parameter counts also vary.
+
+## 14. Repository deliverables
+
+Create:
+- `src/models.py`
+- `src/training.py`
+- `src/experiments/exp02_dae_architectures.py`
+- `notebooks/exp02_dae_architectures.ipynb`
+- `configs/exp02_dae_architectures.yaml`
+- `tests/test_models.py`
+- `tests/test_training.py`
+
+Reuse the existing experiment infrastructure where practical.
+
+Save artifacts in `results/exp02_dae_architectures/`, including:
+- Configuration.
+- Training histories.
+- Validation results.
+- Validation-based architecture selection.
+- Metrics per seed.
+- Aggregate metrics.
+- Per-feature metrics.
+- Runtime summaries.
+- Model checkpoints.
+- Masked predictions.
+- Logs.
+- Run manifest.
+- Integrity verification.
+- Figures.
+
+Provide pilot, full and resume CLI execution options.
+
+Keep large model checkpoints and prediction artifacts out of Git when appropriate.
+
+## 15. Figures
+
+Generate figures from actual saved results:
+1. Training and validation convergence curves.
+2. Architecture comparison by validation masked RMSE.
+3. Held-out DAE architecture comparison with error bars.
+4. Classical versus DAE model comparison.
+5. Reconstruction accuracy versus trainable parameters.
+6. Training time versus inference time.
+7. Mask-input and architecture-width ablation summary.
+
+Save PNG and PDF versions.
+
+Distinguish clearly between validation and held-out test metrics.
+
+Compare against actual exp01 results without modifying them.
+
+## 16. Testing and integrity checks
+
+Run all existing tests.
+
+Add tests for:
+- All four model input/output shapes.
+- Mask-aware input construction.
+- Reconstruction loss against known synthetic targets.
+- No dependence of Protocol B loss on unavailable targets.
+- Correct mask combination.
+- Dynamic training corruption reproducibility.
+- Observed-value preservation.
+- Checkpoint save and restore.
+- Early stopping.
+- Resume behavior.
+- Matching exp01 split and mask fingerprints.
+- Metric reproduction from saved predictions.
+
+Verify final results independently from saved prediction artifacts.
+
+## 17. Documentation
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol where clarification is necessary.
+- AI assistance prompt log.
+- Dependencies and execution instructions.
+
+Document that exp01's iterative forest is a computationally bounded MissForest-style implementation.
+
+Do not modify its historical results.
+
+Document unresolved methodological limitations, including effective training corruption differences between Protocol A and Protocol B and their separate scaling statistics.
+
+## 18. Final completion report
+
+Provide:
+1. Environment and PyTorch installation status.
+2. CPU/GPU usage.
+3. Automated test results.
+4. Pilot results.
+5. Architecture definitions and parameter counts.
+6. Number of completed training runs.
+7. Validation architecture ranking.
+8. Separate Protocol A and Protocol B test metrics.
+9. Comparison with classical baselines.
+10. Per-seed paired comparisons.
+11. Convergence and early stopping results.
+12. Training and inference times.
+13. Generated files and figures.
+14. Integrity verification.
+15. Remaining methodological concerns.
+16. Recommended architecture or architectures for exp03, selected exclusively using validation results.
+
+Report only actual measured outcomes.
+
+Stop after exp02. Do not launch exp03 hyperparameter tuning, the missingness-rate sweep or other experiments.

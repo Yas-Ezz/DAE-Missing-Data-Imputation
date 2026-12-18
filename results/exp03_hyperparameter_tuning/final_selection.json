@@ -1,0 +1,672 @@
+{
+  "confirmation_rankings": {
+    "A": [
+      {
+        "configuration": "e45fa169a2babd8e145b679457d08a9135195894a88a952ed7438688e1f4b057",
+        "spec": {
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.1,
+          "weight_decay": 0.001,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "ReLU",
+          "hidden": [
+            64,
+            128,
+            64
+          ]
+        },
+        "parameters": 21079,
+        "seed_metrics": {
+          "42": 0.6430692136400956,
+          "123": 0.6643762737015521,
+          "2026": 0.6775403061610051
+        },
+        "training_seconds": 239.64681960036978,
+        "count": 3,
+        "mean": 0.661661931167551,
+        "std": 0.017395108405531476
+      },
+      {
+        "configuration": "d86b4f418613e86e1b60c361f65e020d43974aaae258621b3a9451787685349c",
+        "spec": {
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.1,
+          "weight_decay": 0.0001,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-02",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "LeakyReLU",
+          "hidden": [
+            64,
+            64
+          ]
+        },
+        "parameters": 7191,
+        "seed_metrics": {
+          "42": 0.6495126429949423,
+          "123": 0.6714801238427378,
+          "2026": 0.7159410087986341
+        },
+        "training_seconds": 304.0776580013335,
+        "count": 3,
+        "mean": 0.6789779252121048,
+        "std": 0.03384294187667694
+      },
+      {
+        "configuration": "e534f0709ad43e8be02cccdf0c55952514a4258c096bd9c64432dff0a0490481",
+        "spec": {
+          "learning_rate": 0.0003,
+          "batch_size": 128,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0,
+          "weight_decay": 0.001,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "LeakyReLU",
+          "hidden": [
+            64,
+            64
+          ]
+        },
+        "parameters": 8663,
+        "seed_metrics": {
+          "42": 0.6538209362274559,
+          "123": 0.6919685508098011,
+          "2026": 0.7122908244755203
+        },
+        "training_seconds": 133.51691340084653,
+        "count": 3,
+        "mean": 0.6860267705042591,
+        "std": 0.029684348112006452
+      },
+      {
+        "configuration": "11b1cda700f1082f7b2ebff2ccb8329aa1584bff7e60af5faa28400f26563b06",
+        "spec": {
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "full",
+          "alpha": null,
+          "activation": "ReLU",
+          "hidden": [
+            30,
+            37,
+            44,
+            37,
+            30
+          ]
+        },
+        "parameters": 7747,
+        "seed_metrics": {
+          "42": 0.6892681452326832,
+          "123": 0.7238571850892974,
+          "2026": 0.7671985063519657
+        },
+        "training_seconds": 95.8579525006935,
+        "count": 3,
+        "mean": 0.7267746122246489,
+        "std": 0.039047007975810503
+      }
+    ],
+    "B": [
+      {
+        "configuration": "d84fc36e676c0f9362a21567e586e7453a7e32519eb9493856585e0ee4e4a33e",
+        "spec": {
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0,
+          "weight_decay": 0.0001,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "ReLU",
+          "hidden": [
+            64,
+            128,
+            64
+          ]
+        },
+        "parameters": 21079,
+        "seed_metrics": {
+          "42": 0.6294243623053604,
+          "123": 0.6511436257238011,
+          "2026": 0.6897372343675617
+        },
+        "training_seconds": 322.9885417013429,
+        "count": 3,
+        "mean": 0.6567684074655745,
+        "std": 0.030547328219171756
+      },
+      {
+        "configuration": "3035026ce65df952ed777d168122e2bf5308ac3599cbc92e9567766c3736b44d",
+        "spec": {
+          "learning_rate": 0.001,
+          "batch_size": 64,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.2,
+          "weight_decay": 0.0001,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "LeakyReLU",
+          "hidden": [
+            64,
+            128,
+            64
+          ]
+        },
+        "parameters": 21079,
+        "seed_metrics": {
+          "42": 0.6443447437446448,
+          "123": 0.668322233920902,
+          "2026": 0.6800734129874471
+        },
+        "training_seconds": 267.2126719004009,
+        "count": 3,
+        "mean": 0.6642467968843313,
+        "std": 0.01820964968758818
+      },
+      {
+        "configuration": "5390ab18eb0f3b69b24eed70ac0e8ef18df9d412d2f902304277e9d084080ae7",
+        "spec": {
+          "learning_rate": 0.003,
+          "batch_size": 64,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-02",
+          "objective": "hybrid",
+          "alpha": 0.5,
+          "activation": "ReLU",
+          "hidden": [
+            64,
+            64
+          ]
+        },
+        "parameters": 7191,
+        "seed_metrics": {
+          "42": 0.643506663458475,
+          "123": 0.6782241246529184,
+          "2026": 0.6758960274341423
+        },
+        "training_seconds": 167.49808189971372,
+        "count": 3,
+        "mean": 0.6658756051818452,
+        "std": 0.019407013539766222
+      },
+      {
+        "configuration": "11b1cda700f1082f7b2ebff2ccb8329aa1584bff7e60af5faa28400f26563b06",
+        "spec": {
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "full",
+          "alpha": null,
+          "activation": "ReLU",
+          "hidden": [
+            30,
+            37,
+            44,
+            37,
+            30
+          ]
+        },
+        "parameters": 7747,
+        "seed_metrics": {
+          "42": 0.6893255913962927,
+          "123": 0.7182645398285099,
+          "2026": 0.7194206105399413
+        },
+        "training_seconds": 120.94131550029851,
+        "count": 3,
+        "mean": 0.7090035805882479,
+        "std": 0.017051438908534652
+      }
+    ]
+  },
+  "corruption_ranking": [
+    {
+      "configuration": "d84fc36e676c0f9362a21567e586e7453a7e32519eb9493856585e0ee4e4a33e",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "max_epochs": 150,
+        "patience": 15,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "dynamic_rate": 0.2,
+        "architecture": "DAE-04",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "activation": "ReLU",
+        "hidden": [
+          64,
+          128,
+          64
+        ]
+      },
+      "parameters": 21079,
+      "seed_metrics": {
+        "42": 0.6294243623053604,
+        "123": 0.6511436257238011,
+        "2026": 0.6897372343675617
+      },
+      "training_seconds": 322.9885417013429,
+      "count": 3,
+      "mean": 0.6567684074655745,
+      "std": 0.030547328219171756
+    },
+    {
+      "configuration": "518daf5794f98dad7912b5cf6629ceae3d2691fa5d6a5bf003e8f9304a1efaf9",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "max_epochs": 150,
+        "patience": 15,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "dynamic_rate": 0.1,
+        "architecture": "DAE-04",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "activation": "ReLU",
+        "hidden": [
+          64,
+          128,
+          64
+        ]
+      },
+      "parameters": 21079,
+      "seed_metrics": {
+        "42": 0.6285517251877063,
+        "123": 0.6561497729110732,
+        "2026": 0.69679725786937
+      },
+      "training_seconds": 331.51169840060174,
+      "count": 3,
+      "mean": 0.6604995853227166,
+      "std": 0.034330071857824156
+    },
+    {
+      "configuration": "aa13fa72e09600931e015d703f06613958f4afe9f2cf38c51e07ef4fb84ed272",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "max_epochs": 150,
+        "patience": 15,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "dynamic_rate": 0.05,
+        "architecture": "DAE-04",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "activation": "ReLU",
+        "hidden": [
+          64,
+          128,
+          64
+        ]
+      },
+      "parameters": 21079,
+      "seed_metrics": {
+        "42": 0.6438480885548375,
+        "123": 0.6658683783014115,
+        "2026": 0.7048591601851628
+      },
+      "training_seconds": 295.31679469987284,
+      "count": 3,
+      "mean": 0.671525209013804,
+      "std": 0.030896399719897296
+    }
+  ],
+  "common_confirmed": [
+    {
+      "configuration": "11b1cda700f1082f7b2ebff2ccb8329aa1584bff7e60af5faa28400f26563b06",
+      "spec": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 150,
+        "patience": 15,
+        "dropout": 0,
+        "weight_decay": 0,
+        "dynamic_rate": 0.2,
+        "architecture": "DAE-04",
+        "objective": "full",
+        "alpha": null,
+        "activation": "ReLU",
+        "hidden": [
+          30,
+          37,
+          44,
+          37,
+          30
+        ]
+      },
+      "A": 0.7267746122246489,
+      "B": 0.7090035805882479,
+      "largest_gap_from_protocol_winner": 0.06511268105709789
+    }
+  ],
+  "selected": {
+    "A": {
+      "configuration": "e45fa169a2babd8e145b679457d08a9135195894a88a952ed7438688e1f4b057",
+      "spec": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "max_epochs": 150,
+        "patience": 15,
+        "dropout": 0.1,
+        "weight_decay": 0.001,
+        "dynamic_rate": 0.2,
+        "architecture": "DAE-04",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "activation": "ReLU",
+        "hidden": [
+          64,
+          128,
+          64
+        ]
+      },
+      "parameters": 21079,
+      "seed_metrics": {
+        "42": 0.6430692136400956,
+        "123": 0.6643762737015521,
+        "2026": 0.6775403061610051
+      },
+      "training_seconds": 239.64681960036978,
+      "count": 3,
+      "mean": 0.661661931167551,
+      "std": 0.017395108405531476,
+      "runs": [
+        {
+          "trial": "e74ec4bab8584feadc5caac6d2c9bb20811a2ac94f8c913555eca940658e6c23",
+          "protocol": "A",
+          "seed": 42,
+          "spec": {
+            "learning_rate": 0.001,
+            "batch_size": 128,
+            "max_epochs": 150,
+            "patience": 15,
+            "dropout": 0.1,
+            "weight_decay": 0.001,
+            "dynamic_rate": 0.2,
+            "architecture": "DAE-04",
+            "objective": "hybrid",
+            "alpha": 0.8,
+            "activation": "ReLU",
+            "hidden": [
+              64,
+              128,
+              64
+            ]
+          },
+          "status": "completed",
+          "parameters": 21079,
+          "best_epoch": 101,
+          "epochs": 116,
+          "validation_rmse": 0.6430692136400956,
+          "validation_mae": 0.3590535494645026,
+          "training_seconds": 82.12108530045953,
+          "validation_seconds": 1.9810745996655896,
+          "effective_pct": 20.00368030270579,
+          "dynamic_pct": 20.00368030270579,
+          "stop_reason": "patience",
+          "checkpoint": "results\\exp03_hyperparameter_tuning\\checkpoints\\e74ec4bab8584feadc5caac6d2c9bb20811a2ac94f8c913555eca940658e6c23.pt",
+          "checkpoint_sha256": "fff96f1af4db5bb17b681265de8db8bbdae72ee604cdf2c7a5cffcba6e522993",
+          "reused_from": null
+        },
+        {
+          "trial": "fc58e6146c64e0c1d1b47a1191353f34f9e929cfefa4adfb35057b5eb14472e6",
+          "protocol": "A",
+          "seed": 123,
+          "spec": {
+            "learning_rate": 0.001,
+            "batch_size": 128,
+            "max_epochs": 150,
+            "patience": 15,
+            "dropout": 0.1,
+            "weight_decay": 0.001,
+            "dynamic_rate": 0.2,
+            "architecture": "DAE-04",
+            "objective": "hybrid",
+            "alpha": 0.8,
+            "activation": "ReLU",
+            "hidden": [
+              64,
+              128,
+              64
+            ]
+          },
+          "status": "completed",
+          "parameters": 21079,
+          "best_epoch": 110,
+          "epochs": 125,
+          "validation_rmse": 0.6643762737015521,
+          "validation_mae": 0.3735025780162421,
+          "training_seconds": 90.88968869962264,
+          "validation_seconds": 3.407064100378193,
+          "effective_pct": 20.00817225672878,
+          "dynamic_pct": 20.00817225672878,
+          "stop_reason": "patience",
+          "checkpoint": "results\\exp03_hyperparameter_tuning\\checkpoints\\fc58e6146c64e0c1d1b47a1191353f34f9e929cfefa4adfb35057b5eb14472e6.pt",
+          "checkpoint_sha256": "80e361d20e0892a31f1ee021237b421962e3f9db09599edbcc29aea3f0f0cd66",
+          "reused_from": null
+        },
+        {
+          "trial": "6c9e9ddd3c261d47b34da6fc36fb94be87d3cf8fd2f06ad927d52ba30fe82a10",
+          "protocol": "A",
+          "seed": 2026,
+          "spec": {
+            "learning_rate": 0.001,
+            "batch_size": 128,
+            "max_epochs": 150,
+            "patience": 15,
+            "dropout": 0.1,
+            "weight_decay": 0.001,
+            "dynamic_rate": 0.2,
+            "architecture": "DAE-04",
+            "objective": "hybrid",
+            "alpha": 0.8,
+            "activation": "ReLU",
+            "hidden": [
+              64,
+              128,
+              64
+            ]
+          },
+          "status": "completed",
+          "parameters": 21079,
+          "best_epoch": 79,
+          "epochs": 94,
+          "validation_rmse": 0.6775403061610051,
+          "validation_mae": 0.37454114280064876,
+          "training_seconds": 66.63604560028762,
+          "validation_seconds": 2.1675822995603085,
+          "effective_pct": 19.98966124840316,
+          "dynamic_pct": 19.98966124840316,
+          "stop_reason": "patience",
+          "checkpoint": "results\\exp03_hyperparameter_tuning\\checkpoints\\6c9e9ddd3c261d47b34da6fc36fb94be87d3cf8fd2f06ad927d52ba30fe82a10.pt",
+          "checkpoint_sha256": "581b0f323fd63ec32135dc0ce9d7c2acf7db4a02f15dce4289bc3d202cb20191",
+          "reused_from": null
+        }
+      ]
+    },
+    "B": {
+      "configuration": "d84fc36e676c0f9362a21567e586e7453a7e32519eb9493856585e0ee4e4a33e",
+      "spec": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "max_epochs": 150,
+        "patience": 15,
+        "dropout": 0,
+        "weight_decay": 0.0001,
+        "dynamic_rate": 0.2,
+        "architecture": "DAE-04",
+        "objective": "hybrid",
+        "alpha": 0.8,
+        "activation": "ReLU",
+        "hidden": [
+          64,
+          128,
+          64
+        ]
+      },
+      "parameters": 21079,
+      "seed_metrics": {
+        "42": 0.6294243623053604,
+        "123": 0.6511436257238011,
+        "2026": 0.6897372343675617
+      },
+      "training_seconds": 322.9885417013429,
+      "count": 3,
+      "mean": 0.6567684074655745,
+      "std": 0.030547328219171756,
+      "runs": [
+        {
+          "trial": "f3bd23e1c47e2b546af41e357e22580e7a4731609656d3c4056f4c2d04a45670",
+          "protocol": "B",
+          "seed": 42,
+          "spec": {
+            "learning_rate": 0.0003,
+            "batch_size": 64,
+            "max_epochs": 150,
+            "patience": 15,
+            "dropout": 0,
+            "weight_decay": 0.0001,
+            "dynamic_rate": 0.2,
+            "architecture": "DAE-04",
+            "objective": "hybrid",
+            "alpha": 0.8,
+            "activation": "ReLU",
+            "hidden": [
+              64,
+              128,
+              64
+            ]
+          },
+          "status": "completed",
+          "parameters": 21079,
+          "best_epoch": 122,
+          "epochs": 137,
+          "validation_rmse": 0.6294243623053604,
+          "validation_mae": 0.3465316008095082,
+          "training_seconds": 110.50816530012526,
+          "validation_seconds": 2.7664820990758017,
+          "effective_pct": 35.957981593145036,
+          "dynamic_pct": 20.00668529372424,
+          "stop_reason": "patience",
+          "checkpoint": "results\\exp03_hyperparameter_tuning\\checkpoints\\f3bd23e1c47e2b546af41e357e22580e7a4731609656d3c4056f4c2d04a45670.pt",
+          "checkpoint_sha256": "c6a5223e570855cf239a013e96c768bbbcd2d6f0fd29551f5815475837961e85",
+          "reused_from": null
+        },
+        {
+          "trial": "5111d488934765dd78d55224e73cb50ff5d9a215849573f0bbc5f67762bf0105",
+          "protocol": "B",
+          "seed": 123,
+          "spec": {
+            "learning_rate": 0.0003,
+            "batch_size": 64,
+            "max_epochs": 150,
+            "patience": 15,
+            "dropout": 0,
+            "weight_decay": 0.0001,
+            "dynamic_rate": 0.2,
+            "architecture": "DAE-04",
+            "objective": "hybrid",
+            "alpha": 0.8,
+            "activation": "ReLU",
+            "hidden": [
+              64,
+              128,
+              64
+            ]
+          },
+          "status": "completed",
+          "parameters": 21079,
+          "best_epoch": 149,
+          "epochs": 150,
+          "validation_rmse": 0.6511436257238011,
+          "validation_mae": 0.3518433170038825,
+          "training_seconds": 145.86787440092303,
+          "validation_seconds": 4.1210608998080716,
+          "effective_pct": 36.0052353347136,
+          "dynamic_pct": 20.011719393586507,
+          "stop_reason": "max_epochs",
+          "checkpoint": "results\\exp03_hyperparameter_tuning\\checkpoints\\5111d488934765dd78d55224e73cb50ff5d9a215849573f0bbc5f67762bf0105.pt",
+          "checkpoint_sha256": "f9536765a04ff45b6dc133d3ddca166b264da1d17776128bbf9d99d1cd28a83a",
+          "reused_from": null
+        },
+        {
+          "trial": "2993e2bfd349efe26a0e91f2ba7c3780b1ee9fb7b27322fd95f44b7ed140c6ae",
+          "protocol": "B",
+          "seed": 2026,
+          "spec": {
+            "learning_rate": 0.0003,
+            "batch_size": 64,
+            "max_epochs": 150,
+            "patience": 15,
+            "dropout": 0,
+            "weight_decay": 0.0001,
+            "dynamic_rate": 0.2,
+            "architecture": "DAE-04",
+            "objective": "hybrid",
+            "alpha": 0.8,
+            "activation": "ReLU",
+            "hidden": [
+              64,
+              128,
+              64
+            ]
+          },
+          "status": "completed",
+          "parameters": 21079,
+          "best_epoch": 53,
+          "epochs": 68,
+          "validation_rmse": 0.6897372343675617,
+          "validation_mae": 0.37637273168746616,
+          "training_seconds": 66.61250200029463,
+          "validation_seconds": 1.904194699949585,
+          "effective_pct": 35.949725977347455,
+          "dynamic_pct": 19.988717537246504,
+          "stop_reason": "patience",
+          "checkpoint": "results\\exp03_hyperparameter_tuning\\checkpoints\\2993e2bfd349efe26a0e91f2ba7c3780b1ee9fb7b27322fd95f44b7ed140c6ae.pt",
+          "checkpoint_sha256": "ad333575ee65be2b449cbe303d9624be31b6eefdb1206a46ccc2ba6a5c968576",
+          "reused_from": null
+        }
+      ]
+    }
+  },
+  "ranking_rule": "Mean validation RMSE; within tolerance prefer fewer parameters then hash",
+  "corruption_rule": "Change 20% rate only for an improvement greater than tie tolerance"
+}

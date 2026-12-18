@@ -1,0 +1,320 @@
+# Milestone 4A — Final Research Audit and Evidence Consolidation
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+All seven planned experiments have been technically completed.
+
+Your task is to audit, consolidate and organize the existing scientific evidence before final academic writing.
+
+Do not write the final paper or presentation yet.
+
+## 1. Preserve existing work
+
+- Do not overwrite exp01–exp07 results.
+- Do not modify original archived research artifacts.
+- Do not retrain completed models unnecessarily.
+- Do not change reported metrics.
+- Do not fabricate findings.
+- Do not publish or push anything to GitHub.
+- Save this exact prompt under `prompts/final_research_audit.txt`.
+
+## 2. Final experimental integrity audit
+
+Inspect all seven experiments.
+
+Verify:
+- Run manifests.
+- Completed evaluation counts.
+- Model checkpoint fingerprints.
+- Prediction archive fingerprints.
+- Split and mask consistency.
+- Validation-only model selection.
+- Preprocessing restrictions.
+- Protocol B unavailable-target exclusion.
+- Observed-value preservation.
+- Metric aggregation.
+- Notebook outputs.
+- Figure availability.
+
+Run the complete automated test suite.
+
+Reuse existing independent verifiers in read-only mode where possible.
+
+Do not repeat expensive model fitting or inference.
+
+Produce a consolidated experiment integrity table.
+
+## 3. ReMasker methodological audit
+
+Exp07 used an independently implemented, reduced-budget inductive masked autoencoder.
+
+Its five-epoch training budget differs substantially from the original published training regime.
+
+Review:
+- Upstream paper and implementation provenance.
+- Architecture deviations.
+- Reconstruction objective.
+- Min-max normalization.
+- Bounded output activation.
+- Validation learning curves.
+- Best checkpoint epochs.
+- Whether validation error was still improving at the epoch limit.
+- Training feature ranges versus validation feature values.
+- Error concentration across features.
+- Extreme-value sensitivity.
+
+Investigate whether the unusually large Gas Sensor reconstruction errors are associated with scaling, output restrictions, inadequate training, implementation issues, or other measurable factors.
+
+Do not assume any explanation without evidence.
+
+As a diagnostic, compare validation reconstruction against:
+- Training-feature mean prediction.
+- Training-feature median prediction.
+- Initial untrained attention model.
+- Existing five-epoch selected attention model.
+
+Use validation data only.
+
+If the learning curves suggest significant undertraining, propose a bounded 30–50 epoch validation-only sensitivity experiment using seed 42 on each dataset.
+
+Estimate the computation from measured runtimes.
+
+Do not launch that additional training automatically. Report the proposed experiment for approval first.
+
+Preserve the existing exp07 results.
+
+Use the scientifically appropriate name "reduced-budget ReMasker-inspired inductive implementation" if the deviations prevent describing it as a faithful ReMasker reproduction.
+
+## 4. Consolidated experimental results
+
+Create a master summary of all seven experiments.
+
+For each experiment include:
+- Research question.
+- Dataset.
+- Training protocol.
+- Experimental variables.
+- Models.
+- Missingness mechanism.
+- Missingness rates.
+- Seeds.
+- Evaluation metrics.
+- Main numerical findings.
+- Supported conclusions.
+- Unsupported conclusions.
+- Limitations.
+- Exact source artifact paths.
+
+Keep validation and test results clearly separated.
+
+Distinguish newly executed evaluations from reused historical references.
+
+Do not double-count reused predictions as independent evaluations.
+
+## 5. Hypothesis assessment
+
+Review the original research proposal and research plan.
+
+Create an evidence matrix for each original hypothesis.
+
+For every hypothesis include:
+- Original hypothesis wording.
+- Relevant experiments.
+- Supporting evidence.
+- Contradictory evidence.
+- Numerical results.
+- Final assessment.
+- Limitations.
+
+Use supported, partially supported, unsupported or inconclusive as appropriate.
+
+Do not force favorable conclusions.
+
+## 6. Master numerical tables
+
+Produce consolidated, publication-ready tables for:
+
+A. Dataset characteristics and partitions.
+
+B. Original versus optimized DAE architecture and hyperparameters.
+
+C. Controlled loss-function ablation.
+
+D. Credit Card MCAR benchmark.
+
+E. Gas Sensor MCAR benchmark.
+
+F. Relative DAE versus forest robustness.
+
+G. Chronological Gas Sensor evaluation.
+
+H. Matched MCAR and MAR benchmark.
+
+I. Reduced-budget ReMasker comparison.
+
+J. Comparable inference-time measurements.
+
+K. Residual distribution analysis.
+
+L. Model parameter counts and training budgets.
+
+Every numerical entry must be traceable to a saved source artifact.
+
+Record whether the value is a mean, sample standard deviation, paired mean difference, paired relative improvement or ratio of aggregate means.
+
+Avoid silently mixing different aggregation methods.
+
+## 7. Select the strongest publication figures
+
+The final IEEE paper has a strict six-page limit including references.
+
+Review the figures from all seven experiments.
+
+Select approximately four to six candidate figures or compact multi-panel figures that communicate the most important research findings.
+
+Prioritize:
+- Loss-function ablation.
+- MCAR robustness.
+- Cross-dataset differences.
+- Matched MCAR versus MAR.
+- Accuracy versus inference efficiency.
+
+Treat the reduced-budget ReMasker comparison cautiously.
+
+Reuse existing measured data.
+
+Create compact IEEE-compatible versions where necessary.
+
+Ensure:
+- Readable fonts.
+- Consistent model naming.
+- Consistent visual encodings.
+- Appropriate axis labels.
+- Correct uncertainty representation.
+- No misleading axis ranges.
+- PNG and vector PDF output.
+
+Do not include every generated experimental figure in the paper.
+
+## 8. Literature verification
+
+Review the original proposal, progress report, research references and cited methods.
+
+Verify:
+- Author names.
+- Paper titles.
+- Publication years.
+- Journals or conferences.
+- DOI or official publication URL.
+- Relevance to the claims being supported.
+
+Prioritize original research sources.
+
+Distinguish the bounded iterative forest implementation from exact MissForest.
+
+Distinguish the BayesianRidge iterative imputer from full multiple imputation with posterior sampling.
+
+Distinguish the reduced-budget ReMasker-inspired model from the original published method.
+
+If network access is unavailable, flag unverified references rather than inventing bibliographic information.
+
+Create a verified bibliography candidate list.
+
+The professor requires IEEE reference formatting with alphabetical ordering.
+
+## 9. Research narrative and paper planning
+
+Propose an outline for a six-page IEEE conference paper.
+
+Do not draft submission-ready academic paragraphs.
+
+For each proposed section specify:
+- Purpose.
+- Key questions.
+- Evidence to include.
+- Relevant experiment identifiers.
+- Candidate tables and figures.
+- Approximate page allocation.
+
+Respect the course requirement that students produce the initial academic writing and AI assists with refinement.
+
+Prepare factual evidence notes that the authors can use to write their own paragraphs.
+
+## 10. Reproducibility and submission audit
+
+Inspect the repository for:
+- All seven experiment notebooks.
+- Exact prompts.
+- Reusable source code.
+- Configuration files.
+- Automated tests.
+- Dependency declarations.
+- Dataset acquisition instructions.
+- Result tables.
+- Figures.
+- Logs.
+- Reproduction commands.
+- Third-party attribution.
+
+Check for:
+- Private account information.
+- Sensitive HTML conversation exports.
+- Credentials or secrets.
+- Absolute local file paths that prevent portability.
+- Unnecessary generated artifacts.
+- Oversized Git files.
+- Unlicensed third-party source code.
+- Missing dependencies.
+- Temporary scripts required for reproduction but stored only inside `.venv`.
+
+Move or reproduce essential temporary utility scripts in an appropriate tracked source location where necessary, without changing experimental results.
+
+Do not publish the repository.
+
+## 11. Deliverables
+
+Create:
+
+`documentation/final_research_audit.md`
+
+`documentation/research_evidence_matrix.md`
+
+`documentation/hypothesis_assessment.md`
+
+`documentation/paper_outline.md`
+
+`documentation/verified_references.md`
+
+`documentation/submission_readiness.md`
+
+`results/research_summary/`
+
+Inside the research summary directory include:
+- Master numerical tables.
+- Source artifact mapping.
+- Selected publication figures.
+- Figure captions as factual notes.
+- Experiment completion summary.
+- Integrity summary.
+
+## 12. Final report
+
+Provide:
+1. Overall repository status.
+2. Automated test results.
+3. Final experimental integrity results.
+4. ReMasker methodological audit.
+5. Whether additional validation-only training is recommended.
+6. Consolidated scientific findings.
+7. Final hypothesis assessments.
+8. Recommended figures and tables.
+9. Proposed six-page paper structure.
+10. Verified and unverified literature references.
+11. Reproducibility concerns.
+12. Submission blockers.
+13. Created files.
+14. Recommended next steps.
+
+Stop after the audit and evidence consolidation.
+
+Do not write the final academic paper, create the final presentation, perform unauthorized additional experiments or publish the repository.

@@ -1,0 +1,19 @@
+{
+  "dataset": "credit_card",
+  "raw_dir": "data/raw",
+  "output_dir": "results/exp01_classical_baselines",
+  "split_version": "group_exact_v1",
+  "ratios": [0.70, 0.15, 0.15],
+  "seeds": [42, 123, 2026],
+  "rate": 0.20,
+  "pilot": {"train": 1500, "validation": 350},
+  "native_threads": 1,
+  "working_memory_mib": 64,
+  "models": {
+    "mean": [{"strategy": "mean"}],
+    "knn": [{"n_neighbors": 3}, {"n_neighbors": 5}, {"n_neighbors": 10}],
+    "iterative_bayesian": [{"max_iter": 10, "sample_posterior": false, "tol": 0.001, "skip_complete": false}],
+    "iterative_forest": [{"max_iter": 2, "sample_posterior": false, "tol": 0.001, "skip_complete": false, "forest": {"n_estimators": 8, "max_depth": 6, "min_samples_leaf": 5, "n_jobs": 1}}]
+  }
+}
+

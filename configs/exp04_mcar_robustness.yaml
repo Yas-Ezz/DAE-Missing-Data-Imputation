@@ -1,0 +1,15 @@
+{
+  "exp02_dir": "results/exp02_dae_architectures",
+  "exp03_dir": "results/exp03_hyperparameter_tuning",
+  "output_dir": "results/exp04_mcar_robustness",
+  "rates": [10, 20, 30, 40, 50],
+  "rate_matched_rates": [10, 50],
+  "minimum_dynamic_rate": 0.05,
+  "mask_seed_namespace": 404,
+  "timing_repeats": 2,
+  "warmup_rows": 128,
+  "workers": 4,
+  "historical_metric_atol": 0.00000001,
+  "historical_prediction_atol": 0.000001
+}
+

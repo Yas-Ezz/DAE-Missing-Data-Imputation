@@ -1,0 +1,335 @@
+# Milestone 4B — Final ReMasker Training-Budget Sensitivity Analysis
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders research project.
+
+## 1. Current status
+
+All seven planned experiments and the final research audit are complete.
+
+The final audit confirmed:
+- 61 automated tests passed.
+- Seven experiment verifiers passed.
+- 684 saved prediction archives verified.
+- 654 newly generated holdout prediction sets.
+- Seven executed experiment notebooks.
+- Twelve consolidated numerical tables.
+- Five publication figure candidates.
+
+Read the following files before proceeding:
+
+- documentation/final_research_audit.md
+- documentation/exp07_execution.md
+- documentation/evaluation_protocol.md
+- documentation/research_evidence_matrix.md
+- documentation/hypothesis_assessment.md
+- results/research_summary/remasker_validation_diagnostics.csv
+- results/research_summary/remasker_validation_features.csv
+- results/research_summary/remasker_validation_curves.csv
+- results/exp07_remasker_comparison/selection.json
+- configs/exp07_remasker_comparison.yaml
+
+The previously proposed validation-only sensitivity experiment is now authorized.
+
+## 2. Research objective
+
+Investigate whether the five-epoch training budget contributed to the poor performance of the reduced-budget ReMasker-inspired inductive implementation.
+
+The original audit found:
+- Improvement relative to untrained initialization.
+- Validation errors greater than training-mean imputation.
+- Four of six Gas Sensor runs selected epoch five.
+- Concentration of squared error in features with wide training ranges.
+- Insufficient evidence to isolate the effects of architecture, optimization, scaling and training duration.
+
+This experiment must isolate the effect of extending the training budget as closely as possible.
+
+Do not attempt to force a favorable result for either neural model.
+
+## 3. Preservation requirements
+
+- Preserve all exp01–exp07 artifacts.
+- Preserve original checkpoints and predictions.
+- Do not change any previously reported numerical results.
+- Do not overwrite historical integrity reports.
+- Do not retrain the DAE or classical baselines.
+- Do not conduct a hyperparameter search.
+- Do not reinstall dependencies.
+- Do not publish anything to GitHub.
+- Do not draft the final paper or presentation.
+
+Save this exact prompt as:
+
+prompts/remasker_budget_sensitivity.txt
+
+## 4. Frozen experimental design
+
+Use four full-data training runs:
+
+1. Credit Card — Protocol A — seed 42.
+2. Credit Card — Protocol B — seed 42.
+3. Gas Sensor — Protocol A — seed 42.
+4. Gas Sensor — Protocol B — seed 42.
+
+Reuse the exact original exp07:
+- Training and validation partitions.
+- Training availability masks.
+- Validation observation masks.
+- Feature ordering.
+- Train-only min-max normalization.
+- Common standardized evaluation scale.
+- Initialization procedure.
+- Random seed.
+- Model architecture.
+- Re-masking mechanism.
+- Reconstruction objective.
+- Optimizer settings.
+- Batch size.
+
+The frozen architecture should contain:
+- Width 16.
+- Four attention heads.
+- Two encoder blocks.
+- One decoder block.
+- Feed-forward ratio four.
+- 10,257 trainable parameters.
+- Bounded shifted-tanh output.
+
+The frozen training settings should include:
+- AdamW.
+- Learning rate 0.001.
+- Betas 0.9 and 0.95.
+- Weight decay 0.01.
+- Batch size 128.
+- Target total masking rate 50%.
+
+Verify these settings against the actual historical artifacts.
+
+The saved configurations are authoritative.
+
+Change only the training duration and early-stopping policy required to observe longer learning trajectories.
+
+## 5. Extended training schedule
+
+Train each model from its original seeded initialization in a separate diagnostic directory.
+
+Use a maximum of 50 epochs.
+
+Record validation metrics at every epoch.
+
+Explicitly report the results at:
+- Epoch 1.
+- Epoch 5.
+- Epoch 10.
+- Epoch 20.
+- Epoch 30.
+- Epoch 40.
+- Epoch 50.
+
+Use the following prespecified stopping policy:
+- Complete at least 30 epochs unless a genuine numerical or resource failure occurs.
+- After epoch 30, allow stopping if ten consecutive epochs have elapsed without a new minimum validation RMSE.
+- Otherwise continue until epoch 50.
+
+Report any unobserved scheduled epochs as not reached. Do not interpolate or fabricate their results.
+
+Save the best validation checkpoint and the latest training checkpoint separately.
+
+Verify that the first five epochs reproduce the original seed-42 learning trajectory within a documented numerical tolerance wherever deterministic conditions match.
+
+If the trajectory differs, investigate and document the discrepancy before interpreting the extended comparison.
+
+Do not modify the original checkpoints to force compatibility.
+
+## 6. Strict validation-only evaluation
+
+Do not evaluate the newly trained models on test data.
+
+Do not open historical held-out prediction scores to make training or selection decisions.
+
+Use the original 20% MCAR validation masks exclusively.
+
+Verify:
+- No fitting on validation or test data.
+- No supervision from originally unavailable Protocol B targets.
+- Observed-value preservation.
+- Identical preprocessing statistics.
+- Identical validation masks.
+- Correct conversion into the original evaluation scale.
+
+## 7. Comparison references
+
+For each dataset and protocol at seed 42, compare against:
+- Training-feature mean.
+- Training-feature median.
+- Seeded untrained attention model.
+- Original five-epoch attention model.
+- Extended attention model.
+- Frozen optimized DAE validation score.
+
+Use the exact same validation rows, masks and scoring scale.
+
+Do not compare single-seed extended results directly against three-seed historical means as though they were paired.
+
+Report both the epoch-five score and the best score within the original five-epoch budget where applicable.
+
+## 8. Evaluation metrics
+
+Record at every epoch:
+- Masked validation RMSE.
+- Masked validation MAE.
+- Training reconstruction loss.
+- Training duration.
+- Validation duration.
+- Effective input missingness.
+- Peak memory usage.
+- Learning rate.
+
+For selected diagnostic checkpoints also report:
+- Per-feature standardized RMSE and MAE.
+- Median absolute residual.
+- 90th, 95th and 99th percentile absolute residual.
+- Largest 1% squared-error contribution.
+- Error contribution from out-of-training-range targets.
+- Feature-level error concentration.
+
+Reuse the existing validation diagnostic framework where possible.
+
+## 9. Research questions
+
+Determine:
+1. Does validation performance continue improving beyond epoch five?
+2. How much does the extended budget reduce RMSE and MAE?
+3. Does the extended model outperform training-mean imputation?
+4. Does it outperform training-median imputation?
+5. Does it approach the optimized DAE's validation performance?
+6. Does feature-level error concentration decrease?
+7. Does the model appear to plateau or remain undertrained?
+8. Do the two training information regimes respond differently?
+
+Treat these as exploratory single-seed diagnostics.
+
+Do not claim statistical significance or general superiority.
+
+Do not interpret failure to improve as proof that the published ReMasker method is ineffective.
+
+## 10. Computational execution
+
+Use the existing CPU PyTorch environment.
+
+Maintain one native CPU thread unless the original configuration specifies otherwise.
+
+Implement incremental atomic checkpointing and resume support.
+
+Before launching:
+- Check that no duplicate experiment process is active.
+- Verify available disk space and memory.
+- Verify compatibility with historical inputs.
+
+Do not restart completed diagnostic configurations.
+
+Avoid excessive polling and repeated progress messages that consume Codex usage.
+
+If interrupted, preserve checkpoints and an accurate completed/pending manifest.
+
+## 11. Output directory
+
+Keep all new experimental artifacts separate:
+
+results/research_summary/remasker_budget_sensitivity/
+
+Include:
+- Frozen diagnostic configuration.
+- Input fingerprints.
+- Run manifest.
+- Per-epoch training histories.
+- Validation metrics.
+- Baseline reference metrics.
+- Per-feature diagnostics.
+- Residual analysis.
+- Best checkpoints.
+- Latest checkpoints.
+- Runtime summaries.
+- Integrity verification.
+- Logs.
+- Figures.
+
+Create reusable source modules under src/ and appropriate automated tests.
+
+Exclude large checkpoints from future routine Git staging.
+
+## 12. Figures
+
+Generate three compact figures:
+
+1. Validation RMSE versus epoch, with separate dataset and protocol panels.
+2. Five-epoch versus extended-budget performance, including mean, median and optimized DAE references.
+3. Validation RMSE versus cumulative training time.
+
+Use actual measured results only.
+
+Save PNG and vector PDF versions.
+
+Make the figures readable within an IEEE paper or presentation.
+
+## 13. Integrity verification
+
+Verify:
+- All four completed diagnostic runs.
+- Frozen input fingerprints.
+- Historical checkpoint preservation.
+- Deterministic initialization.
+- Validation-only evaluation.
+- Best-checkpoint selection.
+- Saved metric reproduction.
+- Checkpoint resume functionality.
+
+Run the automated test suite.
+
+Confirm that exp01–exp07 historical artifacts remain unchanged.
+
+## 14. Documentation
+
+Create:
+
+documentation/remasker_budget_sensitivity.md
+
+Update the research summary index to link to the new diagnostic.
+
+Add a separate methodological note to the final research audit without altering its historical results.
+
+Explain:
+- Why the extended experiment was conducted.
+- Which conditions remained fixed.
+- Which training-budget settings changed.
+- Whether undertraining appears to have contributed to the original performance gap.
+- What remains unresolved.
+- Why this is not a reproduction of the published ReMasker method.
+
+Keep the original 48 held-out exp07 evaluations separate from this new validation-only diagnostic.
+
+## 15. Completion report
+
+Provide:
+
+1. Automated test results.
+2. Completed training runs.
+3. Historical input verification.
+4. First-five-epoch reproduction checks.
+5. Validation RMSE and MAE at the scheduled epochs.
+6. Best epoch for each configuration.
+7. Relative improvement over the original five-epoch budget.
+8. Comparison against training mean and median.
+9. Comparison against the frozen optimized DAE.
+10. Feature-level and residual findings.
+11. Training duration and memory use.
+12. Generated figures and files.
+13. Integrity verification.
+14. Whether longer training materially improves performance.
+15. Recommended interpretation for the final IEEE paper.
+16. Remaining methodological limitations.
+
+Report actual measured outcomes only.
+
+Stop after completing the diagnostic and its documentation.
+
+Do not launch further experiments, perform test evaluation, write the final academic paper, create the presentation or publish the repository.

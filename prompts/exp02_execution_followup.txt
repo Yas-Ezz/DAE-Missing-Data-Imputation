@@ -1,0 +1,54 @@
+Continue exp02_dae_architectures from its current implemented but previously blocked state.
+
+The environment issue has been resolved manually.
+
+Verified terminal outputs:
+- Python: 3.11.9
+- PyTorch: 2.7.1+cpu
+- CUDA: False (expected)
+- Random tensor generation: successful
+- pip check: No broken requirements found
+
+The Microsoft Visual C++ Redistributable was installed, resolving WinError 126.
+
+Do not reinstall PyTorch or rebuild the existing implementation unnecessarily.
+
+Proceed as follows:
+
+1. Verify PyTorch availability in the existing `.venv` environment.
+2. Run the complete automated test suite, including the five previously skipped PyTorch-dependent tests.
+3. Verify all six exp01 input fingerprints again.
+4. Execute the neural network pilot.
+5. Validate gradients, masking, reconstruction losses, checkpoint restoration, reproducibility and observed-value preservation.
+6. If all tests and the pilot pass, execute all 24 planned DAE training runs using the existing configuration.
+7. Use incremental checkpointing and resume functionality.
+8. Select architectures exclusively using validation RMSE.
+9. Evaluate frozen checkpoints on the shared held-out test masks.
+10. Generate all planned metrics, tables, figures and executed notebook outputs.
+11. Run the independent exp02 integrity verifier.
+12. Update the README, research plan, execution status and experiment mapping.
+13. Save this exact prompt in `prompts/exp02_execution_followup.txt`.
+
+Preserve all exp01 results and original research artifacts.
+
+Follow the original exp02 specification for all experimental settings and reporting requirements.
+
+Provide the complete execution report, including:
+- Automated test results.
+- Pilot results and runtime assessment.
+- Completed training runs.
+- Validation architecture rankings.
+- Test RMSE and MAE with mean and standard deviation.
+- Protocol A and B results.
+- Paired comparisons against classical baselines.
+- Mask-aware versus non-mask-aware comparisons.
+- Undercomplete versus overcomplete comparisons.
+- Convergence and early stopping.
+- Training and inference times.
+- Integrity verification.
+- Remaining limitations.
+- Recommended architecture for exp03 based exclusively on validation results.
+
+If any test or pilot fails, investigate and resolve it before starting full training.
+
+Do not proceed to exp03.

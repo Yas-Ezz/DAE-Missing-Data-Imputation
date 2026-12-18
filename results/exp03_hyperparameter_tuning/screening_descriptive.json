@@ -1,0 +1,186 @@
+{
+  "A": {
+    "marginal_screening": {
+      "dropout": {
+        "0": {
+          "n": 4,
+          "mean_validation_rmse": 0.6742688934612178
+        },
+        "0.1": {
+          "n": 3,
+          "mean_validation_rmse": 0.6498897871733883
+        },
+        "0.2": {
+          "n": 9,
+          "mean_validation_rmse": 0.6852067995017529
+        }
+      },
+      "weight_decay": {
+        "0": {
+          "n": 4,
+          "mean_validation_rmse": 0.6952854230589158
+        },
+        "0.0001": {
+          "n": 5,
+          "mean_validation_rmse": 0.6623700032540927
+        },
+        "0.001": {
+          "n": 7,
+          "mean_validation_rmse": 0.6743734889106694
+        }
+      },
+      "hidden": {
+        "[30, 37, 44, 37, 30]": {
+          "n": 5,
+          "mean_validation_rmse": 0.7008181071214461
+        },
+        "[64, 128, 64]": {
+          "n": 4,
+          "mean_validation_rmse": 0.6710887983415779
+        },
+        "[64, 64]": {
+          "n": 7,
+          "mean_validation_rmse": 0.6607372002724671
+        }
+      }
+    },
+    "matched_mask_pair": [
+      {
+        "spec": {
+          "learning_rate": 0.003,
+          "batch_size": 128,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.2,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-02",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "ReLU",
+          "hidden": [
+            30,
+            37,
+            44,
+            37,
+            30
+          ]
+        },
+        "validation_rmse": 0.7046947753177684
+      },
+      {
+        "spec": {
+          "learning_rate": 0.003,
+          "batch_size": 128,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.2,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "ReLU",
+          "hidden": [
+            30,
+            37,
+            44,
+            37,
+            30
+          ]
+        },
+        "validation_rmse": 0.7046660245683014
+      }
+    ]
+  },
+  "B": {
+    "marginal_screening": {
+      "dropout": {
+        "0": {
+          "n": 3,
+          "mean_validation_rmse": 0.654085539053376
+        },
+        "0.1": {
+          "n": 7,
+          "mean_validation_rmse": 0.675299706330855
+        },
+        "0.2": {
+          "n": 6,
+          "mean_validation_rmse": 0.6667004791072803
+        }
+      },
+      "weight_decay": {
+        "0": {
+          "n": 5,
+          "mean_validation_rmse": 0.6590960311061008
+        },
+        "0.0001": {
+          "n": 5,
+          "mean_validation_rmse": 0.6622470748287815
+        },
+        "0.001": {
+          "n": 6,
+          "mean_validation_rmse": 0.6804736510742306
+        }
+      },
+      "hidden": {
+        "[30, 37, 44, 37, 30]": {
+          "n": 3,
+          "mean_validation_rmse": 0.694334234809356
+        },
+        "[64, 128, 64]": {
+          "n": 12,
+          "mean_validation_rmse": 0.6635873390194377
+        },
+        "[64, 64]": {
+          "n": 1,
+          "mean_validation_rmse": 0.643506663458475
+        }
+      }
+    },
+    "matched_mask_pair": [
+      {
+        "spec": {
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.2,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-02",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "ReLU",
+          "hidden": [
+            64,
+            128,
+            64
+          ]
+        },
+        "validation_rmse": 0.6577237397890373
+      },
+      {
+        "spec": {
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "max_epochs": 150,
+          "patience": 15,
+          "dropout": 0.2,
+          "weight_decay": 0,
+          "dynamic_rate": 0.2,
+          "architecture": "DAE-04",
+          "objective": "hybrid",
+          "alpha": 0.8,
+          "activation": "ReLU",
+          "hidden": [
+            64,
+            128,
+            64
+          ]
+        },
+        "validation_rmse": 0.64760317098653
+      }
+    ]
+  }
+}

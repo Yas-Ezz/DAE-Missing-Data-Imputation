@@ -1,0 +1,156 @@
+{
+  "mode": "full",
+  "config": {
+    "exp02_dir": "results/exp02_dae_architectures",
+    "exp03_dir": "results/exp03_hyperparameter_tuning",
+    "output_dir": "results/exp04_mcar_robustness",
+    "rates": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "rate_matched_rates": [
+      10,
+      50
+    ],
+    "minimum_dynamic_rate": 0.05,
+    "mask_seed_namespace": 404,
+    "timing_repeats": 2,
+    "warmup_rows": 128,
+    "workers": 4,
+    "historical_metric_atol": 1e-08,
+    "historical_prediction_atol": 1e-06
+  },
+  "references": {
+    "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+    "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+    "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+    "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+    "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+    "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+    "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7"
+  },
+  "torch": "2.7.1+cpu",
+  "sklearn": "1.9.1",
+  "sources": {
+    "exp04_mcar_robustness.py": "e61fe6d43a0a546e6cc54112a39b47df3c66cea55cae05d07b06e5ab2745ddac",
+    "exp04_metrics.py": "ed47ff097da3ebcd42b4da54936fa1b4cda3237734abd16fa40e74ec0b31fb9a"
+  },
+  "champion_specs": {
+    "A": {
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "max_epochs": 150,
+      "patience": 15,
+      "dropout": 0.1,
+      "weight_decay": 0.001,
+      "dynamic_rate": 0.2,
+      "architecture": "DAE-04",
+      "objective": "hybrid",
+      "alpha": 0.8,
+      "activation": "ReLU",
+      "hidden": [
+        64,
+        128,
+        64
+      ]
+    },
+    "B": {
+      "learning_rate": 0.0003,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 15,
+      "dropout": 0,
+      "weight_decay": 0.0001,
+      "dynamic_rate": 0.2,
+      "architecture": "DAE-04",
+      "objective": "hybrid",
+      "alpha": 0.8,
+      "activation": "ReLU",
+      "hidden": [
+        64,
+        128,
+        64
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "seed": 42,
+      "sizes": {
+        "train": 21000,
+        "validation": 4500,
+        "test": 4500
+      },
+      "row_index_overlap": 0,
+      "exact_group_overlap": 0,
+      "split_hashes": {
+        "train": "b2b524d253a4642e4cce11de7d698ab9f448fdad2bd505376d21136bec7ec79a",
+        "validation": "367c9760bec88902f5399494120eadfb52672dfd65330d9404bdd372de249274",
+        "test": "7a95ad7e3fd0b3a146e9fe7565e3286bd6fddfe297b43c19310674ad6dc92093"
+      },
+      "mask_hashes": {
+        "train": "e8b9b46087279f6ca57b223c4ab539e090263836a2bf4f9c2e9106e021eacfc0",
+        "validation": "e31fca29ca45812adeae45f5cec602309f5ad58254608ff150293f0be3d27765",
+        "test": "8d93996bc6ea86133c13286676e59de9dd054349bbb1e83f25e65f1be16a6849"
+      },
+      "missing_pct": {
+        "train": 19.940786749482402,
+        "validation": 19.92367149758454,
+        "test": 19.828985507246376
+      }
+    },
+    {
+      "seed": 123,
+      "sizes": {
+        "train": 21000,
+        "validation": 4500,
+        "test": 4500
+      },
+      "row_index_overlap": 0,
+      "exact_group_overlap": 0,
+      "split_hashes": {
+        "train": "fab8717e8151b66c6bde2278ea26005ee265ed570f1cccc87d9c149c147609b8",
+        "validation": "d280349becfc1e459231e5ff30b0141fabbd14cee3864636710551ef9e4abe5d",
+        "test": "a2d544785bfab1ed01149c06137bbb4e274d1311269d9808ffc0fc99ecde9e12"
+      },
+      "mask_hashes": {
+        "train": "da0ebad139ad958a978f3168c882d79f31c4219f509cfe331326fdf83d8d1253",
+        "validation": "d99d11da247fb264fb6348e7973c0ad4cb848da272d29105fc4bf57b10c845ce",
+        "test": "05e8932f6aca3bb18b39db1c194332b9eeee9b4ce98ff563dd208594e31004e1"
+      },
+      "missing_pct": {
+        "train": 19.994824016563147,
+        "validation": 19.89951690821256,
+        "test": 19.935265700483093
+      }
+    },
+    {
+      "seed": 2026,
+      "sizes": {
+        "train": 21000,
+        "validation": 4500,
+        "test": 4500
+      },
+      "row_index_overlap": 0,
+      "exact_group_overlap": 0,
+      "split_hashes": {
+        "train": "9a8f1fcb4f552147b1ea19f2842a6b52cc87c2c69ba5d5ea9164ca0e5e438648",
+        "validation": "1fa34f2e83248fe53bf32b27d9786d3ecd8e8327932e9314e69fe7d332162eee",
+        "test": "8be3c7d8f778be15c28108327bb88775f2c095335442d777a5e6bc026c10d780"
+      },
+      "mask_hashes": {
+        "train": "1dca87dfb4b22866c11c7b567aef9342fb4a38d0dd4df9df6f4e6719a9912f5a",
+        "validation": "29b6e361e0751bd4cf65565597fac9682eab69fef22a50529dda8235eaf5088a",
+        "test": "2cbe02b37c62e0b512d8434f689ec0e6d9134fcc3ad2a503931e8965e6b765b8"
+      },
+      "missing_pct": {
+        "train": 19.948447204968943,
+        "validation": 20.093719806763286,
+        "test": 20.018357487922707
+      }
+    }
+  ]
+}

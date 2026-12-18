@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "config_sha256": "8d09d538201aad28ff2d51f52c4abd47ee12d11a9319c67809ca7aaf70fe8992",
+  "resources": {
+    "python": "3.11.9",
+    "logical_cpus": 8,
+    "physical_cpus": 4,
+    "ram_bytes": 16965230592,
+    "available_ram_bytes": 5231558656,
+    "disk_free_bytes": 40681119744,
+    "process_rss_bytes": 305254400,
+    "process_peak_working_set_bytes": 318210048
+  },
+  "primary_expected": 150,
+  "inference": {
+    "repeats": 2,
+    "warmup_rows": 128,
+    "threads": 1,
+    "working_memory_mib": 64,
+    "boundary": "prepared masked inputs to full transform output",
+    "timed_calls_serial": true
+  },
+  "primary_completed": 150,
+  "primary_reused_predictions": 30,
+  "restored_exp03_models": 6,
+  "classical_refits": 24,
+  "secondary_new_checkpoints": 12,
+  "secondary_test_evaluations": 12,
+  "secondary_20pct_reference_rows": 6,
+  "secondary_unexecuted_rates": [
+    30,
+    40
+  ],
+  "secondary_selection_sha256": "e3289d1b1e711e7fec269d8fdb85ad081d44d38ab809c92506f8bd7fe2cf9035"
+}

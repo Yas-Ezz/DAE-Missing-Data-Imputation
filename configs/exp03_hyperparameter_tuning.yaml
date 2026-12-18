@@ -1,0 +1,19 @@
+{
+  "exp02_dir": "results/exp02_dae_architectures",
+  "output_dir": "results/exp03_hyperparameter_tuning",
+  "screen_budget_per_protocol": 16,
+  "workers": 4,
+  "search_seed": 2026,
+  "tie_tolerance": 0.0001,
+  "corruption_rates": [0.05, 0.10, 0.20],
+  "screen_epochs": 150,
+  "screen_patience": 15,
+  "pilot": {"train_rows": 1500, "validation_rows": 350, "max_epochs": 3, "patience": 2},
+  "space": {
+    "learning_rate": [0.0003, 0.001, 0.003], "batch_size": [64, 128, 256],
+    "dropout": [0, 0.1, 0.2], "weight_decay": [0, 0.0001, 0.001],
+    "activation": ["ReLU", "LeakyReLU", "Tanh"],
+    "hidden": [[30,37,44,37,30], [64,128,64], [64,64]]
+  }
+}
+

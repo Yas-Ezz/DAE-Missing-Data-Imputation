@@ -1,0 +1,12 @@
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+narwhals==2.28.0
+threadpoolctl==3.8.0
+cloudpickle==3.1.2
+matplotlib==3.11.2
+psutil==7.2.2
+# Exp02 also uses the CPU PyTorch wheel pinned in the README.
+
+nbformat==5.11.1

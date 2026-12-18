@@ -1,0 +1,5 @@
+case,epochs,best_epoch,stop_reason,training_seconds,validation_seconds,process_peak_working_set_bytes
+credit_card_A_42,30,19,patience,145.23579409951344,18.94648530019913,448708608
+credit_card_B_42,34,24,patience,161.16328449966386,21.07375109998975,449249280
+gas_sensor_A_42,30,8,patience,461.2950372004416,124.80297099973541,540438528
+gas_sensor_B_42,30,16,patience,356.485229299753,98.16849519975949,550727680

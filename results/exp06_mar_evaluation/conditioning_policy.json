@@ -1,0 +1,18 @@
+{
+  "features": {
+    "credit_card": "LIMIT_BAL",
+    "gas_sensor": "sensor_feature_1"
+  },
+  "slope": 1.0,
+  "reference": "Protocol B originally available training conditioning cells",
+  "control": "uniform eligible subset conditional on realized MAR count",
+  "rng": "SeedSequence([namespace, dataset tag, seed, rate, pilot flag]).spawn(2)",
+  "rates": [
+    20,
+    40
+  ],
+  "dataset_order": [
+    "credit_card",
+    "gas_sensor"
+  ]
+}

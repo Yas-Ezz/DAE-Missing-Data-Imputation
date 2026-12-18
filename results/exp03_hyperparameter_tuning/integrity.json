@@ -1,0 +1,9 @@
+{
+  "verified_prediction_artifacts": 6,
+  "scored_entries": 123750,
+  "verified_pairs": 24,
+  "verified_reference_inputs": 6,
+  "frozen_selection_sha256": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+  "exp01_metrics_sha256": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+  "exp02_metrics_sha256": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216"
+}

@@ -1,0 +1,123 @@
+{
+  "exp01": {
+    "status": "passed",
+    "verified_prediction_artifacts": 24,
+    "scored_entries_across_artifacts": 495000,
+    "verified_aggregate_rows": 78,
+    "expected_test_runs": 24
+  },
+  "exp02": {
+    "status": "passed",
+    "verified_prediction_artifacts": 24,
+    "scored_entries_across_artifacts": 495000,
+    "exp01_manifest_sha256": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b"
+  },
+  "exp03": {
+    "status": "passed",
+    "verified_prediction_artifacts": 6,
+    "scored_entries": 123750,
+    "verified_pairs": 24,
+    "verified_reference_inputs": 6,
+    "frozen_selection_sha256": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+    "exp01_metrics_sha256": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+    "exp02_metrics_sha256": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216"
+  },
+  "exp04": {
+    "status": "passed",
+    "verified_primary_artifacts": 150,
+    "verified_secondary_artifacts": 12,
+    "verified_prediction_artifacts": 162,
+    "scored_entries": 5017356,
+    "verified_masks": 30,
+    "reused_20pct_files": 30,
+    "verified_reference_hashes": {
+      "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+      "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+      "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+      "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+      "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+      "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+      "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7"
+    },
+    "verified_training_mask_cases": 6,
+    "config_sha256": "8d09d538201aad28ff2d51f52c4abd47ee12d11a9319c67809ca7aaf70fe8992"
+  },
+  "exp05": {
+    "status": "passed",
+    "verified_predictions": 180,
+    "masked_cells_replayed": 17470725,
+    "masks_verified": 42,
+    "training_checkpoints_verified": 15,
+    "classical_fits_verified": 36,
+    "paired_comparisons_verified": 528,
+    "robustness_areas_verified": 120,
+    "verified_reference_hashes": {
+      "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+      "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+      "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+      "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+      "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+      "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+      "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+      "results\\exp04_mcar_robustness\\metrics_per_seed.csv": "80d0de6820188380340ccedaab785dad0f45fa49c3b58a6ed9f3ad389c682d1b",
+      "results\\exp04_mcar_robustness\\run_manifest.json": "5030ce8b57c3b9e2ed9bc609dd7af6326c5e2092f7581fce040bd85b99d7358c",
+      "results\\exp04_mcar_robustness\\integrity.json": "a4b546a15172c31731f33137042b1c347be90fede8427755246dea7a69eb5bcb"
+    }
+  },
+  "exp06": {
+    "status": "passed",
+    "verified_predictions": 240,
+    "masked_cells_replayed": 13005720,
+    "masks_verified": 24,
+    "model_fingerprints_verified": 60,
+    "verified_reference_hashes": {
+      "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+      "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+      "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+      "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+      "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+      "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+      "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+      "results\\exp04_mcar_robustness\\config.json": "8d09d538201aad28ff2d51f52c4abd47ee12d11a9319c67809ca7aaf70fe8992",
+      "results\\exp04_mcar_robustness\\run_manifest.json": "5030ce8b57c3b9e2ed9bc609dd7af6326c5e2092f7581fce040bd85b99d7358c",
+      "results\\exp04_mcar_robustness\\integrity.json": "a4b546a15172c31731f33137042b1c347be90fede8427755246dea7a69eb5bcb",
+      "results\\exp04_mcar_robustness\\metrics_per_seed.csv": "80d0de6820188380340ccedaab785dad0f45fa49c3b58a6ed9f3ad389c682d1b",
+      "results\\exp05_cross_dataset\\config.json": "95cfc8f2295e9a8e3decdef45d9cbbe5e8b3da74f578f9b60359a32292928b64",
+      "results\\exp05_cross_dataset\\run_manifest.json": "7ed7e172e6836402b3fb0e7feef33bcece41cbd7b0d19633d668d63a5cee3ae8",
+      "results\\exp05_cross_dataset\\integrity.json": "3b67b543b07d96d1e7b60b69b6f4ab77efb5c1bc15839b1196b2b17f68fbc810",
+      "results\\exp05_cross_dataset\\metrics_per_seed.csv": "4b75700f5dc6713a885518903a8a0e3f890891bef8c2f4c66ad2023dad356b99"
+    }
+  },
+  "exp07": {
+    "status": "passed",
+    "verified_predictions": 48,
+    "masked_cells_replayed": 2601144,
+    "verified_checkpoints": 12,
+    "reference_evaluations": 240,
+    "source_masks_verified": 24,
+    "verified_reference_hashes": {
+      "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+      "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+      "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+      "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+      "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+      "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+      "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+      "results\\exp04_mcar_robustness\\config.json": "8d09d538201aad28ff2d51f52c4abd47ee12d11a9319c67809ca7aaf70fe8992",
+      "results\\exp04_mcar_robustness\\run_manifest.json": "5030ce8b57c3b9e2ed9bc609dd7af6326c5e2092f7581fce040bd85b99d7358c",
+      "results\\exp04_mcar_robustness\\integrity.json": "a4b546a15172c31731f33137042b1c347be90fede8427755246dea7a69eb5bcb",
+      "results\\exp04_mcar_robustness\\metrics_per_seed.csv": "80d0de6820188380340ccedaab785dad0f45fa49c3b58a6ed9f3ad389c682d1b",
+      "results\\exp05_cross_dataset\\config.json": "95cfc8f2295e9a8e3decdef45d9cbbe5e8b3da74f578f9b60359a32292928b64",
+      "results\\exp05_cross_dataset\\run_manifest.json": "7ed7e172e6836402b3fb0e7feef33bcece41cbd7b0d19633d668d63a5cee3ae8",
+      "results\\exp05_cross_dataset\\integrity.json": "3b67b543b07d96d1e7b60b69b6f4ab77efb5c1bc15839b1196b2b17f68fbc810",
+      "results\\exp05_cross_dataset\\metrics_per_seed.csv": "4b75700f5dc6713a885518903a8a0e3f890891bef8c2f4c66ad2023dad356b99",
+      "results\\exp06_mar_evaluation\\config.json": "41d9cd92734399e563c114cd84458261b973131a604a77253cd239ecd71242bd",
+      "results\\exp06_mar_evaluation\\mask_manifest.json": "32546dd45a130cff3ce46f6e02c632eeca251cb319f00aa78ab0b8dbe1518494",
+      "results\\exp06_mar_evaluation\\models.json": "44dbd76045b978d245b454fc4eada612cde493b4c5133c87ccbba6034e002ccb",
+      "results\\exp06_mar_evaluation\\references.json": "9afc6149466a33b166235bf565359d831b128220e94d92faac8132184d4a7b23",
+      "results\\exp06_mar_evaluation\\integrity.json": "8f0d6a10e51c8eb03002fe2d6a4c59d8b09cd1c604d1a4f18d4da3ef1c8386fa",
+      "results\\exp06_mar_evaluation\\run_manifest.json": "673761ca74a66d0e9f81b0fc16ea232c2d9bf7c5273cdc9cba627036b6c2d27e",
+      "results\\exp06_mar_evaluation\\metrics_per_seed.csv": "3d40de3c9f352b68ab7462f7dc836434e0be2a1e78ec2ad9ceb5d30f46cac868"
+    }
+  }
+}

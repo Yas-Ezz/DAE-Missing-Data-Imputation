@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "dataset": "credit_card",
+    "raw_dir": "data/raw",
+    "output_dir": "results/exp01_classical_baselines",
+    "split_version": "group_exact_v1",
+    "ratios": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "rate": 0.2,
+    "pilot": {
+      "train": 1500,
+      "validation": 350
+    },
+    "native_threads": 1,
+    "working_memory_mib": 64,
+    "models": {
+      "mean": [
+        {
+          "strategy": "mean"
+        }
+      ],
+      "knn": [
+        {
+          "n_neighbors": 3
+        },
+        {
+          "n_neighbors": 5
+        },
+        {
+          "n_neighbors": 10
+        }
+      ],
+      "iterative_bayesian": [
+        {
+          "max_iter": 10,
+          "sample_posterior": false,
+          "tol": 0.001,
+          "skip_complete": false
+        }
+      ],
+      "iterative_forest": [
+        {
+          "max_iter": 2,
+          "sample_posterior": false,
+          "tol": 0.001,
+          "skip_complete": false,
+          "forest": {
+            "n_estimators": 8,
+            "max_depth": 6,
+            "min_samples_leaf": 5,
+            "n_jobs": 1
+          }
+        }
+      ]
+    }
+  },
+  "mode": "full",
+  "provenance": {
+    "url": "https://archive.ics.uci.edu/static/public/350/default%2Bof%2Bcredit%2Bcard%2Bclients.zip",
+    "doi": "10.24432/C55S3H",
+    "sha256": "70b04919874ce71492cd9e08e7bad15389a104e79bebf7811bf338ee89947b20",
+    "file": "credit_card_from_xls.csv",
+    "source_workbook": {
+      "file": "default of credit card clients.xls",
+      "sha256": "3ec362ecee66de3e808d265c151fd39cf75aa10de19e6ab7b32f0ab832db9f0f"
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1"
+  },
+  "source_sha256": {
+    "exp01_classical_baselines.py": "c5115dbcd382a4b8f485f31d035b6b6f4864e307d19fa2dc251ec9593340880d",
+    "exp01_scoring.py": "b7f87f47f764c0759c4e8d331a417a9fe1b71c555fd99d333c422843ab9e950b",
+    "baselines.py": "48211aa25a7510e2fa296559a3a62c65e43216a5aa46610894a5e214d69104c2",
+    "preprocessing.py": "1e0efaf00c4bad4c24adc82d04d589d1861ad1fb202da6370df0316ceadaf2b5",
+    "masking.py": "cb421fc75bd35190fa35781598f20201160b728a60951d8314a7c6fbf6bc72ad",
+    "evaluation.py": "8476b6b7f213a10e2fa27c356c06ad51fa75775950a7683bef922b09f908b7d9",
+    "data_loader.py": "0030317455dac7cf02a18065074446286e1816a99f1fa2c6cad549e2bca64a59"
+  },
+  "features": {
+    "LIMIT_BAL": "continuous",
+    "SEX": "categorical",
+    "EDUCATION": "categorical",
+    "MARRIAGE": "categorical",
+    "AGE": "continuous",
+    "PAY_0": "ordinal",
+    "PAY_2": "ordinal",
+    "PAY_3": "ordinal",
+    "PAY_4": "ordinal",
+    "PAY_5": "ordinal",
+    "PAY_6": "ordinal",
+    "BILL_AMT1": "continuous",
+    "BILL_AMT2": "continuous",
+    "BILL_AMT3": "continuous",
+    "BILL_AMT4": "continuous",
+    "BILL_AMT5": "continuous",
+    "BILL_AMT6": "continuous",
+    "PAY_AMT1": "continuous",
+    "PAY_AMT2": "continuous",
+    "PAY_AMT3": "continuous",
+    "PAY_AMT4": "continuous",
+    "PAY_AMT5": "continuous",
+    "PAY_AMT6": "continuous"
+  },
+  "outside_documented_codes": {
+    "SEX": {},
+    "EDUCATION": {
+      "0.0": 14,
+      "5.0": 280,
+      "6.0": 51
+    },
+    "MARRIAGE": {
+      "0.0": 54
+    },
+    "PAY_0": {
+      "-2.0": 2759,
+      "0.0": 14737
+    },
+    "PAY_2": {
+      "-2.0": 3782,
+      "0.0": 15730
+    },
+    "PAY_3": {
+      "-2.0": 4085,
+      "0.0": 15764
+    },
+    "PAY_4": {
+      "-2.0": 4348,
+      "0.0": 16455
+    },
+    "PAY_5": {
+      "-2.0": 4546,
+      "0.0": 16947
+    },
+    "PAY_6": {
+      "-2.0": 4895,
+      "0.0": 16286
+    }
+  }
+}

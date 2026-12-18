@@ -1,0 +1,2034 @@
+{
+  "scope": "Milestone 1 real-data verification; no model fitting or benchmark scores",
+  "python": "3.11.9",
+  "unit_tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "git_ignore_checks": {
+    "expected_ignored": 18,
+    "expected_visible": 6
+  },
+  "config": {
+    "datasets": [
+      "credit_card",
+      "gas_sensor"
+    ],
+    "split_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "mcar_rates": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "mar_rates": [
+      0.2,
+      0.4
+    ],
+    "mar_conditioning": {
+      "credit_card": [
+        "AGE"
+      ],
+      "gas_sensor": [
+        "sensor_feature_1"
+      ]
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "per_feature_errors",
+      "categorical_accuracy",
+      "missingness_percentage",
+      "elapsed_seconds"
+    ],
+    "paths": {
+      "raw": "data/raw",
+      "processed": "data/processed",
+      "results": "results"
+    },
+    "mask": {
+      "observed": 1,
+      "missing": 0
+    }
+  },
+  "datasets": {
+    "credit_card": {
+      "shape": [
+        30000,
+        23
+      ],
+      "provenance": {
+        "url": "https://archive.ics.uci.edu/static/public/350/default%2Bof%2Bcredit%2Bcard%2Bclients.zip",
+        "doi": "10.24432/C55S3H",
+        "sha256": "70b04919874ce71492cd9e08e7bad15389a104e79bebf7811bf338ee89947b20",
+        "file": "credit_card_from_xls.csv",
+        "source_workbook": {
+          "file": "default of credit card clients.xls",
+          "sha256": "3ec362ecee66de3e808d265c151fd39cf75aa10de19e6ab7b32f0ab832db9f0f"
+        }
+      },
+      "quality": {
+        "missing_by_feature": {
+          "LIMIT_BAL": 0,
+          "SEX": 0,
+          "EDUCATION": 0,
+          "MARRIAGE": 0,
+          "AGE": 0,
+          "PAY_0": 0,
+          "PAY_2": 0,
+          "PAY_3": 0,
+          "PAY_4": 0,
+          "PAY_5": 0,
+          "PAY_6": 0,
+          "BILL_AMT1": 0,
+          "BILL_AMT2": 0,
+          "BILL_AMT3": 0,
+          "BILL_AMT4": 0,
+          "BILL_AMT5": 0,
+          "BILL_AMT6": 0,
+          "PAY_AMT1": 0,
+          "PAY_AMT2": 0,
+          "PAY_AMT3": 0,
+          "PAY_AMT4": 0,
+          "PAY_AMT5": 0,
+          "PAY_AMT6": 0
+        },
+        "infinite_by_feature": {
+          "LIMIT_BAL": 0,
+          "SEX": 0,
+          "EDUCATION": 0,
+          "MARRIAGE": 0,
+          "AGE": 0,
+          "PAY_0": 0,
+          "PAY_2": 0,
+          "PAY_3": 0,
+          "PAY_4": 0,
+          "PAY_5": 0,
+          "PAY_6": 0,
+          "BILL_AMT1": 0,
+          "BILL_AMT2": 0,
+          "BILL_AMT3": 0,
+          "BILL_AMT4": 0,
+          "BILL_AMT5": 0,
+          "BILL_AMT6": 0,
+          "PAY_AMT1": 0,
+          "PAY_AMT2": 0,
+          "PAY_AMT3": 0,
+          "PAY_AMT4": 0,
+          "PAY_AMT5": 0,
+          "PAY_AMT6": 0
+        },
+        "outside_documented_codes": {
+          "SEX": {},
+          "EDUCATION": {
+            "0.0": 14,
+            "5.0": 280,
+            "6.0": 51
+          },
+          "MARRIAGE": {
+            "0.0": 54
+          },
+          "PAY_0": {
+            "-2.0": 2759,
+            "0.0": 14737
+          },
+          "PAY_2": {
+            "-2.0": 3782,
+            "0.0": 15730
+          },
+          "PAY_3": {
+            "-2.0": 4085,
+            "0.0": 15764
+          },
+          "PAY_4": {
+            "-2.0": 4348,
+            "0.0": 16455
+          },
+          "PAY_5": {
+            "-2.0": 4546,
+            "0.0": 16947
+          },
+          "PAY_6": {
+            "-2.0": 4895,
+            "0.0": 16286
+          }
+        },
+        "code_counts": {
+          "SEX": {
+            "1.0": 11888,
+            "2.0": 18112
+          },
+          "EDUCATION": {
+            "0.0": 14,
+            "1.0": 10585,
+            "2.0": 14030,
+            "3.0": 4917,
+            "4.0": 123,
+            "5.0": 280,
+            "6.0": 51
+          },
+          "MARRIAGE": {
+            "0.0": 54,
+            "1.0": 13659,
+            "2.0": 15964,
+            "3.0": 323
+          },
+          "PAY_0": {
+            "-2.0": 2759,
+            "-1.0": 5686,
+            "0.0": 14737,
+            "1.0": 3688,
+            "2.0": 2667,
+            "3.0": 322,
+            "4.0": 76,
+            "5.0": 26,
+            "6.0": 11,
+            "7.0": 9,
+            "8.0": 19
+          },
+          "PAY_2": {
+            "-2.0": 3782,
+            "-1.0": 6050,
+            "0.0": 15730,
+            "1.0": 28,
+            "2.0": 3927,
+            "3.0": 326,
+            "4.0": 99,
+            "5.0": 25,
+            "6.0": 12,
+            "7.0": 20,
+            "8.0": 1
+          },
+          "PAY_3": {
+            "-2.0": 4085,
+            "-1.0": 5938,
+            "0.0": 15764,
+            "1.0": 4,
+            "2.0": 3819,
+            "3.0": 240,
+            "4.0": 76,
+            "5.0": 21,
+            "6.0": 23,
+            "7.0": 27,
+            "8.0": 3
+          },
+          "PAY_4": {
+            "-2.0": 4348,
+            "-1.0": 5687,
+            "0.0": 16455,
+            "1.0": 2,
+            "2.0": 3159,
+            "3.0": 180,
+            "4.0": 69,
+            "5.0": 35,
+            "6.0": 5,
+            "7.0": 58,
+            "8.0": 2
+          },
+          "PAY_5": {
+            "-2.0": 4546,
+            "-1.0": 5539,
+            "0.0": 16947,
+            "2.0": 2626,
+            "3.0": 178,
+            "4.0": 84,
+            "5.0": 17,
+            "6.0": 4,
+            "7.0": 58,
+            "8.0": 1
+          },
+          "PAY_6": {
+            "-2.0": 4895,
+            "-1.0": 5740,
+            "0.0": 16286,
+            "2.0": 2766,
+            "3.0": 184,
+            "4.0": 49,
+            "5.0": 13,
+            "6.0": 19,
+            "7.0": 46,
+            "8.0": 2
+          }
+        },
+        "duplicate_feature_rows": {
+          "complete_rows_checked": 30000,
+          "extra_rows": 56,
+          "groups": 52,
+          "rows_in_groups": 108
+        }
+      },
+      "feature_types": {
+        "LIMIT_BAL": "continuous",
+        "SEX": "categorical",
+        "EDUCATION": "categorical",
+        "MARRIAGE": "categorical",
+        "AGE": "continuous",
+        "PAY_0": "ordinal",
+        "PAY_2": "ordinal",
+        "PAY_3": "ordinal",
+        "PAY_4": "ordinal",
+        "PAY_5": "ordinal",
+        "PAY_6": "ordinal",
+        "BILL_AMT1": "continuous",
+        "BILL_AMT2": "continuous",
+        "BILL_AMT3": "continuous",
+        "BILL_AMT4": "continuous",
+        "BILL_AMT5": "continuous",
+        "BILL_AMT6": "continuous",
+        "PAY_AMT1": "continuous",
+        "PAY_AMT2": "continuous",
+        "PAY_AMT3": "continuous",
+        "PAY_AMT4": "continuous",
+        "PAY_AMT5": "continuous",
+        "PAY_AMT6": "continuous"
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "sizes": {
+            "train": 21000,
+            "validation": 4500,
+            "test": 4500
+          },
+          "versions": {
+            "numpy": "2.4.6",
+            "scikit-learn": "1.9.1"
+          },
+          "split_indices_sha256_int64_le": {
+            "train": "418e7200e5b5016b7307fc419af3e306a1ef4fc2515ea542bddcb2197984486a",
+            "validation": "cdad17fec5316ec2f9080e2df02caa20dcc03d4e7a0ce7597b4301b268cb41c1",
+            "test": "a47e94306dacaf48b3ffa16acb4f696b77c562b1fbf62cfd2956bab465ee675d"
+          },
+          "exact_predictor_groups_shared": {
+            "train/validation": 12,
+            "train/test": 10,
+            "validation/test": 5
+          },
+          "checks_passed": [
+            "complete disjoint row-index partition",
+            "scaler statistics match training only",
+            "same-seed split and preprocessing replay",
+            "same-seed mask replay",
+            "correct mask encoding and model input fills",
+            "MAR conditioning stays observed",
+            "realized rate within tolerance",
+            "masked RMSE and MAE for injected residuals",
+            "observed values preserved and ignored by masked metrics",
+            "discrete codes preserved by scaling round-trip",
+            "exact-match scoring on documented discrete holdouts"
+          ],
+          "masks": [
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 9.905314009661836,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 9.905314009661836
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.043478260869566,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.043478260869566
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 29.87536231884058,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 29.87536231884058
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.96038647342995,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 39.96038647342995
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 49.88695652173913,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 49.88695652173913
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.3536231884058,
+              "seed_entropy": [
+                42,
+                1,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.233333333333334
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 38.21352657004831,
+              "seed_entropy": [
+                42,
+                1,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 39.95050505050505
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.05024154589372,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.05024154589372
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.22608695652174,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.22608695652174
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 30.115942028985508,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 30.115942028985508
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.11980676328503,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.11980676328503
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 50.103381642512076,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 50.103381642512076
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.46183574879227,
+              "seed_entropy": [
+                42,
+                2,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.346464646464646
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 38.266666666666666,
+              "seed_entropy": [
+                42,
+                2,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.00606060606061
+            }
+          ]
+        },
+        {
+          "seed": 123,
+          "sizes": {
+            "train": 21000,
+            "validation": 4500,
+            "test": 4500
+          },
+          "versions": {
+            "numpy": "2.4.6",
+            "scikit-learn": "1.9.1"
+          },
+          "split_indices_sha256_int64_le": {
+            "train": "2028c9606a0915745a47d889f301ab150921d10190b55e9fde1b50fbc06e5120",
+            "validation": "61719f13463a834ea378c918ef3336e7b079b972c509addfd0ee5af458e0b5a2",
+            "test": "a195897e5a7fd7c1c91f0a2b570c7ee065c3718410e499a41f3b5300fbc3c3e0"
+          },
+          "exact_predictor_groups_shared": {
+            "train/validation": 13,
+            "train/test": 10,
+            "validation/test": 0
+          },
+          "checks_passed": [
+            "complete disjoint row-index partition",
+            "scaler statistics match training only",
+            "same-seed split and preprocessing replay",
+            "same-seed mask replay",
+            "correct mask encoding and model input fills",
+            "MAR conditioning stays observed",
+            "realized rate within tolerance",
+            "masked RMSE and MAE for injected residuals",
+            "observed values preserved and ignored by masked metrics",
+            "discrete codes preserved by scaling round-trip",
+            "exact-match scoring on documented discrete holdouts"
+          ],
+          "masks": [
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.056038647342994,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.056038647342994
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.718840579710147,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 19.718840579710147
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 29.842512077294685,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 29.842512077294685
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.94975845410628,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 39.94975845410628
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 50.0231884057971,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 50.0231884057971
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.282125603864735,
+              "seed_entropy": [
+                123,
+                1,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.15858585858586
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 38.19420289855073,
+              "seed_entropy": [
+                123,
+                1,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 39.93030303030303
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.16328502415459,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.16328502415459
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.06183574879227,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.06183574879227
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 29.883091787439614,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 29.883091787439614
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.07536231884058,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.07536231884058
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 49.98840579710145,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 49.98840579710145
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 18.952657004830918,
+              "seed_entropy": [
+                123,
+                2,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 19.814141414141414
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 38.53816425120773,
+              "seed_entropy": [
+                123,
+                2,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.28989898989899
+            }
+          ]
+        },
+        {
+          "seed": 2026,
+          "sizes": {
+            "train": 21000,
+            "validation": 4500,
+            "test": 4500
+          },
+          "versions": {
+            "numpy": "2.4.6",
+            "scikit-learn": "1.9.1"
+          },
+          "split_indices_sha256_int64_le": {
+            "train": "ceae34515cb750d1378e83573b44e6ab4321edf74dbd18bab005185f9774f4b1",
+            "validation": "14e3bcc29c7bd3a676af02d55df06e445c36d3071df932dc5b4f4d974da252e0",
+            "test": "db0848c6a1d826309a78e8e79036b91ddf169bb93b8ee5f0e8bba7f1f1f84e84"
+          },
+          "exact_predictor_groups_shared": {
+            "train/validation": 15,
+            "train/test": 9,
+            "validation/test": 2
+          },
+          "checks_passed": [
+            "complete disjoint row-index partition",
+            "scaler statistics match training only",
+            "same-seed split and preprocessing replay",
+            "same-seed mask replay",
+            "correct mask encoding and model input fills",
+            "MAR conditioning stays observed",
+            "realized rate within tolerance",
+            "masked RMSE and MAE for injected residuals",
+            "observed values preserved and ignored by masked metrics",
+            "discrete codes preserved by scaling round-trip",
+            "exact-match scoring on documented discrete holdouts"
+          ],
+          "masks": [
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 9.911111111111111,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 9.911111111111111
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.840579710144926,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 19.840579710144926
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 29.91207729468599,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 29.91207729468599
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.01159420289855,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.01159420289855
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 50.06183574879227,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 50.06183574879227
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.0975845410628,
+              "seed_entropy": [
+                2026,
+                1,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 19.965656565656566
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 38.378743961352654,
+              "seed_entropy": [
+                2026,
+                1,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.12323232323232
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.048309178743962,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.048309178743962
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.01545893719807,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.01545893719807
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 30.17391304347826,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 30.17391304347826
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.033816425120776,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.033816425120776
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 49.818357487922704,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 49.818357487922704
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.229951690821256,
+              "seed_entropy": [
+                2026,
+                2,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.104040404040404
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 38.62608695652174,
+              "seed_entropy": [
+                2026,
+                2,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.38181818181818
+            }
+          ]
+        }
+      ],
+      "conversion": "data/convert_credit_workbook.ps1; Windows ACE OLE DB; Data$ worksheet; emitted canonical CSV header and preserved data row order and values"
+    },
+    "gas_sensor": {
+      "shape": [
+        13910,
+        128
+      ],
+      "provenance": {
+        "url": "https://archive.ics.uci.edu/static/public/224/gas%2Bsensor%2Barray%2Bdrift%2Bdataset.zip",
+        "doi": "10.24432/C5RP6W",
+        "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+        "file": "gas+sensor+array+drift+dataset.zip"
+      },
+      "quality": {
+        "missing_by_feature": {
+          "sensor_feature_1": 0,
+          "sensor_feature_2": 0,
+          "sensor_feature_3": 0,
+          "sensor_feature_4": 0,
+          "sensor_feature_5": 0,
+          "sensor_feature_6": 0,
+          "sensor_feature_7": 0,
+          "sensor_feature_8": 0,
+          "sensor_feature_9": 0,
+          "sensor_feature_10": 0,
+          "sensor_feature_11": 0,
+          "sensor_feature_12": 0,
+          "sensor_feature_13": 0,
+          "sensor_feature_14": 0,
+          "sensor_feature_15": 0,
+          "sensor_feature_16": 0,
+          "sensor_feature_17": 0,
+          "sensor_feature_18": 0,
+          "sensor_feature_19": 0,
+          "sensor_feature_20": 0,
+          "sensor_feature_21": 0,
+          "sensor_feature_22": 0,
+          "sensor_feature_23": 0,
+          "sensor_feature_24": 0,
+          "sensor_feature_25": 0,
+          "sensor_feature_26": 0,
+          "sensor_feature_27": 0,
+          "sensor_feature_28": 0,
+          "sensor_feature_29": 0,
+          "sensor_feature_30": 0,
+          "sensor_feature_31": 0,
+          "sensor_feature_32": 0,
+          "sensor_feature_33": 0,
+          "sensor_feature_34": 0,
+          "sensor_feature_35": 0,
+          "sensor_feature_36": 0,
+          "sensor_feature_37": 0,
+          "sensor_feature_38": 0,
+          "sensor_feature_39": 0,
+          "sensor_feature_40": 0,
+          "sensor_feature_41": 0,
+          "sensor_feature_42": 0,
+          "sensor_feature_43": 0,
+          "sensor_feature_44": 0,
+          "sensor_feature_45": 0,
+          "sensor_feature_46": 0,
+          "sensor_feature_47": 0,
+          "sensor_feature_48": 0,
+          "sensor_feature_49": 0,
+          "sensor_feature_50": 0,
+          "sensor_feature_51": 0,
+          "sensor_feature_52": 0,
+          "sensor_feature_53": 0,
+          "sensor_feature_54": 0,
+          "sensor_feature_55": 0,
+          "sensor_feature_56": 0,
+          "sensor_feature_57": 0,
+          "sensor_feature_58": 0,
+          "sensor_feature_59": 0,
+          "sensor_feature_60": 0,
+          "sensor_feature_61": 0,
+          "sensor_feature_62": 0,
+          "sensor_feature_63": 0,
+          "sensor_feature_64": 0,
+          "sensor_feature_65": 0,
+          "sensor_feature_66": 0,
+          "sensor_feature_67": 0,
+          "sensor_feature_68": 0,
+          "sensor_feature_69": 0,
+          "sensor_feature_70": 0,
+          "sensor_feature_71": 0,
+          "sensor_feature_72": 0,
+          "sensor_feature_73": 0,
+          "sensor_feature_74": 0,
+          "sensor_feature_75": 0,
+          "sensor_feature_76": 0,
+          "sensor_feature_77": 0,
+          "sensor_feature_78": 0,
+          "sensor_feature_79": 0,
+          "sensor_feature_80": 0,
+          "sensor_feature_81": 0,
+          "sensor_feature_82": 0,
+          "sensor_feature_83": 0,
+          "sensor_feature_84": 0,
+          "sensor_feature_85": 0,
+          "sensor_feature_86": 0,
+          "sensor_feature_87": 0,
+          "sensor_feature_88": 0,
+          "sensor_feature_89": 0,
+          "sensor_feature_90": 0,
+          "sensor_feature_91": 0,
+          "sensor_feature_92": 0,
+          "sensor_feature_93": 0,
+          "sensor_feature_94": 0,
+          "sensor_feature_95": 0,
+          "sensor_feature_96": 0,
+          "sensor_feature_97": 0,
+          "sensor_feature_98": 0,
+          "sensor_feature_99": 0,
+          "sensor_feature_100": 0,
+          "sensor_feature_101": 0,
+          "sensor_feature_102": 0,
+          "sensor_feature_103": 0,
+          "sensor_feature_104": 0,
+          "sensor_feature_105": 0,
+          "sensor_feature_106": 0,
+          "sensor_feature_107": 0,
+          "sensor_feature_108": 0,
+          "sensor_feature_109": 0,
+          "sensor_feature_110": 0,
+          "sensor_feature_111": 0,
+          "sensor_feature_112": 0,
+          "sensor_feature_113": 0,
+          "sensor_feature_114": 0,
+          "sensor_feature_115": 0,
+          "sensor_feature_116": 0,
+          "sensor_feature_117": 0,
+          "sensor_feature_118": 0,
+          "sensor_feature_119": 0,
+          "sensor_feature_120": 0,
+          "sensor_feature_121": 0,
+          "sensor_feature_122": 0,
+          "sensor_feature_123": 0,
+          "sensor_feature_124": 0,
+          "sensor_feature_125": 0,
+          "sensor_feature_126": 0,
+          "sensor_feature_127": 0,
+          "sensor_feature_128": 0
+        },
+        "infinite_by_feature": {
+          "sensor_feature_1": 0,
+          "sensor_feature_2": 0,
+          "sensor_feature_3": 0,
+          "sensor_feature_4": 0,
+          "sensor_feature_5": 0,
+          "sensor_feature_6": 0,
+          "sensor_feature_7": 0,
+          "sensor_feature_8": 0,
+          "sensor_feature_9": 0,
+          "sensor_feature_10": 0,
+          "sensor_feature_11": 0,
+          "sensor_feature_12": 0,
+          "sensor_feature_13": 0,
+          "sensor_feature_14": 0,
+          "sensor_feature_15": 0,
+          "sensor_feature_16": 0,
+          "sensor_feature_17": 0,
+          "sensor_feature_18": 0,
+          "sensor_feature_19": 0,
+          "sensor_feature_20": 0,
+          "sensor_feature_21": 0,
+          "sensor_feature_22": 0,
+          "sensor_feature_23": 0,
+          "sensor_feature_24": 0,
+          "sensor_feature_25": 0,
+          "sensor_feature_26": 0,
+          "sensor_feature_27": 0,
+          "sensor_feature_28": 0,
+          "sensor_feature_29": 0,
+          "sensor_feature_30": 0,
+          "sensor_feature_31": 0,
+          "sensor_feature_32": 0,
+          "sensor_feature_33": 0,
+          "sensor_feature_34": 0,
+          "sensor_feature_35": 0,
+          "sensor_feature_36": 0,
+          "sensor_feature_37": 0,
+          "sensor_feature_38": 0,
+          "sensor_feature_39": 0,
+          "sensor_feature_40": 0,
+          "sensor_feature_41": 0,
+          "sensor_feature_42": 0,
+          "sensor_feature_43": 0,
+          "sensor_feature_44": 0,
+          "sensor_feature_45": 0,
+          "sensor_feature_46": 0,
+          "sensor_feature_47": 0,
+          "sensor_feature_48": 0,
+          "sensor_feature_49": 0,
+          "sensor_feature_50": 0,
+          "sensor_feature_51": 0,
+          "sensor_feature_52": 0,
+          "sensor_feature_53": 0,
+          "sensor_feature_54": 0,
+          "sensor_feature_55": 0,
+          "sensor_feature_56": 0,
+          "sensor_feature_57": 0,
+          "sensor_feature_58": 0,
+          "sensor_feature_59": 0,
+          "sensor_feature_60": 0,
+          "sensor_feature_61": 0,
+          "sensor_feature_62": 0,
+          "sensor_feature_63": 0,
+          "sensor_feature_64": 0,
+          "sensor_feature_65": 0,
+          "sensor_feature_66": 0,
+          "sensor_feature_67": 0,
+          "sensor_feature_68": 0,
+          "sensor_feature_69": 0,
+          "sensor_feature_70": 0,
+          "sensor_feature_71": 0,
+          "sensor_feature_72": 0,
+          "sensor_feature_73": 0,
+          "sensor_feature_74": 0,
+          "sensor_feature_75": 0,
+          "sensor_feature_76": 0,
+          "sensor_feature_77": 0,
+          "sensor_feature_78": 0,
+          "sensor_feature_79": 0,
+          "sensor_feature_80": 0,
+          "sensor_feature_81": 0,
+          "sensor_feature_82": 0,
+          "sensor_feature_83": 0,
+          "sensor_feature_84": 0,
+          "sensor_feature_85": 0,
+          "sensor_feature_86": 0,
+          "sensor_feature_87": 0,
+          "sensor_feature_88": 0,
+          "sensor_feature_89": 0,
+          "sensor_feature_90": 0,
+          "sensor_feature_91": 0,
+          "sensor_feature_92": 0,
+          "sensor_feature_93": 0,
+          "sensor_feature_94": 0,
+          "sensor_feature_95": 0,
+          "sensor_feature_96": 0,
+          "sensor_feature_97": 0,
+          "sensor_feature_98": 0,
+          "sensor_feature_99": 0,
+          "sensor_feature_100": 0,
+          "sensor_feature_101": 0,
+          "sensor_feature_102": 0,
+          "sensor_feature_103": 0,
+          "sensor_feature_104": 0,
+          "sensor_feature_105": 0,
+          "sensor_feature_106": 0,
+          "sensor_feature_107": 0,
+          "sensor_feature_108": 0,
+          "sensor_feature_109": 0,
+          "sensor_feature_110": 0,
+          "sensor_feature_111": 0,
+          "sensor_feature_112": 0,
+          "sensor_feature_113": 0,
+          "sensor_feature_114": 0,
+          "sensor_feature_115": 0,
+          "sensor_feature_116": 0,
+          "sensor_feature_117": 0,
+          "sensor_feature_118": 0,
+          "sensor_feature_119": 0,
+          "sensor_feature_120": 0,
+          "sensor_feature_121": 0,
+          "sensor_feature_122": 0,
+          "sensor_feature_123": 0,
+          "sensor_feature_124": 0,
+          "sensor_feature_125": 0,
+          "sensor_feature_126": 0,
+          "sensor_feature_127": 0,
+          "sensor_feature_128": 0
+        },
+        "outside_documented_codes": {},
+        "code_counts": {},
+        "duplicate_feature_rows": {
+          "complete_rows_checked": 13910,
+          "extra_rows": 0,
+          "groups": 0,
+          "rows_in_groups": 0
+        },
+        "batch_sizes": {
+          "1": 445,
+          "2": 1244,
+          "3": 1586,
+          "4": 161,
+          "5": 197,
+          "6": 2300,
+          "7": 3613,
+          "8": 294,
+          "9": 470,
+          "10": 3600
+        }
+      },
+      "feature_types": {
+        "sensor_feature_1": "continuous",
+        "sensor_feature_2": "continuous",
+        "sensor_feature_3": "continuous",
+        "sensor_feature_4": "continuous",
+        "sensor_feature_5": "continuous",
+        "sensor_feature_6": "continuous",
+        "sensor_feature_7": "continuous",
+        "sensor_feature_8": "continuous",
+        "sensor_feature_9": "continuous",
+        "sensor_feature_10": "continuous",
+        "sensor_feature_11": "continuous",
+        "sensor_feature_12": "continuous",
+        "sensor_feature_13": "continuous",
+        "sensor_feature_14": "continuous",
+        "sensor_feature_15": "continuous",
+        "sensor_feature_16": "continuous",
+        "sensor_feature_17": "continuous",
+        "sensor_feature_18": "continuous",
+        "sensor_feature_19": "continuous",
+        "sensor_feature_20": "continuous",
+        "sensor_feature_21": "continuous",
+        "sensor_feature_22": "continuous",
+        "sensor_feature_23": "continuous",
+        "sensor_feature_24": "continuous",
+        "sensor_feature_25": "continuous",
+        "sensor_feature_26": "continuous",
+        "sensor_feature_27": "continuous",
+        "sensor_feature_28": "continuous",
+        "sensor_feature_29": "continuous",
+        "sensor_feature_30": "continuous",
+        "sensor_feature_31": "continuous",
+        "sensor_feature_32": "continuous",
+        "sensor_feature_33": "continuous",
+        "sensor_feature_34": "continuous",
+        "sensor_feature_35": "continuous",
+        "sensor_feature_36": "continuous",
+        "sensor_feature_37": "continuous",
+        "sensor_feature_38": "continuous",
+        "sensor_feature_39": "continuous",
+        "sensor_feature_40": "continuous",
+        "sensor_feature_41": "continuous",
+        "sensor_feature_42": "continuous",
+        "sensor_feature_43": "continuous",
+        "sensor_feature_44": "continuous",
+        "sensor_feature_45": "continuous",
+        "sensor_feature_46": "continuous",
+        "sensor_feature_47": "continuous",
+        "sensor_feature_48": "continuous",
+        "sensor_feature_49": "continuous",
+        "sensor_feature_50": "continuous",
+        "sensor_feature_51": "continuous",
+        "sensor_feature_52": "continuous",
+        "sensor_feature_53": "continuous",
+        "sensor_feature_54": "continuous",
+        "sensor_feature_55": "continuous",
+        "sensor_feature_56": "continuous",
+        "sensor_feature_57": "continuous",
+        "sensor_feature_58": "continuous",
+        "sensor_feature_59": "continuous",
+        "sensor_feature_60": "continuous",
+        "sensor_feature_61": "continuous",
+        "sensor_feature_62": "continuous",
+        "sensor_feature_63": "continuous",
+        "sensor_feature_64": "continuous",
+        "sensor_feature_65": "continuous",
+        "sensor_feature_66": "continuous",
+        "sensor_feature_67": "continuous",
+        "sensor_feature_68": "continuous",
+        "sensor_feature_69": "continuous",
+        "sensor_feature_70": "continuous",
+        "sensor_feature_71": "continuous",
+        "sensor_feature_72": "continuous",
+        "sensor_feature_73": "continuous",
+        "sensor_feature_74": "continuous",
+        "sensor_feature_75": "continuous",
+        "sensor_feature_76": "continuous",
+        "sensor_feature_77": "continuous",
+        "sensor_feature_78": "continuous",
+        "sensor_feature_79": "continuous",
+        "sensor_feature_80": "continuous",
+        "sensor_feature_81": "continuous",
+        "sensor_feature_82": "continuous",
+        "sensor_feature_83": "continuous",
+        "sensor_feature_84": "continuous",
+        "sensor_feature_85": "continuous",
+        "sensor_feature_86": "continuous",
+        "sensor_feature_87": "continuous",
+        "sensor_feature_88": "continuous",
+        "sensor_feature_89": "continuous",
+        "sensor_feature_90": "continuous",
+        "sensor_feature_91": "continuous",
+        "sensor_feature_92": "continuous",
+        "sensor_feature_93": "continuous",
+        "sensor_feature_94": "continuous",
+        "sensor_feature_95": "continuous",
+        "sensor_feature_96": "continuous",
+        "sensor_feature_97": "continuous",
+        "sensor_feature_98": "continuous",
+        "sensor_feature_99": "continuous",
+        "sensor_feature_100": "continuous",
+        "sensor_feature_101": "continuous",
+        "sensor_feature_102": "continuous",
+        "sensor_feature_103": "continuous",
+        "sensor_feature_104": "continuous",
+        "sensor_feature_105": "continuous",
+        "sensor_feature_106": "continuous",
+        "sensor_feature_107": "continuous",
+        "sensor_feature_108": "continuous",
+        "sensor_feature_109": "continuous",
+        "sensor_feature_110": "continuous",
+        "sensor_feature_111": "continuous",
+        "sensor_feature_112": "continuous",
+        "sensor_feature_113": "continuous",
+        "sensor_feature_114": "continuous",
+        "sensor_feature_115": "continuous",
+        "sensor_feature_116": "continuous",
+        "sensor_feature_117": "continuous",
+        "sensor_feature_118": "continuous",
+        "sensor_feature_119": "continuous",
+        "sensor_feature_120": "continuous",
+        "sensor_feature_121": "continuous",
+        "sensor_feature_122": "continuous",
+        "sensor_feature_123": "continuous",
+        "sensor_feature_124": "continuous",
+        "sensor_feature_125": "continuous",
+        "sensor_feature_126": "continuous",
+        "sensor_feature_127": "continuous",
+        "sensor_feature_128": "continuous"
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "sizes": {
+            "train": 9737,
+            "validation": 2086,
+            "test": 2087
+          },
+          "versions": {
+            "numpy": "2.4.6",
+            "scikit-learn": "1.9.1"
+          },
+          "split_indices_sha256_int64_le": {
+            "train": "48f33c655524f5076806fa956551f82fa41828afd976d129468e1ce8af216fe5",
+            "validation": "2bbb21b476791b34d7943e7361ac57a60b928df51b3c236d9446ee1fe65cb81a",
+            "test": "7954ea844fa79e9cec5da20186e03a170c575c29c8485ac88ec26e5f65e02c68"
+          },
+          "exact_predictor_groups_shared": {
+            "train/validation": 0,
+            "train/test": 0,
+            "validation/test": 0
+          },
+          "checks_passed": [
+            "complete disjoint row-index partition",
+            "scaler statistics match training only",
+            "same-seed split and preprocessing replay",
+            "same-seed mask replay",
+            "correct mask encoding and model input fills",
+            "MAR conditioning stays observed",
+            "realized rate within tolerance",
+            "masked RMSE and MAE for injected residuals",
+            "observed values preserved and ignored by masked metrics"
+          ],
+          "masks": [
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.004194630872483,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.004194630872483
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.993782957814,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 19.993782957814
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 29.95940196548418,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 29.95940196548418
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.985693312559924,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 39.985693312559924
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 49.83446188878236,
+              "seed_entropy": [
+                42,
+                1,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 49.83446188878236
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.9372303451582,
+              "seed_entropy": [
+                42,
+                1,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.094216410868103
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.644130512943434,
+              "seed_entropy": [
+                42,
+                1,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 39.956289020919364
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.045070675610924,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.045070675610924
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.035113200766652,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.035113200766652
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 30.09590620507906,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 30.09590620507906
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.129372304743654,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.129372304743654
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 50.11866614758026,
+              "seed_entropy": [
+                42,
+                2,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 50.11866614758026
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.8595471969334,
+              "seed_entropy": [
+                42,
+                2,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.015921584310824
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.84038092956397,
+              "seed_entropy": [
+                42,
+                2,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.15408471641093
+            }
+          ]
+        },
+        {
+          "seed": 123,
+          "sizes": {
+            "train": 9737,
+            "validation": 2086,
+            "test": 2087
+          },
+          "versions": {
+            "numpy": "2.4.6",
+            "scikit-learn": "1.9.1"
+          },
+          "split_indices_sha256_int64_le": {
+            "train": "bcdc753da600d46019fcb415ae0eb22468deaa50127d5853b27347255913b879",
+            "validation": "935d7ef73ee99548b2bf60b51da7a166540bf4efb4e973fa98be82b5a3c9a075",
+            "test": "5b690fd6c4ee25316645adda9596535bd7a10fd569367094320911a81d82e5d4"
+          },
+          "exact_predictor_groups_shared": {
+            "train/validation": 0,
+            "train/test": 0,
+            "validation/test": 0
+          },
+          "checks_passed": [
+            "complete disjoint row-index partition",
+            "scaler statistics match training only",
+            "same-seed split and preprocessing replay",
+            "same-seed mask replay",
+            "correct mask encoding and model input fills",
+            "MAR conditioning stays observed",
+            "realized rate within tolerance",
+            "masked RMSE and MAE for injected residuals",
+            "observed values preserved and ignored by masked metrics"
+          ],
+          "masks": [
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 9.955881471716204,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 9.955881471716204
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.94472075743049,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 19.94472075743049
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 29.932061960690316,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 29.932061960690316
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.995430848513905,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 39.995430848513905
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 49.99925095877277,
+              "seed_entropy": [
+                123,
+                1,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 49.99925095877277
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.886295541706616,
+              "seed_entropy": [
+                123,
+                1,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.04288054597202
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.80929410354746,
+              "seed_entropy": [
+                123,
+                1,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.12275311223681
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.030097029228557,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.030097029228557
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.037733588883565,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.037733588883565
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 30.051733948251076,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 30.051733948251076
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.08332834211787,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.08332834211787
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 50.03144465740297,
+              "seed_entropy": [
+                123,
+                2,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 50.03144465740297
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.87115177287973,
+              "seed_entropy": [
+                123,
+                2,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.02761753487091
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.83401712985146,
+              "seed_entropy": [
+                123,
+                2,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.147670808039265
+            }
+          ]
+        },
+        {
+          "seed": 2026,
+          "sizes": {
+            "train": 9737,
+            "validation": 2086,
+            "test": 2087
+          },
+          "versions": {
+            "numpy": "2.4.6",
+            "scikit-learn": "1.9.1"
+          },
+          "split_indices_sha256_int64_le": {
+            "train": "e67e7d2e88a0b7392a8d55bb85ac6e6c93df8e0ecf931c2ef33428ee73b96a36",
+            "validation": "93ae2d0a43fce756939d25f402ba046ad3d82a042839f715cc5d82031d6ceba8",
+            "test": "e1122706c847c4f4106556189f893bb9afb15ad195bfd9e1f4d4b4b22c5b2b4a"
+          },
+          "exact_predictor_groups_shared": {
+            "train/validation": 0,
+            "train/test": 0,
+            "validation/test": 0
+          },
+          "checks_passed": [
+            "complete disjoint row-index partition",
+            "scaler statistics match training only",
+            "same-seed split and preprocessing replay",
+            "same-seed mask replay",
+            "correct mask encoding and model input fills",
+            "MAR conditioning stays observed",
+            "realized rate within tolerance",
+            "masked RMSE and MAE for injected residuals",
+            "observed values preserved and ignored by masked metrics"
+          ],
+          "masks": [
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 10.008688878235859,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 10.008688878235859
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 20.099397770853308,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 20.099397770853308
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 30.0369277325024,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 30.0369277325024
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 40.01415687919463,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 40.01415687919463
+            },
+            {
+              "split": "validation",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 50.069286313518695,
+              "seed_entropy": [
+                2026,
+                1,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 50.069286313518695
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.859330057526368,
+              "seed_entropy": [
+                2026,
+                1,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 20.015702735144686
+            },
+            {
+              "split": "validation",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.87595877277085,
+              "seed_entropy": [
+                2026,
+                1,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.18994270011551
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.1,
+              "overall_missing_pct": 9.977689266890273,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                0
+              ],
+              "eligible_missing_pct": 9.977689266890273
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.88986883085769,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                1
+              ],
+              "eligible_missing_pct": 19.88986883085769
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.3,
+              "overall_missing_pct": 30.058846430282703,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                2
+              ],
+              "eligible_missing_pct": 30.058846430282703
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.997229875419265,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                3
+              ],
+              "eligible_missing_pct": 39.997229875419265
+            },
+            {
+              "split": "test",
+              "mechanism": "mcar",
+              "target_rate": 0.5,
+              "overall_missing_pct": 49.962191542884526,
+              "seed_entropy": [
+                2026,
+                2,
+                0,
+                4
+              ],
+              "eligible_missing_pct": 49.962191542884526
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.2,
+              "overall_missing_pct": 19.819867034020124,
+              "seed_entropy": [
+                2026,
+                2,
+                1,
+                0
+              ],
+              "eligible_missing_pct": 19.97592897916989
+            },
+            {
+              "split": "test",
+              "mechanism": "mar",
+              "target_rate": 0.4,
+              "overall_missing_pct": 39.697382606612365,
+              "seed_entropy": [
+                2026,
+                2,
+                1,
+                1
+              ],
+              "eligible_missing_pct": 40.00996042241246
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

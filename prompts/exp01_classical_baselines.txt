@@ -1,0 +1,309 @@
+# Milestone 2A — Experiment 01: Classical Baselines
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders research project.
+
+Milestone 1 has been completed:
+- Both official UCI datasets acquired and verified.
+- 16 unit tests passed.
+- Six real-data smoke runs passed.
+- 84 validation and test missingness masks verified.
+- Shared preprocessing, masking and evaluation modules implemented.
+- Original research artifacts preserved.
+
+Read the existing README, research plan, project audit, configuration, source modules and foundation verification results before making changes.
+
+Your current task is to implement and execute exp01_classical_baselines only.
+
+## 1. Preserve existing work
+
+- Do not overwrite original research artifacts.
+- Reuse the shared pipeline.
+- Preserve existing foundation verification results.
+- Do not publish or push anything to GitHub.
+- Do not fabricate results or references.
+- Save this exact prompt as `prompts/exp01_classical_baselines.txt`.
+
+## 2. Resolve duplicate-row leakage
+
+The Credit Card dataset contains 52 identical predictor groups with 56 additional duplicate rows.
+
+The current random splits allow identical predictor vectors to cross partition boundaries.
+
+Implement a deterministic group-aware splitting strategy:
+- Construct groups from exact original predictor vectors.
+- Keep all members of each group in the same partition.
+- Retain all original rows.
+- Aim for 70% training, 15% validation and 15% testing.
+- Accept and document small deviations from exact target sizes.
+- Support seeds 42, 123 and 2026.
+- Verify zero row-index overlap and zero exact predictor-group overlap.
+- Fit preprocessing only on training data.
+- Save split indices, fingerprints and actual partition sizes.
+- Add regression tests for group-aware splitting.
+
+Do not silently replace previous foundation metadata. Create new versioned split metadata.
+
+## 3. Freeze categorical and ordinal evaluation policy
+
+Inspect the dataset documentation and existing data-quality results.
+
+For the Credit Card dataset:
+- Identify continuous, categorical and ordinal features.
+- Preserve undocumented category codes.
+- Report their frequencies.
+- Do not arbitrarily reinterpret or remove undocumented codes.
+- Establish a deterministic decoding policy for discrete predictions.
+- Fit any data-dependent decoding rules on training information only.
+- Preserve originally observed values.
+
+Report:
+- Standardized masked RMSE and MAE across all features.
+- Continuous-feature RMSE and MAE.
+- Categorical exact-match accuracy.
+- Ordinal exact-match accuracy and ordinal MAE where meaningful.
+- Documented-code and all-code results where appropriate.
+
+Explain limitations of treating categorical codes as standardized numeric values.
+
+Save the finalized scoring policy in `documentation/evaluation_protocol.md`.
+
+## 4. Implement shared classical baseline models
+
+Create `src/baselines.py`.
+
+Implement:
+
+### Mean Imputation
+Use sklearn SimpleImputer.
+
+### KNN Imputation
+Use sklearn KNNImputer.
+Initial default: 5 neighbors.
+Validation candidates: 3, 5 and 10 neighbors.
+
+### MICE-style Iterative Imputation
+Use sklearn IterativeImputer with BayesianRidge or an explicitly documented estimator.
+
+Initial settings:
+- max_iter = 10
+- sample_posterior = False
+- deterministic random_state
+
+Do not describe single deterministic IterativeImputer output as full multiple imputation.
+
+Record convergence warnings and actual iteration counts.
+
+### MissForest
+Prefer a reproducible implementation compatible with the isolated environment and strict train/test separation.
+
+If using IterativeImputer with RandomForestRegressor, accurately label it as a MissForest-style or iterative random-forest imputer, rather than claiming it is an exact implementation of the original MissForest algorithm.
+
+Document its distinction from the original algorithm.
+
+Never fit an imputer jointly on training and test data.
+
+Use bounded computational settings initially and record all settings, including estimator count, depth, iterations, parallelism and seed.
+
+## 5. Experimental protocol
+
+Primary dataset:
+- UCI Default of Credit Card Clients.
+
+Missingness:
+- MCAR at 20%.
+
+Seeds:
+- 42
+- 123
+- 2026
+
+Implement two information regimes:
+
+Protocol A — Complete training:
+- All methods receive the same complete training rows.
+- Validation and test inputs are artificially corrupted.
+- Fit all preprocessing and models using training data only.
+
+Protocol B — Incomplete training:
+- Every method receives the same fixed 20% MCAR training availability mask.
+- Fit preprocessing statistics only from available training entries.
+- Ensure no clean hidden training values influence model fitting or preprocessing.
+- Handle any all-missing training features explicitly.
+- Use the same validation and test masks as Protocol A.
+- Save the training availability masks and fingerprints.
+
+Implement Protocol B as a separate sensitivity comparison. Do not mix its metrics with Protocol A.
+
+The later DAE experiments will follow these same information regimes.
+
+## 6. Validation and hyperparameter selection
+
+Use validation data exclusively for model selection.
+
+Run a limited, documented search for relevant classical baseline hyperparameters.
+
+Keep the search computationally manageable.
+
+Requirements:
+- Use validation masked RMSE as the selection metric.
+- Save every attempted configuration and corresponding validation result.
+- Use identical validation masks across competing models.
+- Select configurations before evaluating the test set.
+- Do not modify model hyperparameters based on final test scores.
+- If computational constraints prevent tuning a baseline, disclose this and use a fixed configuration.
+
+## 7. Computational safety and checkpoints
+
+Before running the complete experiment:
+- Execute a small end-to-end pilot using training and validation subsets.
+- Verify output dimensions, finite predictions and observed-value preservation.
+- Benchmark the approximate runtime of KNN, iterative imputation and the tree-based method.
+- Inspect available memory and CPU resources.
+
+Implement incremental result saving.
+
+Each completed model, seed and protocol combination should be saved independently so an interrupted run can resume without repeating completed work.
+
+Do not silently substitute a smaller dataset for the final benchmark.
+
+If a full experiment is computationally infeasible, report the issue and preserve partial results rather than inventing results.
+
+## 8. Evaluation
+
+For each model, seed and protocol, record:
+- Masked test RMSE.
+- Masked test MAE.
+- Validation metrics.
+- Continuous-feature metrics.
+- Categorical and ordinal metrics.
+- Per-feature reconstruction errors.
+- Actual missingness rate.
+- Model fitting time.
+- Imputation time.
+- Selected hyperparameters.
+- Convergence status.
+- Split and mask fingerprints.
+
+Aggregate results across seeds using mean and sample standard deviation.
+
+Calculate all reconstruction metrics exclusively on artificially masked coordinates.
+
+Verify that observed values are unchanged.
+
+Do not use the historical notebook results as new experiment results.
+
+## 9. Notebook and execution interface
+
+Create:
+- `notebooks/exp01_classical_baselines.ipynb`
+- `src/baselines.py`
+- `src/experiments/exp01_classical_baselines.py`
+- `tests/test_baselines.py`
+- `configs/exp01_classical_baselines.yaml`
+
+Adapt the exact file organization if necessary, but preserve the exp01 prefix.
+
+The notebook must:
+- Explain the experiment objective.
+- Describe both information regimes.
+- Reuse shared source modules.
+- Provide reproducible execution instructions.
+- Display actual saved experiment results.
+- Include informative plots and tables.
+- Distinguish executed outputs from planned work.
+
+Provide a command-line execution option with support for pilot, full execution and resume.
+
+## 10. Results directory
+
+Save artifacts under:
+
+`results/exp01_classical_baselines/`
+
+Include:
+- `config.json`
+- `metrics_per_seed.csv`
+- `metrics_summary.csv`
+- `validation_search.csv`
+- `per_feature_metrics.csv`
+- `runtime_summary.csv`
+- `run_manifest.json`
+- `predictions/`
+- `logs/`
+- `figures/`
+
+Save sufficient masked prediction information to reproduce the reported metrics.
+
+Use split-local row identifiers and feature indices rather than unnecessary personal or original dataset identifiers.
+
+Keep large or sensitive artifacts excluded from Git where appropriate, while providing reproduction instructions.
+
+Generate publication-quality figures:
+1. RMSE comparison across baseline models with error bars.
+2. MAE comparison.
+3. Accuracy versus execution time.
+4. Per-feature reconstruction error.
+5. Complete-training versus incomplete-training comparison.
+
+Use clear labels, readable font sizes and appropriate units.
+
+Save figures as PNG and PDF.
+
+Do not use misleading axis ranges or hide unfavorable results.
+
+## 11. Testing and documentation
+
+Run all existing tests and add tests for:
+- Group-aware splitting.
+- No duplicate-group overlap.
+- Incomplete-training scaling without access to hidden values.
+- Classical baseline fitting and transformation.
+- Correct output shapes.
+- Observed-value preservation.
+- Seed reproducibility where applicable.
+- Incremental result saving and resume behavior.
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol.
+- Prompt log.
+- Requirements, only when necessary.
+
+Do not modify the final paper or generate conclusions about DAE superiority before evaluating the DAE.
+
+## 12. Execution order
+
+Execute in this order:
+1. Group-aware split and evaluation policy.
+2. Automated tests.
+3. Baseline implementation.
+4. Small pilot and runtime assessment.
+5. Validation-based hyperparameter selection.
+6. Full baseline evaluation across three seeds.
+7. Result aggregation and visualization.
+8. Final integrity checks.
+
+Prioritize completing Protocol A. If Protocol B is too computationally expensive within the current environment, report its status clearly and preserve the ability to resume it.
+
+## 13. Completion report
+
+Provide:
+1. Summary of implementation changes.
+2. Actual dataset split sizes and duplicate-overlap checks.
+3. Automated test results.
+4. Pilot execution results and runtime assessment.
+5. Hyperparameters selected using validation data.
+6. Final RMSE and MAE table with mean ± standard deviation.
+7. Separate results for Protocol A and Protocol B.
+8. Categorical and ordinal performance.
+9. Runtime comparisons.
+10. Generated figures and result files.
+11. Convergence warnings or methodological limitations.
+12. Any remaining blockers.
+13. Whether exp01 is fully completed or partially completed.
+14. Recommended next steps for exp02.
+
+Report only actual measured results.
+
+Stop after exp01. Do not implement or train the DAE yet.

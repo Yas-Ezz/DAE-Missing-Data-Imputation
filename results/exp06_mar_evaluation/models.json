@@ -1,0 +1,242 @@
+{
+  "credit_card_A_42_mean": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_42_mean.joblib",
+    "sha256": "7ad22fb022984735b03bf7ecaaec315dd642a692f9517c211f303a49f99aaeed"
+  },
+  "credit_card_A_42_knn": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_42_knn.joblib",
+    "sha256": "2c2b43a5404ed61cee973fe90bea15b31c45608781245b0e7cd5fbd83450b8c5"
+  },
+  "credit_card_A_42_iterative_bayesian": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_42_iterative_bayesian.joblib",
+    "sha256": "365ee707c018661ea2d1edbeaecb363e37bcd4afeab237170ecf3c96a2a4a222"
+  },
+  "credit_card_A_42_iterative_forest": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_42_iterative_forest.joblib",
+    "sha256": "16f799c6deff54f0b939b968ce12e8fd20bc455642a1c30893582e5009bce35f"
+  },
+  "credit_card_A_42_optimized_dae": {
+    "path": "results\\exp03_hyperparameter_tuning\\checkpoints\\e74ec4bab8584feadc5caac6d2c9bb20811a2ac94f8c913555eca940658e6c23.pt",
+    "sha256": "fff96f1af4db5bb17b681265de8db8bbdae72ee604cdf2c7a5cffcba6e522993"
+  },
+  "credit_card_A_123_mean": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_123_mean.joblib",
+    "sha256": "f67673ef6fb68e240ca73c5f0f8a23d37112a5c6292b3273f273667e852a1047"
+  },
+  "credit_card_A_123_knn": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_123_knn.joblib",
+    "sha256": "8574c6257ade280eee009afeb26ac34f42535cd237c4cefcdddb75124c983385"
+  },
+  "credit_card_A_123_iterative_bayesian": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_123_iterative_bayesian.joblib",
+    "sha256": "3812e203e29a0cab689a68e5b9a35f186c770e46f89146146c23463ca55c6ed6"
+  },
+  "credit_card_A_123_iterative_forest": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_123_iterative_forest.joblib",
+    "sha256": "ffdafd39ad38d7159ae93cbd741ae34f371d10586b56f9db3dfb31007ee9ee22"
+  },
+  "credit_card_A_123_optimized_dae": {
+    "path": "results\\exp03_hyperparameter_tuning\\checkpoints\\fc58e6146c64e0c1d1b47a1191353f34f9e929cfefa4adfb35057b5eb14472e6.pt",
+    "sha256": "80e361d20e0892a31f1ee021237b421962e3f9db09599edbcc29aea3f0f0cd66"
+  },
+  "credit_card_A_2026_mean": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_2026_mean.joblib",
+    "sha256": "54695f67764e07ba2524d9adb618a579f1522d41305467c942645bd2548bd256"
+  },
+  "credit_card_A_2026_knn": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_2026_knn.joblib",
+    "sha256": "5204684f99f756851800484f911363ddb807593a58b068898839b05c52e793aa"
+  },
+  "credit_card_A_2026_iterative_bayesian": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_2026_iterative_bayesian.joblib",
+    "sha256": "beb3b5513960458fa21c80d34b8665b38c14de0afe13c78932884eb4c6d88a7d"
+  },
+  "credit_card_A_2026_iterative_forest": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\A_2026_iterative_forest.joblib",
+    "sha256": "d54a105057b28dc6a9914c0cfbbf2cc57a5af2c0e90dcb2170caa17dddf7723d"
+  },
+  "credit_card_A_2026_optimized_dae": {
+    "path": "results\\exp03_hyperparameter_tuning\\checkpoints\\6c9e9ddd3c261d47b34da6fc36fb94be87d3cf8fd2f06ad927d52ba30fe82a10.pt",
+    "sha256": "581b0f323fd63ec32135dc0ce9d7c2acf7db4a02f15dce4289bc3d202cb20191"
+  },
+  "credit_card_B_42_mean": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_42_mean.joblib",
+    "sha256": "88469e2431b82a903938b1e17720ff56accc6d3c6063e38dc58903c5e9bec97e"
+  },
+  "credit_card_B_42_knn": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_42_knn.joblib",
+    "sha256": "94b2f3449c75de95e32f72d4cf49e5cf7648cb06a4b4688a1a87d48e91bf0e06"
+  },
+  "credit_card_B_42_iterative_bayesian": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_42_iterative_bayesian.joblib",
+    "sha256": "13617311d3e77b341b0c4e9648c935651254009a2c344cfa047ef0e0f201f1c0"
+  },
+  "credit_card_B_42_iterative_forest": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_42_iterative_forest.joblib",
+    "sha256": "f2735acbc5cb57642571f656a7528f53d65802de2d1f01a386ce29b7182d9252"
+  },
+  "credit_card_B_42_optimized_dae": {
+    "path": "results\\exp03_hyperparameter_tuning\\checkpoints\\f3bd23e1c47e2b546af41e357e22580e7a4731609656d3c4056f4c2d04a45670.pt",
+    "sha256": "c6a5223e570855cf239a013e96c768bbbcd2d6f0fd29551f5815475837961e85"
+  },
+  "credit_card_B_123_mean": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_123_mean.joblib",
+    "sha256": "50d25ed299d7770e85b3feed00a2fe4772feb0ad64552a6e54298991575a92eb"
+  },
+  "credit_card_B_123_knn": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_123_knn.joblib",
+    "sha256": "e886b510d23326b3a64b79fd34afae8a32e6bc6d38ea994e236ea00ca4aa17c9"
+  },
+  "credit_card_B_123_iterative_bayesian": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_123_iterative_bayesian.joblib",
+    "sha256": "f26eb10b877efe19a814ed78e6db8ec0b8a1b758994c88c48945bff482192585"
+  },
+  "credit_card_B_123_iterative_forest": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_123_iterative_forest.joblib",
+    "sha256": "044d05a29d62e3d997a47db8bd98a0e5fff0b2f07564ded5febb7893d4df2176"
+  },
+  "credit_card_B_123_optimized_dae": {
+    "path": "results\\exp03_hyperparameter_tuning\\checkpoints\\5111d488934765dd78d55224e73cb50ff5d9a215849573f0bbc5f67762bf0105.pt",
+    "sha256": "f9536765a04ff45b6dc133d3ddca166b264da1d17776128bbf9d99d1cd28a83a"
+  },
+  "credit_card_B_2026_mean": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_2026_mean.joblib",
+    "sha256": "83f317bca3e7802b232e2a69d0e55830c31a4866b9801cdde8537e780b06dabe"
+  },
+  "credit_card_B_2026_knn": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_2026_knn.joblib",
+    "sha256": "3afd8e406f58ed6046af225d5e9079cc9299b98eae499a04bd984b5d1c609679"
+  },
+  "credit_card_B_2026_iterative_bayesian": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_2026_iterative_bayesian.joblib",
+    "sha256": "b9056e929844b0f821dbd851e135b723079b7be30a483ba9b17103c9f6aaf70d"
+  },
+  "credit_card_B_2026_iterative_forest": {
+    "path": "results\\exp04_mcar_robustness\\fitted\\B_2026_iterative_forest.joblib",
+    "sha256": "7d688dcdd37de6f909133f9d470301dce8dd32ea5d8a4116753e6c05da7b8184"
+  },
+  "credit_card_B_2026_optimized_dae": {
+    "path": "results\\exp03_hyperparameter_tuning\\checkpoints\\2993e2bfd349efe26a0e91f2ba7c3780b1ee9fb7b27322fd95f44b7ed140c6ae.pt",
+    "sha256": "ad333575ee65be2b449cbe303d9624be31b6eefdb1206a46ccc2ba6a5c968576"
+  },
+  "gas_sensor_A_42_mean": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_42_mean.joblib",
+    "sha256": "b1e910996a7f907c33a4874f5bfe0e7ec156b806b8e872256c25d239144cb1b5"
+  },
+  "gas_sensor_A_42_knn": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_42_knn.joblib",
+    "sha256": "44d78de3a4ee172ca5a46339d7faf054b3e1875fbed9fdaff3ad2570df734393"
+  },
+  "gas_sensor_A_42_iterative_bayesian": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_42_iterative_bayesian.joblib",
+    "sha256": "d3162df4556304979be188858144a3ec719b2bcff2dafa16360d19e4837db02c"
+  },
+  "gas_sensor_A_42_iterative_forest": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_42_iterative_forest.joblib",
+    "sha256": "f7f7f4480ac3d354f45af35a5dc2d4a9e36a53e4cbd58e5af29f881e99c78ad6"
+  },
+  "gas_sensor_A_42_optimized_dae": {
+    "path": "results\\exp05_cross_dataset\\checkpoints\\random_A_42_compact.pt",
+    "sha256": "90c1e2b684a172582af86532a4b1b27861792d33f9738bd1ce7c0ac9e463eaa5"
+  },
+  "gas_sensor_A_123_mean": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_123_mean.joblib",
+    "sha256": "8d09a0427a88a9679af22bcf571ed5abaaa46d76112edcc149045ef52f256b00"
+  },
+  "gas_sensor_A_123_knn": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_123_knn.joblib",
+    "sha256": "fccf373284445c33997206e46619c6b4ec601b297746bcd151bcd1f2cf4dc923"
+  },
+  "gas_sensor_A_123_iterative_bayesian": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_123_iterative_bayesian.joblib",
+    "sha256": "d0934a118da34849b3b0e301259eb3327b501e70b842efa7c9fa3bef8a755d72"
+  },
+  "gas_sensor_A_123_iterative_forest": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_123_iterative_forest.joblib",
+    "sha256": "c66c20c8033589a9adf8796920214a28fa5b2b2e4009a9d15f37e0e39a2b585d"
+  },
+  "gas_sensor_A_123_optimized_dae": {
+    "path": "results\\exp05_cross_dataset\\checkpoints\\random_A_123_compact.pt",
+    "sha256": "7dc9329f0bda8c3604072cdba9a637b8982f7bdbaaedcbf6dadb398f61fc842f"
+  },
+  "gas_sensor_A_2026_mean": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_2026_mean.joblib",
+    "sha256": "b4c3e7b32e43352113b7b7bd3e0b47fea10e3ab7cf4f41039dd8d071d6371188"
+  },
+  "gas_sensor_A_2026_knn": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_2026_knn.joblib",
+    "sha256": "21997e76443a89d0bab3ccec2e9c952e32bca3e97d267ccb498f72eddec0df96"
+  },
+  "gas_sensor_A_2026_iterative_bayesian": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_2026_iterative_bayesian.joblib",
+    "sha256": "65c31f1f43b6bab8cecabf670f5f101375da1b7ee1d73a6865a36bec3d548f99"
+  },
+  "gas_sensor_A_2026_iterative_forest": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_A_2026_iterative_forest.joblib",
+    "sha256": "3f13f316bbc9cfc4a81d4fe3fd0ae0814f7396c66fc2775bcc14351b34469f2f"
+  },
+  "gas_sensor_A_2026_optimized_dae": {
+    "path": "results\\exp05_cross_dataset\\checkpoints\\random_A_2026_compact.pt",
+    "sha256": "51409361e4047b98973982005c306bf4d31d62139e3f7701b2092d426e538a14"
+  },
+  "gas_sensor_B_42_mean": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_42_mean.joblib",
+    "sha256": "b1f4eeb4705c2706ef4a4b3105dd86dc1b166c17f352bed06c11bcbb7f92d1fd"
+  },
+  "gas_sensor_B_42_knn": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_42_knn.joblib",
+    "sha256": "693d4c97f17b21c57e32f2ce3f8164a4e6511bae83088e43ce7b9f6139083201"
+  },
+  "gas_sensor_B_42_iterative_bayesian": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_42_iterative_bayesian.joblib",
+    "sha256": "6fcc6b6cd7d536467ce8295331690e075b19a63da706335d8fe480c109fd4569"
+  },
+  "gas_sensor_B_42_iterative_forest": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_42_iterative_forest.joblib",
+    "sha256": "4b2a50b47deda579961de8a90227c18957550dd179cb0b099624a5c45674b464"
+  },
+  "gas_sensor_B_42_optimized_dae": {
+    "path": "results\\exp05_cross_dataset\\checkpoints\\random_B_42_compact.pt",
+    "sha256": "c0982b2f23cacb54e2afab492b241ca2704dccc6c8939a03a54e961185f10e51"
+  },
+  "gas_sensor_B_123_mean": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_123_mean.joblib",
+    "sha256": "a9d3ea296ccddd54e8cb48b20038191cbc847a738e02052c517cfce8324ade29"
+  },
+  "gas_sensor_B_123_knn": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_123_knn.joblib",
+    "sha256": "4ce13fe2930ed92e2201726e494caf72f0a8281adf3bc5851c372e54ba627f48"
+  },
+  "gas_sensor_B_123_iterative_bayesian": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_123_iterative_bayesian.joblib",
+    "sha256": "0efe40deda4d149c6dfab7716c0ba72cc8e881553670ba132ce489342c027e6f"
+  },
+  "gas_sensor_B_123_iterative_forest": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_123_iterative_forest.joblib",
+    "sha256": "3d1260cf944441a605ade97c69666315a747b40b662f5518a5f2e72bdea49faa"
+  },
+  "gas_sensor_B_123_optimized_dae": {
+    "path": "results\\exp05_cross_dataset\\checkpoints\\random_B_123_compact.pt",
+    "sha256": "7a41e5a4996022c007b913c5af2937cf49f8f2dca15b7bcae92fc228795d18f9"
+  },
+  "gas_sensor_B_2026_mean": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_2026_mean.joblib",
+    "sha256": "d37e7a2fc55e6fb5681d4b27a41d65cc44a1a9d55056935e1de28d256ba584ac"
+  },
+  "gas_sensor_B_2026_knn": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_2026_knn.joblib",
+    "sha256": "2f1223aa5b6394f09bdc30843af74eccf7af807ceb890493e5826977dd2953a9"
+  },
+  "gas_sensor_B_2026_iterative_bayesian": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_2026_iterative_bayesian.joblib",
+    "sha256": "ee2bbcc2ccccf82a438bb10069ff11a152ccbe73724f07da515aaf40c7f42d19"
+  },
+  "gas_sensor_B_2026_iterative_forest": {
+    "path": "results\\exp05_cross_dataset\\fitted\\random_B_2026_iterative_forest.joblib",
+    "sha256": "f4ab6fcb7bbe1313335611cd7d2d5a91492df509551d5fb6c79ff8ec212128cb"
+  },
+  "gas_sensor_B_2026_optimized_dae": {
+    "path": "results\\exp05_cross_dataset\\checkpoints\\random_B_2026_compact.pt",
+    "sha256": "985a13fcc9842bb67909faab35e5718d403dd8807e9b049584852899ff049f05"
+  }
+}

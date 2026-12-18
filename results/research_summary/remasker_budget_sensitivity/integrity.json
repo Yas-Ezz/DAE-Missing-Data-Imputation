@@ -1,0 +1,38 @@
+{
+  "validation_only": true,
+  "runs": {
+    "credit_card_A_42": {
+      "first_five_comparisons": 25,
+      "max_trajectory_difference": 0.0,
+      "epoch_five_weights_identical": true,
+      "deterministic_initialization_verified": true,
+      "checkpoint_predictions_replayed": 4,
+      "masked_validation_cells": 20621
+    },
+    "credit_card_B_42": {
+      "first_five_comparisons": 25,
+      "max_trajectory_difference": 0.0,
+      "epoch_five_weights_identical": true,
+      "deterministic_initialization_verified": true,
+      "checkpoint_predictions_replayed": 4,
+      "masked_validation_cells": 20621
+    },
+    "gas_sensor_A_42": {
+      "first_five_comparisons": 25,
+      "max_trajectory_difference": 0.0,
+      "epoch_five_weights_identical": true,
+      "deterministic_initialization_verified": true,
+      "checkpoint_predictions_replayed": 4,
+      "masked_validation_cells": 53385
+    },
+    "gas_sensor_B_42": {
+      "first_five_comparisons": 25,
+      "max_trajectory_difference": 0.0,
+      "epoch_five_weights_identical": true,
+      "deterministic_initialization_verified": true,
+      "checkpoint_predictions_replayed": 4,
+      "masked_validation_cells": 53385
+    }
+  },
+  "historical_artifacts_unchanged": 2604
+}

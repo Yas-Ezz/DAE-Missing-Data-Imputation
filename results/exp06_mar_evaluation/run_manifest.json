@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "expected": 240,
+  "completed": 240,
+  "pending": [],
+  "classical_artifacts_reused": 48,
+  "checkpoints_reused": 12,
+  "config_sha256": "41d9cd92734399e563c114cd84458261b973131a604a77253cd239ecd71242bd",
+  "conditioning_policy_sha256": "7a5d2afe0a310693e41954c159d228515fcfe8740ef3a5e175c0f392e572547b",
+  "references_sha256": "9afc6149466a33b166235bf565359d831b128220e94d92faac8132184d4a7b23",
+  "models_sha256": "44dbd76045b978d245b454fc4eada612cde493b4c5133c87ccbba6034e002ccb",
+  "mask_manifest_sha256": "32546dd45a130cff3ce46f6e02c632eeca251cb319f00aa78ab0b8dbe1518494",
+  "calibration_sha256": "455a647d7fc04758475016f99620203a2720f06552f951e2af70dd4de93b569a",
+  "work_plan_sha256": "2ee5123a762e7a00943ee421f0d33037a7683f9c48aa29005734f9190623d006"
+}

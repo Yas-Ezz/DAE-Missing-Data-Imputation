@@ -1,0 +1,10 @@
+dataset,strategy,rows,features,seed,quantitative,categorical,ordinal,exact_duplicate_extra_rows,train,validation,test,source_path,characteristics_source
+Credit Card,group-safe random,30000,23,42,14,3,6,56,21000,4500,4500,results/exp01_classical_baselines/run_manifest.json,results/foundation_real_data/verification.json
+Credit Card,group-safe random,30000,23,123,14,3,6,56,21000,4500,4500,results/exp01_classical_baselines/run_manifest.json,results/foundation_real_data/verification.json
+Credit Card,group-safe random,30000,23,2026,14,3,6,56,21000,4500,4500,results/exp01_classical_baselines/run_manifest.json,results/foundation_real_data/verification.json
+Gas Sensor,random,13910,128,42,128,0,0,0,9737,2086,2087,results/exp05_cross_dataset/split_manifest.json,results/exp05_cross_dataset/dataset_metadata.json
+Gas Sensor,random,13910,128,123,128,0,0,0,9737,2086,2087,results/exp05_cross_dataset/split_manifest.json,results/exp05_cross_dataset/dataset_metadata.json
+Gas Sensor,random,13910,128,2026,128,0,0,0,9737,2086,2087,results/exp05_cross_dataset/split_manifest.json,results/exp05_cross_dataset/dataset_metadata.json
+Gas Sensor,chronological,13910,128,42,128,0,0,0,5933,3907,4070,results/exp05_cross_dataset/split_manifest.json,results/exp05_cross_dataset/dataset_metadata.json
+Gas Sensor,chronological,13910,128,123,128,0,0,0,5933,3907,4070,results/exp05_cross_dataset/split_manifest.json,results/exp05_cross_dataset/dataset_metadata.json
+Gas Sensor,chronological,13910,128,2026,128,0,0,0,5933,3907,4070,results/exp05_cross_dataset/split_manifest.json,results/exp05_cross_dataset/dataset_metadata.json

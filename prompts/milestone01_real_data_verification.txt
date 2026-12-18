@@ -1,0 +1,51 @@
+Continue the existing DAE Missing Data Imputation project.
+
+Milestone 1 was conditionally accepted. All 13 synthetic unit tests passed, but real-data smoke tests were blocked by Windows socket permission error 10013.
+
+I have manually downloaded the UCI datasets into `data/raw/`.
+
+Your current task is to complete Milestone 1 real-data verification.
+
+1. Inspect the downloaded files and ensure their filenames and formats match the dataset loaders. Adapt the loaders only if necessary.
+
+2. Verify both datasets:
+   - Credit Card: 30,000 samples and 23 predictive features.
+   - Gas Sensor: 13,910 samples and 128 features.
+   - Check missing values, duplicate rows, feature types, invalid category codes and nonfinite values.
+   - Record dataset SHA-256 checksums and provenance.
+   - Do not silently remove or modify data.
+
+3. Execute the real-data smoke tests for both datasets using the existing isolated Python environment.
+
+4. Verify:
+   - 70/15/15 split sizes.
+   - No overlap between split indices.
+   - Training-only scaler fitting.
+   - Correct MCAR and MAR masks.
+   - Requested versus achieved missingness rates.
+   - Masked RMSE and MAE calculations.
+   - Preservation of observed values.
+   - Reproducibility across the configured seeds.
+   - Correct handling of categorical and ordinal features.
+
+5. Review the evaluation protocol for fairness. Propose a controlled comparison where all models have access to the same training information, alongside the complete-training DAE protocol.
+
+6. Review Git ignore rules without publishing anything. Ensure sensitive HTML exports, companion folders, archives, credentials, virtual environments and raw datasets cannot accidentally be committed.
+
+7. Run all existing unit tests again. Add additional tests if the real datasets reveal previously untested issues.
+
+8. Save real-data verification metadata in a clearly identified foundation results directory. Update the README and project audit accordingly.
+
+9. Save this exact prompt in `prompts/milestone01_real_data_verification.txt`.
+
+Provide a concise completion report containing:
+- Actual dataset dimensions.
+- Data quality findings.
+- Split sizes.
+- Requested and achieved missingness rates.
+- Test results.
+- Files created or modified.
+- Remaining blockers.
+- Whether the project is ready for exp01.
+
+Do not train models, launch hyperparameter tuning, fabricate results or start Milestone 2 yet.

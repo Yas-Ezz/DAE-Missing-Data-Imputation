@@ -1,0 +1,102 @@
+{
+  "mode": "full",
+  "config": {
+    "raw_dir": "data/raw",
+    "foundation": "results/foundation_real_data/verification.json",
+    "foundation_processed": "data/processed/gas_sensor",
+    "exp01_dir": "results/exp01_classical_baselines",
+    "exp03_dir": "results/exp03_hyperparameter_tuning",
+    "exp04_dir": "results/exp04_mcar_robustness",
+    "output_dir": "results/exp05_cross_dataset",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "rates": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "chrono_batches": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "validation": [
+        7,
+        8
+      ],
+      "test": [
+        9,
+        10
+      ]
+    },
+    "chrono_rates": [
+      20,
+      50
+    ],
+    "chrono_protocols": [
+      "A"
+    ],
+    "architectures": {
+      "wide": [
+        256,
+        256,
+        512,
+        256,
+        128
+      ],
+      "compact": [
+        256,
+        128,
+        256,
+        128,
+        128
+      ]
+    },
+    "mask_namespace": 505,
+    "workers": 4,
+    "timing_repeats": 2,
+    "warmup_rows": 128,
+    "pilot": {
+      "train_rows": 1000,
+      "validation_rows": 256,
+      "test_rows": 256,
+      "epochs": 3
+    }
+  },
+  "references": {
+    "results\\exp01_classical_baselines\\metrics_per_seed.csv": "cc53193bd6c731a64a2571a590eb10889632bbfb903153396081d18424cefcd4",
+    "results\\exp01_classical_baselines\\run_manifest.json": "54131932900eb4ccf0da00f6cf5be6e4b0a0ab9bc146e3f0908a17767e16d94b",
+    "results\\exp02_dae_architectures\\metrics_per_seed.csv": "181a971852fb8e070667ce926fe4ab1971a0084af178dfeaa40fd74e0c08b216",
+    "results\\exp02_dae_architectures\\run_manifest.json": "189bf22fa16fffab608a93593ab4b85e0d6342ee259dfffd6fe6d73ceb654f84",
+    "results\\exp03_hyperparameter_tuning\\metrics_per_seed.csv": "a00ef1c9a82653d3b87c2b255713effae892f66942b578d44a3dc1b0c3b0f282",
+    "results\\exp03_hyperparameter_tuning\\run_manifest.json": "60f46c25d4114666f3386ca3341d033ca58b1b1e06e1f0ede0b6cc9c8c3e636b",
+    "results\\exp03_hyperparameter_tuning\\final_selection.json": "2a0c197fb6e51856e08efab11ce00d2a88339b7ac8cf2ffa2dd8591714e961f7",
+    "results\\exp04_mcar_robustness\\metrics_per_seed.csv": "80d0de6820188380340ccedaab785dad0f45fa49c3b58a6ed9f3ad389c682d1b",
+    "results\\exp04_mcar_robustness\\run_manifest.json": "5030ce8b57c3b9e2ed9bc609dd7af6326c5e2092f7581fce040bd85b99d7358c",
+    "results\\exp04_mcar_robustness\\integrity.json": "a4b546a15172c31731f33137042b1c347be90fede8427755246dea7a69eb5bcb"
+  },
+  "provenance": {
+    "url": "https://archive.ics.uci.edu/static/public/224/gas%2Bsensor%2Barray%2Bdrift%2Bdataset.zip",
+    "doi": "10.24432/C5RP6W",
+    "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+    "file": "gas+sensor+array+drift+dataset.zip"
+  },
+  "splits_sha256": "d93d5122f5723c68bf90f43fca434350af127bf7157ddcb69f5b2909b085d238",
+  "masks_sha256": "c690d72f77434132b14a65cdacfdae9b167985405e19847f31852a319b02ef81",
+  "torch": "2.7.1+cpu",
+  "sklearn": "1.9.1",
+  "sources": {
+    "exp05_cross_dataset.py": "b93a8965e2b79041551683f8d8e4adf14542516e90f9a57f6ddc963b29dfa8fd",
+    "exp05_inputs.py": "e79e0da5d01d4b48a4b0d2cc55d5cc69d518197c82d2914d50fb326e1ffd7bbf",
+    "exp05_training.py": "3d59eae597587966e708c1cf787f525a4117d7ab3d17c49da0d87e77b1c30296"
+  }
+}

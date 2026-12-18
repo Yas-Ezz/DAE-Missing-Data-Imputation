@@ -1,0 +1,19 @@
+{
+  "mode": "full",
+  "status": "completed",
+  "configuration_sha256": "1393ac8d701dea32c0c571128c83a90a10363929a99b4d9a94b5864a45e2798c",
+  "resources": {
+    "python": "3.11.9",
+    "logical_cpus": 8,
+    "physical_cpus": 4,
+    "ram_bytes": 16965230592,
+    "available_ram_bytes": 4927967232,
+    "disk_free_bytes": 41936908288,
+    "process_rss_bytes": 301907968,
+    "process_peak_working_set_bytes": 319004672
+  },
+  "completed_training": 24,
+  "completed_tests": 24,
+  "expected_training": 24,
+  "validation_selection_sha256": "27f1ec2d46e30339bb768e6a0638d3478a2464df947b051c2a975b3e0d33036c"
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "configuration": "d84fc36e676c0f9362a21567e586e7453a7e32519eb9493856585e0ee4e4a33e",
+    "spec": {
+      "learning_rate": 0.0003,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 15,
+      "dropout": 0,
+      "weight_decay": 0.0001,
+      "dynamic_rate": 0.2,
+      "architecture": "DAE-04",
+      "objective": "hybrid",
+      "alpha": 0.8,
+      "activation": "ReLU",
+      "hidden": [
+        64,
+        128,
+        64
+      ]
+    },
+    "parameters": 21079,
+    "seed_metrics": {
+      "42": 0.6294243623053604,
+      "123": 0.6511436257238011,
+      "2026": 0.6897372343675617
+    },
+    "training_seconds": 322.9885417013429,
+    "count": 3,
+    "mean": 0.6567684074655745,
+    "std": 0.030547328219171756
+  },
+  {
+    "configuration": "518daf5794f98dad7912b5cf6629ceae3d2691fa5d6a5bf003e8f9304a1efaf9",
+    "spec": {
+      "learning_rate": 0.0003,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 15,
+      "dropout": 0,
+      "weight_decay": 0.0001,
+      "dynamic_rate": 0.1,
+      "architecture": "DAE-04",
+      "objective": "hybrid",
+      "alpha": 0.8,
+      "activation": "ReLU",
+      "hidden": [
+        64,
+        128,
+        64
+      ]
+    },
+    "parameters": 21079,
+    "seed_metrics": {
+      "42": 0.6285517251877063,
+      "123": 0.6561497729110732,
+      "2026": 0.69679725786937
+    },
+    "training_seconds": 331.51169840060174,
+    "count": 3,
+    "mean": 0.6604995853227166,
+    "std": 0.034330071857824156
+  },
+  {
+    "configuration": "aa13fa72e09600931e015d703f06613958f4afe9f2cf38c51e07ef4fb84ed272",
+    "spec": {
+      "learning_rate": 0.0003,
+      "batch_size": 64,
+      "max_epochs": 150,
+      "patience": 15,
+      "dropout": 0,
+      "weight_decay": 0.0001,
+      "dynamic_rate": 0.05,
+      "architecture": "DAE-04",
+      "objective": "hybrid",
+      "alpha": 0.8,
+      "activation": "ReLU",
+      "hidden": [
+        64,
+        128,
+        64
+      ]
+    },
+    "parameters": 21079,
+    "seed_metrics": {
+      "42": 0.6438480885548375,
+      "123": 0.6658683783014115,
+      "2026": 0.7048591601851628
+    },
+    "training_seconds": 295.31679469987284,
+    "count": 3,
+    "mean": 0.671525209013804,
+    "std": 0.030896399719897296
+  }
+]

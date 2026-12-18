@@ -1,0 +1,27 @@
+{
+  "results": "results/exp06_mar_evaluation",
+  "credit_reference": "results/exp04_mcar_robustness",
+  "gas_reference": "results/exp05_cross_dataset",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "rates": [
+    20,
+    40
+  ],
+  "namespace": 606,
+  "slope": 1.0,
+  "conditioning": {
+    "credit_card": "LIMIT_BAL",
+    "gas_sensor": "sensor_feature_1"
+  },
+  "pilot_rows": 128,
+  "extreme_thresholds": [
+    5,
+    10,
+    25,
+    100
+  ]
+}

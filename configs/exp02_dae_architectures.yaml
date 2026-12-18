@@ -1,0 +1,12 @@
+{
+  "raw_dir": "data/raw",
+  "exp01_dir": "results/exp01_classical_baselines",
+  "output_dir": "results/exp02_dae_architectures",
+  "seeds": [42, 123, 2026],
+  "architectures": ["DAE-01", "DAE-02", "DAE-03", "DAE-04"],
+  "cpu_threads": 1,
+  "training": {"learning_rate": 0.001, "batch_size": 128, "max_epochs": 100, "patience": 10,
+               "dropout": 0, "weight_decay": 0, "dynamic_rate": 0.20},
+  "pilot": {"train_rows": 1500, "validation_rows": 350, "max_epochs": 4, "patience": 2}
+}
+

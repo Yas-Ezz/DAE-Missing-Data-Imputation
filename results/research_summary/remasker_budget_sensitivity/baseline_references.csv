@@ -1,0 +1,33 @@
+case,predictor,epoch,source,rmse,mae
+credit_card_A_42,training_mean,0,originally available training cells,0.9469971985064184,0.6168748283517849
+credit_card_A_42,training_median,0,originally available training cells,1.0054217674870807,0.5489567547035104
+credit_card_A_42,untrained,0,seeded initialization,4.256703603320562,3.3230203817090103
+credit_card_A_42,original_best,4,results\exp07_remasker_comparison\checkpoints\credit_card_A_42.pt,1.5162363623693094,1.1101112734100038
+credit_card_A_42,epoch_five,5,results\exp07_remasker_comparison\checkpoints\credit_card_A_42.pt,1.7219327070692614,1.29088916013486
+credit_card_A_42,extended_best,19,results\research_summary\remasker_budget_sensitivity\checkpoints\best\credit_card_A_42.pt,0.766455344217362,0.511765709859581
+credit_card_A_42,extended_latest,30,results\research_summary\remasker_budget_sensitivity\checkpoints\latest\credit_card_A_42.pt,0.8627012463692812,0.6103249676153767
+credit_card_A_42,optimized_dae,,results\exp03_hyperparameter_tuning\final_selection.json,0.6430692136400956,0.3590535494645026
+credit_card_B_42,training_mean,0,originally available training cells,0.9418786556797791,0.6151697534432338
+credit_card_B_42,training_median,0,originally available training cells,1.0003342351792803,0.5471078434977763
+credit_card_B_42,untrained,0,seeded initialization,4.079627422065645,3.1803054980299743
+credit_card_B_42,original_best,5,results\exp07_remasker_comparison\checkpoints\credit_card_B_42.pt,1.700572971673992,1.2715809601653514
+credit_card_B_42,epoch_five,5,results\exp07_remasker_comparison\checkpoints\credit_card_B_42.pt,1.700572971673992,1.2715809601653514
+credit_card_B_42,extended_best,24,results\research_summary\remasker_budget_sensitivity\checkpoints\best\credit_card_B_42.pt,0.7424353248571026,0.4876730275464231
+credit_card_B_42,extended_latest,34,results\research_summary\remasker_budget_sensitivity\checkpoints\latest\credit_card_B_42.pt,0.8572290590309019,0.6374341416167361
+credit_card_B_42,optimized_dae,,results\exp03_hyperparameter_tuning\final_selection.json,0.6294243623053604,0.3465316008095082
+gas_sensor_A_42,training_mean,0,originally available training cells,0.9152519559042841,0.6424540507109129
+gas_sensor_A_42,training_median,0,originally available training cells,0.9541222469085545,0.6135580924149716
+gas_sensor_A_42,untrained,0,seeded initialization,16.459128565675968,8.23450792986105
+gas_sensor_A_42,original_best,5,results\exp07_remasker_comparison\checkpoints\gas_sensor_A_42.pt,10.636697676872654,4.05139558113527
+gas_sensor_A_42,epoch_five,5,results\exp07_remasker_comparison\checkpoints\gas_sensor_A_42.pt,10.636697676872654,4.05139558113527
+gas_sensor_A_42,extended_best,8,results\research_summary\remasker_budget_sensitivity\checkpoints\best\gas_sensor_A_42.pt,9.0254784985181,3.4622023544983764
+gas_sensor_A_42,extended_latest,30,results\research_summary\remasker_budget_sensitivity\checkpoints\latest\gas_sensor_A_42.pt,9.625915654138918,3.5554126294127806
+gas_sensor_A_42,optimized_dae,,results\exp05_cross_dataset\selection.json,0.2255670458759847,0.13019476032865038
+gas_sensor_B_42,training_mean,0,originally available training cells,0.9204298336173244,0.6482977792568676
+gas_sensor_B_42,training_median,0,originally available training cells,0.9594577152079876,0.618939053804557
+gas_sensor_B_42,untrained,0,seeded initialization,15.110887699657829,7.739234856428598
+gas_sensor_B_42,original_best,5,results\exp07_remasker_comparison\checkpoints\gas_sensor_B_42.pt,8.873925938478564,3.6097649997370462
+gas_sensor_B_42,epoch_five,5,results\exp07_remasker_comparison\checkpoints\gas_sensor_B_42.pt,8.873925938478564,3.6097649997370462
+gas_sensor_B_42,extended_best,16,results\research_summary\remasker_budget_sensitivity\checkpoints\best\gas_sensor_B_42.pt,6.364261489992737,2.5975317898409065
+gas_sensor_B_42,extended_latest,30,results\research_summary\remasker_budget_sensitivity\checkpoints\latest\gas_sensor_B_42.pt,6.473574083811444,2.450470230758802
+gas_sensor_B_42,optimized_dae,,results\exp05_cross_dataset\selection.json,0.19178738746689108,0.11224708421666948

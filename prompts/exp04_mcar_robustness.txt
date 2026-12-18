@@ -1,0 +1,451 @@
+# Milestone 3A — Experiment 04: MCAR Missingness Robustness
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+## 1. Current status
+
+The project foundation and experiments exp01, exp02 and exp03 are completed.
+
+Exp03 completed:
+- 36 automated tests passed.
+- 90 new full-data training runs.
+- 48 loss ablation configurations.
+- 32 hyperparameter screening configurations.
+- Six final held-out evaluations.
+- 123,750 masked predictions independently verified.
+
+Both optimized DAEs were selected using validation data exclusively.
+
+Historical test results at 20% MCAR:
+
+| Model | Protocol A RMSE | Protocol B RMSE |
+|---|---:|---:|
+| Mean | 0.9891 | 0.9944 |
+| KNN | 0.7010 | 0.7619 |
+| Iterative Bayes | 0.7079 | 0.6901 |
+| Iterative forest | 0.6774 | 0.6435 |
+| Original DAE-04 | 0.7436 | 0.7568 |
+| Optimized DAE | 0.6668 | 0.6776 |
+
+The optimized DAE has lower mean RMSE than all tested classical methods in Protocol A. The iterative forest retains lower MAE in A and lower RMSE and MAE in B.
+
+These are exploratory repeated-benchmark results, not independent external validation.
+
+Your task is to implement and execute exp04_mcar_robustness only.
+
+Read the existing repository, evaluation protocol, experiment configurations, manifests, exp03 final selection, saved checkpoints and verification artifacts before making changes.
+
+## 2. Preserve existing work
+
+- Do not overwrite exp01, exp02 or exp03 results.
+- Do not modify archived original research artifacts.
+- Do not reinstall PyTorch or unnecessarily modify the environment.
+- Do not perform another hyperparameter search.
+- Do not tune models based on historical or new test results.
+- Do not fabricate results.
+- Do not publish or push anything to GitHub.
+- Save this exact prompt as `prompts/exp04_mcar_robustness.txt`.
+- Do not draft the final academic paper.
+
+## 3. Research objectives
+
+Evaluate:
+- How reconstruction error changes as MCAR missingness increases.
+- Whether the optimized DAE's relative advantage grows or shrinks with missingness.
+- Whether the iterative forest remains the strongest classical competitor.
+- Whether trained models generalize to unseen missingness rates without retraining.
+- Whether rate-matched DAE training improves robustness.
+- Whether results differ between complete-training and incomplete-training protocols.
+- Whether reconstruction accuracy and inference efficiency favor different methods.
+
+Treat all research hypotheses as open questions.
+
+## 4. Frozen optimized DAE configurations
+
+Reuse the exact validation-selected configurations in:
+
+`results/exp03_hyperparameter_tuning/final_selection.json`
+
+Both models use:
+- Input dimension: 46.
+- Hidden layers: 64, 128, 64.
+- Output dimension: 23.
+- Explicit binary observation mask.
+- ReLU hidden activations.
+- Linear output.
+- Hybrid reconstruction loss with alpha = 0.8.
+- Adam.
+- 21,079 trainable parameters.
+- Maximum 150 epochs.
+- Early stopping patience 15.
+- Additional dynamic corruption: 20%.
+
+Protocol A:
+- Learning rate 0.001.
+- Batch size 128.
+- Dropout 0.1.
+- Weight decay 0.001.
+
+Protocol B:
+- Learning rate 0.0003.
+- Batch size 64.
+- Dropout 0.
+- Weight decay 0.0001.
+
+Verify these settings against the actual saved selection manifests.
+
+The saved manifests are authoritative if a discrepancy is found. Report any discrepancy before proceeding.
+
+Do not retune these configurations.
+
+## 5. Shared experimental inputs
+
+Use the UCI Credit Card dataset.
+
+Reuse:
+- Exact duplicate-safe train, validation and test partitions.
+- Seeds 42, 123 and 2026.
+- Protocol-specific training availability masks.
+- Protocol-specific scaler statistics.
+- Discrete codebooks.
+- Existing scoring policy.
+- Original feature ordering.
+
+Verify input fingerprints.
+
+The primary benchmark must retain the original training information regimes:
+- Protocol A: complete training data.
+- Protocol B: fixed 20% training availability missingness.
+
+Do not change Protocol B training availability when increasing test missingness in the primary experiment.
+
+## 6. Missingness masks
+
+Evaluate MCAR test missingness at:
+- 10%.
+- 20%.
+- 30%.
+- 40%.
+- 50%.
+
+Use deterministic paired masks shared across all competing models.
+
+Preserve the existing 20% validation and test masks exactly.
+
+For the other rates, generate reproducible masks with a documented seed derivation scheme.
+
+Prefer nested masks for controlled missingness comparisons if the original 20% masks can be preserved exactly. If this is not practical, use independent deterministic masks and disclose the design.
+
+Record:
+- Requested missingness.
+- Achieved missingness.
+- Mask fingerprints.
+- Number of missing cells.
+- Feature-level missingness.
+
+Generate all masks before evaluating models.
+
+Never select or discard masks based on reconstruction performance.
+
+## 7. Primary experiment — Fixed-training robustness
+
+Evaluate five models:
+1. Mean.
+2. KNN.
+3. Iterative Bayes.
+4. Iterative forest.
+5. Optimized DAE.
+
+Use the exact exp01 classical baseline configurations for each seed and protocol.
+
+Use the exact exp03 optimized DAE checkpoints.
+
+If fitted classical models were not retained, refit them using their original training information, preprocessing and frozen selected hyperparameters.
+
+Verify that the refitted models reproduce the original 20% benchmark within a documented numerical tolerance.
+
+Do not refit models separately for every test missingness rate.
+
+For each model, protocol and seed:
+- Fit or restore the model once.
+- Evaluate it at all five test missingness rates.
+- Preserve observed entries during reconstruction.
+
+Expected primary benchmark:
+5 models × 5 rates × 3 seeds × 2 protocols = 150 evaluations.
+
+Reuse existing verified 20% predictions and results when fully compatible.
+
+Document model and prediction reuse in the manifest.
+
+## 8. Secondary experiment — Rate-matched DAE training
+
+Investigate whether adapting the DAE's dynamic training corruption to different evaluation missingness rates improves performance.
+
+Keep the exp03 architecture, loss, optimizer, regularization settings and training budget frozen.
+
+For Protocol A:
+- Match dynamic training corruption to the target evaluation missingness rate.
+
+For Protocol B:
+- Keep the original fixed 20% training availability mask.
+- Adjust additional observed-entry corruption using a documented rule.
+
+For target input missingness p and fixed training unavailability q, the additional observed-entry corruption required to match expected total input missingness is:
+
+r = (p - q) / (1 - q)
+
+This exact match is not feasible for target rates below q. At p = q it produces zero additional corruption, which is unsuitable for missing-only supervision and the selected hybrid objective.
+
+Therefore:
+- Do not use negative corruption probabilities.
+- Use a predefined positive minimum dynamic corruption where necessary.
+- Report infeasible exact matches and achieved effective missingness explicitly.
+- Do not describe approximate or infeasible matches as exact matches.
+
+Keep the original 20% dynamic-corruption checkpoint as the fixed-training reference.
+
+Use all three seeds for completed rate-matched comparisons.
+
+Use rate-specific validation masks for early stopping, never test masks.
+
+Freeze all trained checkpoints and selection decisions before secondary test scoring.
+
+Do not perform hyperparameter optimization.
+
+If the secondary experiment is computationally expensive, prioritize the 10% and 50% endpoints, plus the existing 20% reference. Clearly disclose any unexecuted configurations.
+
+The primary and secondary experiments must be reported separately.
+
+## 9. Evaluation metrics
+
+Reuse existing scoring functions.
+
+For every evaluation record:
+- Masked standardized RMSE.
+- Masked standardized MAE.
+- Continuous-only RMSE and MAE.
+- Categorical exact-match accuracy.
+- Ordinal exact-match accuracy.
+- Applicable ordinal-rank error metrics and coverage.
+- Per-feature reconstruction errors.
+- Requested and achieved missingness.
+- Fit or training time.
+- Inference time.
+- Parameter count for neural models.
+- Split and mask fingerprints.
+
+Aggregate across three seeds using mean and sample standard deviation.
+
+Use paired comparisons within each protocol and missingness rate.
+
+Compute the DAE's relative RMSE improvement over each baseline as:
+
+100 × (baseline RMSE - DAE RMSE) / baseline RMSE
+
+Calculate seed-level relative improvements before aggregating, and clearly distinguish them from improvements computed using aggregate means.
+
+## 10. Robustness analysis
+
+Analyze:
+- RMSE and MAE trends as missingness increases.
+- Absolute degradation between 10% and 50% missingness.
+- Relative degradation over the same interval.
+- DAE versus forest performance at each rate.
+- Whether model rankings change across missingness rates.
+- Whether there are measured crossover points where the DAE becomes competitive.
+- Whether rate-matched DAE training improves on fixed training.
+- Differences between RMSE and MAE rankings.
+
+Compute a normalized area under the missingness-error curve using trapezoidal integration over the tested rates.
+
+Lower area indicates lower average error across the evaluated missingness interval.
+
+Report this separately for RMSE and MAE.
+
+Do not assume that errors must increase monotonically.
+
+Do not interpolate an exact crossover threshold unless supported by the data, and identify interpolation as exploratory.
+
+Do not claim statistical significance from three seeds.
+
+## 11. Residual distribution analysis
+
+Exp03 showed that the optimized DAE had lower RMSE but higher MAE than the iterative forest in Protocol A.
+
+Investigate this using saved masked residuals.
+
+For the DAE and forest, compare:
+- Median absolute error.
+- 75th percentile absolute error.
+- 90th percentile absolute error.
+- 95th percentile absolute error.
+- 99th percentile absolute error.
+- Per-feature RMSE and MAE.
+
+Use standardized residuals within each protocol.
+
+Also report per-feature raw-scale errors where appropriate.
+
+Determine whether the RMSE/MAE discrepancy is associated with large-error tails, feature-specific effects or other observed patterns.
+
+Do not claim an explanation that is unsupported by measured residuals.
+
+## 12. Runtime and efficiency
+
+Measure classical and neural inference times under comparable conditions:
+- Same CPU.
+- Same held-out dataset dimensions.
+- Documented thread settings.
+- Same timing boundaries.
+- Warm-up where appropriate.
+- Multiple repeated inference measurements.
+
+Report median inference time and variability.
+
+Clearly separate fitting or training time from inference time.
+
+Do not compare classical fit-plus-inference time against neural inference-only time.
+
+Document checkpoint reuse and amortized inference considerations.
+
+## 13. Computational budget and checkpoints
+
+Use the existing CPU PyTorch environment.
+
+Run a lightweight pilot first.
+
+Verify:
+- Finite outputs.
+- Correct input masks.
+- Observed-value preservation.
+- Compatibility with original exp01 and exp03 results.
+- Metric calculation at different missingness rates.
+- Model reuse.
+
+Save results incrementally.
+
+Implement pilot, full and resume CLI execution options.
+
+Use checkpoint fingerprints to avoid unnecessary model training.
+
+Do not silently reduce the dataset size or change the primary benchmark.
+
+## 14. Repository deliverables
+
+Create or extend:
+- `src/experiments/exp04_mcar_robustness.py`
+- `configs/exp04_mcar_robustness.yaml`
+- `notebooks/exp04_mcar_robustness.ipynb`
+- Exp04 figure generation module.
+- Exp04 integrity verification module.
+- Automated tests for multi-rate evaluation and robustness metrics.
+
+Save results under:
+
+`results/exp04_mcar_robustness/`
+
+Include:
+- Configuration.
+- Mask manifest.
+- Metrics per seed.
+- Aggregate metrics.
+- Relative improvement tables.
+- Robustness summaries.
+- Residual quantiles.
+- Per-feature metrics.
+- Runtime summaries.
+- Rate-matched training histories and checkpoints.
+- Predictions.
+- Logs.
+- Run manifest.
+- Integrity verification.
+
+Exclude large or sensitive artifacts from Git where appropriate while retaining reproduction instructions.
+
+## 15. Figures
+
+Generate publication-quality figures from actual measurements:
+1. RMSE versus missingness rate for all models, with uncertainty.
+2. MAE versus missingness rate for all models, with uncertainty.
+3. DAE relative RMSE improvement over the iterative forest.
+4. Fixed-training versus rate-matched DAE comparison.
+5. Inference time versus missingness.
+6. Absolute residual distributions or quantile comparisons.
+7. Per-feature reconstruction error comparison.
+8. Normalized area under the missingness-error curve.
+
+Use separate panels or figures for Protocol A and Protocol B.
+
+Ensure figures remain readable when placed in an IEEE two-column paper.
+
+Save PNG and PDF versions.
+
+The notebook must display actual saved results and include executed outputs.
+
+## 16. Testing and integrity verification
+
+Run all existing tests.
+
+Add tests for:
+- Multi-rate mask generation.
+- Exact preservation of original 20% masks.
+- Paired masks across models.
+- Model and checkpoint reuse.
+- Robustness-area calculation.
+- Relative improvement calculation.
+- Residual quantile calculation.
+- Rate-matched corruption logic.
+- Protocol B unavailable-target exclusion.
+- Observed-value preservation.
+- Resume behavior.
+- Metric reproduction from saved predictions.
+
+Independently verify all completed evaluation artifacts.
+
+Verify that exp01, exp02 and exp03 results remain unchanged.
+
+## 17. Documentation
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol.
+- Prompt log.
+- Execution instructions.
+
+Explain the distinction between fixed-training robustness and rate-matched training.
+
+Document repeated evaluation on the same held-out rows. New missingness masks do not constitute an independent external dataset.
+
+Document the computational limitations of the existing iterative forest configuration.
+
+Do not claim that the DAE outperforms every possible classical imputation method.
+
+Do not draft the final academic paper.
+
+## 18. Completion report
+
+Provide:
+1. Automated test results.
+2. Pilot outcomes.
+3. Completed primary evaluation count.
+4. Completed secondary training and evaluation count.
+5. Reused checkpoints and predictions.
+6. Full RMSE table by model, rate and protocol.
+7. Full MAE table by model, rate and protocol.
+8. Mean and standard deviation across seeds.
+9. DAE versus forest paired comparisons.
+10. Relative robustness and area-under-curve results.
+11. Fixed-training versus rate-matched results.
+12. Residual distribution findings.
+13. Inference-only runtime comparisons.
+14. Generated figures and files.
+15. Integrity verification.
+16. Remaining methodological limitations.
+17. Whether H2 is supported, partially supported or unsupported by the measured evidence.
+18. Recommended next steps for exp05 on the Gas Sensor dataset.
+
+Report actual measured outcomes only.
+
+Stop after exp04. Do not start exp05, MAR evaluation or ReMasker integration.

@@ -1,0 +1,12 @@
+{
+  "datasets": ["credit_card", "gas_sensor"],
+  "split_ratios": {"train": 0.70, "validation": 0.15, "test": 0.15},
+  "seeds": [42, 123, 2026],
+  "mcar_rates": [0.1, 0.2, 0.3, 0.4, 0.5],
+  "mar_rates": [0.2, 0.4],
+  "mar_conditioning": {"credit_card": ["AGE"], "gas_sensor": ["sensor_feature_1"]},
+  "metrics": ["rmse", "mae", "per_feature_errors", "categorical_accuracy", "missingness_percentage", "elapsed_seconds"],
+  "paths": {"raw": "data/raw", "processed": "data/processed", "results": "results"},
+  "mask": {"observed": 1, "missing": 0}
+}
+

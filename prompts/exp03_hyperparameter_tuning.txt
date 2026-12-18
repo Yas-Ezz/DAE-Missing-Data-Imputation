@@ -1,0 +1,430 @@
+# Milestone 2C — Experiment 03: Loss Ablation and Hyperparameter Optimization
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+## 1. Current project status
+
+The project foundation, exp01_classical_baselines and exp02_dae_architectures are completed.
+
+Verified exp02 status:
+- 29 automated tests passed.
+- 24 full DAE training runs completed.
+- 24 held-out evaluations completed.
+- All six exp01 seed/protocol input configurations verified.
+- 495,000 masked predictions independently checked.
+- PyTorch 2.7.1+cpu is installed and working in the existing Python 3.11.9 virtual environment.
+
+DAE-04 ranked first by mean validation RMSE in both protocols.
+
+Exp02 DAE-04 reference results:
+- Protocol A validation RMSE: 0.7268.
+- Protocol A test RMSE: 0.7436 ± 0.0449.
+- Protocol B validation RMSE: 0.7260.
+- Protocol B test RMSE: 0.7568 ± 0.0634.
+
+DAE-02 was a close secondary architecture, especially in Protocol B.
+
+The strongest measured classical method is the computationally bounded iterative random-forest imputer:
+- Protocol A test RMSE: 0.6774 ± 0.0238.
+- Protocol B test RMSE: 0.6435 ± 0.0402.
+
+These test scores provide historical context only. Do not use them to select hyperparameters or determine when tuning should stop.
+
+Your task is to implement and execute exp03_hyperparameter_tuning only.
+
+Read the existing configurations, model definitions, training code, experiment manifests, evaluation protocol and saved results before making changes.
+
+## 2. Preserve existing work
+
+- Do not overwrite exp01 or exp02 results.
+- Do not modify archived original research artifacts.
+- Do not change the existing virtual environment unnecessarily.
+- Do not reinstall PyTorch.
+- Do not change the existing splits, masks or preprocessing statistics.
+- Do not fabricate experimental results.
+- Do not publish or push anything to GitHub.
+- Save this exact prompt in `prompts/exp03_hyperparameter_tuning.txt`.
+- Do not draft the final paper.
+
+## 3. Experimental protocol
+
+Reuse the exact Credit Card experimental inputs from exp01 and exp02:
+- Group-aware 70/15/15 partitions.
+- Seeds 42, 123 and 2026.
+- Protocol-specific training availability masks.
+- Training-derived scaling statistics.
+- Validation and test masks.
+- Discrete decoding policy.
+- Existing scoring functions.
+
+Verify all input fingerprints before training.
+
+Use 20% MCAR validation and test missingness.
+
+Keep Protocol A and Protocol B separate.
+
+Protocol A has complete training targets.
+
+Protocol B must never access originally unavailable training targets, including through preprocessing, corruption logic, reconstruction loss or model selection.
+
+The existing benchmark test masks have been evaluated in previous experiments. Document this repeated use as a limitation. Select all configurations exclusively through validation data and do not access previous test scores programmatically during tuning.
+
+## 4. Implement three reconstruction objectives
+
+Extend the reusable training infrastructure without changing the default behavior required to reproduce exp02.
+
+Implement:
+
+### Full reconstruction loss
+
+Protocol A:
+- Mean squared reconstruction error over all clean training targets.
+
+Protocol B:
+- Mean squared reconstruction error over originally available training targets only.
+
+### Missing-only reconstruction loss
+
+Protocol A:
+- Calculate MSE exclusively on dynamically hidden training entries.
+
+Protocol B:
+- Calculate MSE exclusively on originally available entries that have been deliberately hidden by the dynamic corruption process.
+
+Originally unavailable entries must never contribute to the loss.
+
+### Hybrid reconstruction loss
+
+Implement:
+
+L_hybrid = alpha * L_missing + (1-alpha) * L_observed
+
+Where:
+- L_missing uses eligible deliberately hidden entries.
+- L_observed uses eligible entries that remain visible.
+- Each component is independently normalized by its eligible entry count.
+
+Test alpha values of 0.5 and 0.8.
+
+Handle empty eligible masks explicitly and safely.
+
+Do not multiply NaN-valued targets by zero as a substitute for selecting eligible targets.
+
+Add tests using synthetic tensors with known expected loss values and verify that modifying unavailable Protocol B targets cannot affect losses or gradients.
+
+## 5. Stage 1 — Controlled loss ablation
+
+Primary architecture:
+- DAE-04: mask-aware overcomplete architecture.
+
+Secondary architecture:
+- DAE-02: overcomplete architecture without explicit mask input.
+
+Keep exp02 training settings fixed:
+- Adam.
+- Learning rate 0.001.
+- Batch size 128.
+- ReLU.
+- No dropout.
+- No weight decay.
+- Maximum 100 epochs.
+- Early stopping patience 10.
+- Existing dynamic training corruption policy.
+
+Evaluate four objective configurations:
+1. Full reconstruction MSE.
+2. Missing-only MSE.
+3. Hybrid loss with alpha 0.5.
+4. Hybrid loss with alpha 0.8.
+
+Run the loss ablation across both protocols and all three seeds.
+
+This produces up to 48 architecture/protocol/loss/seed configurations.
+
+Reuse the 12 matching exp02 full-loss training records when their configuration fingerprints are compatible. Otherwise rerun and document why.
+
+Use identical dynamic corruption and batch-order random streams across comparable configurations where practical.
+
+Record validation masked RMSE, MAE, training time, best epoch and convergence behavior.
+
+Rank loss functions using mean validation RMSE across seeds within each architecture and protocol.
+
+Do not access test scores for loss selection.
+
+## 6. Stage 2 — Bounded hyperparameter screening
+
+Use the Stage 1 validation results to choose promising architecture and loss combinations.
+
+Conduct a reproducible bounded random search.
+
+Candidate settings:
+- Learning rate: 0.0003, 0.001, 0.003.
+- Batch size: 64, 128, 256.
+- Dropout: 0, 0.1, 0.2.
+- Weight decay: 0, 0.0001, 0.001.
+- Hidden activation: ReLU, LeakyReLU, Tanh.
+- Hidden layers: original, wider, or shallower configurations.
+
+Example hidden-layer candidates for overcomplete models:
+- Original: 30, 37, 44, 37, 30.
+- Wider: 64, 128, 64.
+- Shallower: 64, 64.
+
+The input dimension must remain consistent with the mask-aware or non-mask-aware design.
+
+Use a linear output layer.
+
+Generate and save the entire search space and sampled configurations before execution.
+
+Use seed 42 for initial screening.
+
+Limit screening to approximately 16 configurations per protocol, including the unmodified reference configuration.
+
+Use maximum 150 epochs and patience 15 for screening, applying these settings consistently.
+
+Do not change multiple uncontrolled aspects of the experimental protocol.
+
+Save every attempted configuration, including failures, early-stopped runs and unfavorable validation scores.
+
+## 7. Stage 3 — Multi-seed confirmation
+
+Select the three most promising distinct screening configurations per protocol using validation RMSE only.
+
+Also retain the original exp02 DAE-04 configuration as a reference if it is not already included.
+
+Evaluate the selected configurations using seeds 42, 123 and 2026.
+
+Reuse compatible screening checkpoints and validation results where appropriate.
+
+Rank configurations using mean validation RMSE across all three seeds.
+
+Prefer the simpler configuration as a deterministic tie-breaker when mean validation scores are effectively tied under a predefined tolerance.
+
+Record:
+- Architecture.
+- Loss function.
+- Hyperparameters.
+- Parameter count.
+- Mean validation RMSE.
+- Standard deviation.
+- Per-seed validation results.
+- Training time.
+- Selected checkpoint.
+
+Select one winning configuration per protocol.
+
+Also identify a common architecture/configuration that performs reasonably well under both protocols if supported by the validation evidence. Do not replace the independently selected winners merely to simplify reporting.
+
+## 8. Stage 4 — Training corruption sensitivity
+
+The existing Protocol B uses approximately 20% original missingness plus 20% additional corruption of observed entries, producing about 36% effective training-input missingness.
+
+Test whether this training/test corruption mismatch affects validation performance.
+
+Using the selected Protocol B architecture and loss, compare additional observed-entry corruption rates:
+- 5%.
+- 10%.
+- 20%.
+
+Use all three seeds if computationally feasible.
+
+Keep the original fixed training availability mask unchanged.
+
+Do not expose originally unavailable targets.
+
+Record both additional corruption rates and effective total missingness.
+
+Treat this as an additional validation-based sensitivity analysis.
+
+If it changes the final selected Protocol B configuration, record the change before final test evaluation.
+
+## 9. Computational budget and checkpointing
+
+Reuse CPU PyTorch.
+
+Before the full search:
+- Run a lightweight pilot.
+- Validate gradients and all new losses.
+- Estimate runtime and memory requirements for wider models.
+
+Use incremental checkpoints and resumable execution.
+
+Reuse identical completed configurations by fingerprint instead of retraining unnecessarily.
+
+Implement a configurable search budget.
+
+Prioritize:
+1. Loss ablation.
+2. Bounded hyperparameter search.
+3. Multi-seed confirmation.
+4. Corruption sensitivity.
+
+If computational resources prevent completion, preserve results and report the unfinished stage explicitly.
+
+Never silently reduce the final dataset size or number of confirmation seeds.
+
+## 10. Final held-out evaluation
+
+Before test scoring:
+- Freeze all selected configurations.
+- Save validation rankings.
+- Save a final selection manifest.
+- Record why each winning configuration was chosen.
+
+Evaluate the selected models on the exact exp01 and exp02 test masks.
+
+Report:
+- Masked standardized RMSE and MAE.
+- Continuous-only RMSE and MAE.
+- Categorical exact-match accuracy.
+- Ordinal accuracy and applicable ordinal error metrics.
+- Per-feature errors.
+- Training and inference times separately.
+- Parameter counts.
+- Actual missingness.
+- Split and mask fingerprints.
+
+Aggregate across three seeds using mean and sample standard deviation.
+
+Calculate paired seed-level differences against:
+- Original exp02 DAE-04.
+- KNN.
+- Iterative Bayes.
+- Iterative forest.
+
+Do not claim statistical significance based solely on three seeds.
+
+Do not evaluate every hyperparameter candidate on the test set.
+
+Do not revise the selected configuration after seeing held-out test results.
+
+## 11. Scientific analysis
+
+Investigate:
+- Whether missing-only loss improves reconstruction accuracy.
+- Whether hybrid loss balances reconstruction and generalization.
+- Whether explicit binary masks remain useful after tuning.
+- Whether greater network capacity improves performance.
+- Whether dropout and weight decay improve validation performance.
+- Whether reduced additional corruption improves Protocol B.
+- Whether accuracy improvements justify increased computation.
+
+Separate measured findings from hypotheses and explanations.
+
+If the optimized DAE remains weaker than the classical baseline, report this clearly.
+
+Do not continue tuning merely to force the DAE below the historical forest test RMSE.
+
+## 12. Repository deliverables
+
+Create or extend:
+- `src/models.py`
+- `src/training.py`
+- `src/experiments/exp03_hyperparameter_tuning.py`
+- `configs/exp03_hyperparameter_tuning.yaml`
+- `notebooks/exp03_hyperparameter_tuning.ipynb`
+- Appropriate exp03 verification and figure-generation modules.
+- Automated tests for the new loss functions and search infrastructure.
+
+Preserve exp02 reproducibility.
+
+Provide pilot, full and resume CLI execution options.
+
+Save results under:
+`results/exp03_hyperparameter_tuning/`
+
+Include:
+- Search configuration.
+- Loss ablation results.
+- Sampled hyperparameter configurations.
+- Validation search results.
+- Multi-seed confirmation results.
+- Corruption sensitivity results.
+- Final selection manifest.
+- Test metrics per seed.
+- Aggregate metrics.
+- Paired classical and DAE comparisons.
+- Training histories.
+- Checkpoints.
+- Masked predictions.
+- Runtime summaries.
+- Logs.
+- Run manifest.
+- Integrity verification.
+
+Keep large checkpoints and prediction files excluded from Git where appropriate.
+
+## 13. Figures and notebook
+
+Generate publication-quality figures from actual measurements:
+
+1. Loss-function ablation by validation RMSE.
+2. Hyperparameter screening results.
+3. Top configurations across random seeds.
+4. Training and validation convergence for selected models.
+5. Original versus optimized DAE.
+6. Optimized DAE versus classical baselines.
+7. Protocol B corruption sensitivity.
+8. Accuracy versus inference time.
+
+Save PNG and PDF versions.
+
+The notebook must contain executed outputs displaying actual saved measurements, explain the tuning procedure, and clearly distinguish validation results from test results.
+
+## 14. Tests and integrity
+
+Run the complete existing test suite.
+
+Add tests for:
+- Missing-only reconstruction loss.
+- Hybrid reconstruction loss.
+- Protocol B target exclusion.
+- Empty eligible masks.
+- Architecture and activation configuration.
+- Search reproducibility.
+- Validation-only selection.
+- Configuration fingerprinting.
+- Checkpoint reuse and resume.
+- Observed-value preservation.
+- Metric reconstruction from saved predictions.
+
+Verify that exp01 and exp02 results remain unchanged.
+
+Independently recompute final exp03 metrics from saved predictions.
+
+## 15. Documentation
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol.
+- Prompt log.
+- Execution instructions.
+
+Document the repeated use of benchmark test masks and the difference between exploratory repeated evaluation and independent external evaluation.
+
+Do not draft the final academic paper.
+
+## 16. Completion report
+
+Provide:
+1. Automated test results.
+2. Pilot results and computational resource assessment.
+3. Number of completed training runs and reused checkpoints.
+4. Full loss ablation table.
+5. Hyperparameter search results.
+6. Multi-seed validation confirmation results.
+7. Training corruption sensitivity results.
+8. Final selected configurations per protocol.
+9. Final held-out RMSE and MAE with mean ± standard deviation.
+10. Paired improvements relative to exp02.
+11. Paired comparisons against classical baselines.
+12. Training and inference times.
+13. Generated files and figures.
+14. Integrity verification.
+15. Limitations and unresolved methodological concerns.
+16. Recommended frozen configurations for exp04.
+
+Report only actual measured outcomes.
+
+Stop after exp03. Do not start the full missingness-rate sweep, cross-dataset experiments, MAR evaluation or ReMasker integration.

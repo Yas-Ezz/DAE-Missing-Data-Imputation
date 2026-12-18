@@ -1,0 +1,448 @@
+# Milestone 3C — Experiment 06: MAR Missingness Evaluation
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+## 1. Current status
+
+The project foundation and experiments exp01 through exp05 are complete.
+
+Exp05 verified:
+- 50 automated tests passed.
+- 150 primary random-split evaluations.
+- 30 chronological Protocol A evaluations.
+- 15 DAE training checkpoints.
+- 36 classical fitted models.
+- 180 verified prediction archives.
+- 17,470,725 masked entries independently replayed.
+- Eight publication figures and an executed notebook.
+
+The compact Gas Sensor DAE was selected using validation data.
+
+The Credit Card and Gas Sensor results demonstrate that model performance depends on the dataset, training information regime, missingness rate and evaluation metric.
+
+Your task is to implement and execute exp06_mar_evaluation only.
+
+Read the existing evaluation protocol, research plan, masking utilities, foundation results, exp03 frozen selections, exp04 and exp05 manifests, saved fitted models, checkpoints and scoring functions before making changes.
+
+## 2. Preserve previous work
+
+- Do not overwrite exp01–exp05 results.
+- Do not modify archived research artifacts.
+- Do not reinstall dependencies unnecessarily.
+- Do not conduct additional hyperparameter tuning.
+- Do not fabricate results.
+- Do not publish or push anything to GitHub.
+- Do not draft the final academic paper.
+- Save this exact prompt as `prompts/exp06_mar_evaluation.txt`.
+
+## 3. Research objectives
+
+Investigate:
+- Whether models trained under MCAR generalize to structured MAR missingness.
+- Whether the DAE is more or less sensitive to MAR than classical imputers.
+- Whether MAR affects complete-training and incomplete-training models differently.
+- Whether the mechanism effect differs between Credit Card and Gas Sensor.
+- Whether model rankings change under structured missingness.
+
+Treat all hypotheses as open questions.
+
+The primary experiment measures generalization of frozen models to a changed evaluation missingness mechanism, not performance after MAR-specific retraining.
+
+## 4. Reuse frozen experimental inputs
+
+Use both datasets:
+- Credit Card: 30,000 rows and 23 predictive features.
+- Gas Sensor: 13,910 rows and 128 predictive features.
+
+Use the exact primary random-split partitions from exp04 and exp05.
+
+Use seeds:
+- 42.
+- 123.
+- 2026.
+
+Reuse:
+- Training-derived preprocessing statistics.
+- Protocol-specific training availability masks.
+- Credit Card discrete decoding policy.
+- Feature ordering.
+- Existing evaluation metrics.
+
+Verify all relevant fingerprints.
+
+Protocol A retains complete training data.
+
+Protocol B retains the original fixed 20% MCAR training availability mask.
+
+Do not change training information when changing the evaluation missingness mechanism.
+
+## 5. Select and freeze conditioning features
+
+Define conditioning features separately for each dataset using a scientifically defensible, predetermined rule.
+
+For Credit Card, consider LIMIT_BAL as an observed conditioning feature.
+
+For Gas Sensor, select a continuous sensor feature using a predetermined feature identity or training-only selection criterion.
+
+Do not use gas-class labels, default prediction targets, row identifiers or batch IDs as imputation features.
+
+Do not select conditioning features based on validation or test reconstruction performance.
+
+Document:
+- Feature names and indices.
+- Physical or dataset meaning where verified.
+- Selection rationale.
+- Training-derived conditioning statistics.
+- Direction and strength of the missingness dependence.
+
+Keep conditioning features observed in all primary MCAR and MAR masks.
+
+Freeze the conditioning policy before generating evaluation masks.
+
+## 6. Implement MAR generation
+
+Reuse the existing MAR generator if it satisfies the required methodology.
+
+Use a logistic missingness probability that depends exclusively on designated observed conditioning features.
+
+For example:
+
+P(missing | observed conditioning value) = sigmoid(a + b*z)
+
+Where:
+- z is a standardized conditioning feature.
+- a is a calibrated intercept.
+- b is a predefined nonzero dependence coefficient.
+
+Use training information to determine conditioning transformations and calibrate the probability intercept.
+
+Do not calibrate using test reconstruction errors or hidden test target values.
+
+Use target eligible-cell missingness rates:
+- 20%.
+- 40%.
+
+Record the requested rate and actual achieved missingness.
+
+For every generated mask:
+- Conditioning features must remain observed.
+- Missingness probabilities must not depend on the value of the entry being masked.
+- Random draws must be reproducible.
+- Masks must be shared across all competing models and both training protocols.
+- The probability mechanism must remain identical across protocols.
+
+Use one common mask-generation reference transformation per seed, based on conditioning information legitimately available to both protocols, rather than generating different masks from their different model scalers.
+
+Document this distinction.
+
+## 7. Construct matched MCAR controls
+
+The existing exp04 and exp05 MCAR masks may hide conditioning features. They are therefore not directly matched controls for the proposed MAR mechanism.
+
+Generate new MCAR control masks that:
+- Protect the same conditioning features.
+- Use the same eligible target features.
+- Use the same evaluation rows.
+- Have approximately matched achieved missingness.
+
+Prefer matching the exact number of masked eligible cells by drawing a uniform random subset conditional on the MAR mask count.
+
+Document that this is a conditional uniform MCAR control and distinguish it from independent Bernoulli masking.
+
+Record the mask generation procedure and fingerprints.
+
+Do not compare MAR scores exclusively against the historical unrestricted MCAR masks.
+
+Historical results can be included as contextual references.
+
+## 8. Validate the missingness mechanism
+
+Before model evaluation, verify:
+- Conditioning features remain observed.
+- MCAR and MAR share eligibility.
+- Target and achieved missingness rates.
+- Shared masks across models and protocols.
+- Deterministic seed reproducibility.
+- No dependence on hidden target values.
+
+Analyze missingness by conditioning-feature quantiles.
+
+For MAR, show that missingness varies systematically with the conditioning feature.
+
+For matched MCAR, show that missingness is approximately independent of the conditioning feature.
+
+Report the observed mechanism diagnostics rather than merely assuming the generator is correct.
+
+Generate all masks before evaluating models.
+
+## 9. Models and checkpoint reuse
+
+Evaluate the five existing model categories:
+1. Mean.
+2. KNN.
+3. Iterative Bayes.
+4. Iterative forest.
+5. Optimized DAE.
+
+Credit Card:
+- Reuse exp04 fitted classical models where available.
+- Reuse exact exp03 optimized DAE checkpoints.
+
+Gas Sensor:
+- Reuse exp05 fitted classical models.
+- Reuse exact exp05 validation-selected compact DAE checkpoints.
+
+Verify model artifact fingerprints and compatible preprocessing.
+
+Do not refit a valid saved model.
+
+If a fitted classical artifact is unavailable, reconstruct it using the exact original configuration and training information. Verify its historical predictions before using it.
+
+The Gas Sensor forest is computationally expensive. Avoid unnecessary refitting.
+
+Do not start any new training or hyperparameter searches.
+
+## 10. Primary benchmark
+
+Evaluate:
+- Two datasets.
+- Two training protocols.
+- Two missingness mechanisms: matched MCAR and MAR.
+- Two target missingness rates: 20% and 40%.
+- Five models.
+- Three seeds.
+
+Expected primary workload: 240 held-out evaluations.
+
+Use the frozen models for all evaluation conditions.
+
+Save each completed prediction archive and metric record independently.
+
+Support resumable execution.
+
+Do not reduce the dataset size or number of seeds to accelerate the final benchmark.
+
+Do not run optional chronological MAR evaluation unless explicitly authorized later.
+
+## 11. Evaluation metrics
+
+Reuse the existing masked scoring framework.
+
+Report:
+- Standardized masked RMSE.
+- Standardized masked MAE.
+- Continuous-feature metrics.
+- Credit Card categorical and ordinal metrics.
+- Applicable documented-code metrics.
+- Per-feature errors.
+- Raw-scale per-feature errors.
+- Actual eligible-cell missingness.
+- Actual overall missingness.
+- Conditioning-feature identity.
+- Split and mask fingerprints.
+
+Calculate metrics only over artificially missing eligible entries.
+
+Preserve observed entries.
+
+Aggregate across three seeds using mean and sample standard deviation.
+
+Because MAR changes which cells are selected for evaluation, explain that differences between MAR and MCAR also reflect the distribution of masked targets. They do not measure an isolated causal change in reconstruction difficulty for identical cells.
+
+Where useful, report feature-level error and missingness coverage to clarify this distinction.
+
+## 12. Paired mechanism analysis
+
+For each model, dataset, training protocol, rate and seed, calculate:
+
+MAR RMSE minus matched MCAR RMSE.
+
+MAR MAE minus matched MCAR MAE.
+
+Also calculate relative changes using the matched MCAR score as denominator.
+
+Report:
+- Absolute mechanism penalty.
+- Relative mechanism penalty.
+- Mean and sample standard deviation.
+- Seed-level differences.
+- Changes in model rankings.
+
+A positive error difference indicates worse performance under MAR.
+
+Do not assume MAR must always produce higher error.
+
+Use the existing strongest classical references and compare the DAE against all four classical methods.
+
+Avoid selecting a new best DAE configuration using MAR test scores.
+
+## 13. Gas Sensor extreme-value diagnostics
+
+Exp05 identified substantial seed-level variation and extreme standardized sensor values.
+
+Preserve the original preprocessing and all finite observations.
+
+Do not remove, clip or winsorize observations retrospectively.
+
+For Gas Sensor, report:
+- Seed-level metrics.
+- Absolute residual quantiles.
+- Extreme masked-value counts using predefined standardized thresholds.
+- Error concentration in the largest residuals.
+
+Use these diagnostics to help interpret differences between MAR and matched MCAR.
+
+Do not hide unfavorable seed-level results.
+
+Do not make unsupported causal claims about extreme values.
+
+## 14. Computational budget
+
+Use the existing CPU environment.
+
+Run a lightweight pilot to verify:
+- Mask-generation correctness.
+- Conditioning-feature protection.
+- Compatible saved model loading.
+- Finite outputs.
+- Observed-value preservation.
+- Correct metric calculations.
+
+Reuse all available fitted models and checkpoints.
+
+Save progress incrementally.
+
+Avoid running multiple copies of the same experiment.
+
+If evaluation takes significant time, maintain an accurate manifest of completed and pending conditions.
+
+Do not repeatedly consume Codex usage through unnecessary polling or excessive progress reports.
+
+The primary priority is the complete 240-evaluation benchmark.
+
+Inference timing is secondary because exp04 and exp05 already provide detailed timing measurements. Avoid unnecessary repeated transforms solely for timing unless needed for a specific exp06 research comparison.
+
+## 15. Repository deliverables
+
+Create:
+- `src/experiments/exp06_mar_evaluation.py`
+- `configs/exp06_mar_evaluation.yaml`
+- `notebooks/exp06_mar_evaluation.ipynb`
+- Appropriate analysis, figure and verification modules.
+- Automated tests for matched MCAR and MAR generation.
+
+Save results in:
+
+`results/exp06_mar_evaluation/`
+
+Include:
+- Configuration.
+- Frozen conditioning policy.
+- Calibration statistics.
+- Mask manifest.
+- Mechanism diagnostics.
+- Metrics per seed.
+- Aggregate metrics.
+- Paired mechanism comparisons.
+- DAE versus classical comparisons.
+- Per-feature metrics.
+- Residual diagnostics.
+- Predictions.
+- Logs.
+- Run manifest.
+- Integrity report.
+
+Provide pilot, full and resume CLI execution options.
+
+Keep large or sensitive artifacts excluded from Git where appropriate while retaining reproduction instructions.
+
+## 16. Figures
+
+Generate publication-quality figures from actual measurements:
+
+1. Missingness probability or achieved missingness across conditioning-feature quantiles.
+2. Matched MCAR versus MAR RMSE on Credit Card.
+3. Matched MCAR versus MAR RMSE on Gas Sensor.
+4. Matched MCAR versus MAR MAE comparisons.
+5. DAE mechanism penalty versus classical models.
+6. Model ranking changes across mechanisms.
+7. Gas Sensor seed-level and residual diagnostics.
+8. Per-feature missingness and reconstruction error.
+
+Use readable IEEE-compatible layouts.
+
+Save PNG and PDF versions.
+
+The notebook must contain executed outputs displaying actual saved results and explaining the matched control design.
+
+## 17. Testing and verification
+
+Run all existing automated tests.
+
+Add tests for:
+- MAR dependence on observed conditioning features.
+- No dependence on hidden target values.
+- Conditioning-feature protection.
+- Matched MCAR eligibility.
+- Matched missing-cell counts.
+- Deterministic masks.
+- Shared evaluation masks across models and protocols.
+- Training-only calibration.
+- Frozen model compatibility.
+- Observed-value preservation.
+- Metric replay.
+- Paired mechanism calculations.
+- Resume behavior.
+
+Independently verify the saved prediction artifacts, masks and metrics.
+
+Verify that exp01–exp05 artifacts remain unchanged.
+
+## 18. Documentation
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol.
+- Prompt log.
+- Execution instructions.
+
+Document:
+- The chosen MAR mechanism.
+- Conditioning-feature protection.
+- Training-only calibration.
+- Matched MCAR control.
+- Frozen-model generalization protocol.
+- Differences in masked-target distributions.
+- The fact that the study does not cover MNAR or MAR-specific model training.
+- Limitations arising from three seeds and repeated evaluation rows.
+
+Do not draft the final paper.
+
+## 19. Completion report
+
+Provide:
+1. Automated test results.
+2. Pilot results.
+3. Frozen conditioning-feature definitions.
+4. MAR calibration procedure.
+5. Requested and achieved missingness.
+6. Mechanism validation diagnostics.
+7. Number of completed evaluations.
+8. Model and checkpoint reuse counts.
+9. Full matched MCAR and MAR RMSE tables.
+10. Full MAE tables.
+11. Mean and sample standard deviation.
+12. Paired mechanism effects.
+13. Model ranking changes.
+14. DAE versus classical comparisons.
+15. Gas Sensor extreme-value diagnostics.
+16. Generated figures and notebooks.
+17. Integrity verification.
+18. Remaining methodological limitations.
+19. Main scientific conclusions.
+20. Recommended next steps for exp07 ReMasker.
+
+Report actual measured outcomes only.
+
+Stop after exp06. Do not begin ReMasker integration, write the final paper, or publish the repository.

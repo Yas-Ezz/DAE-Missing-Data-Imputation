@@ -1,0 +1,334 @@
+# Milestone 4C — IEEE Final Research Paper Preparation
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+Authors:
+- Ilyas Ezzahrioui
+- Rania Khaoudane
+
+Institution:
+Al Akhawayn University in Ifrane
+School of Science and Engineering
+
+Course:
+Computational Neural Networks
+
+## 1. Project status
+
+The experimental phase is officially complete.
+
+Completed:
+- Experiments 01–07.
+- Final research audit.
+- Research evidence consolidation.
+- ReMasker training-budget sensitivity analysis.
+- 64 passing automated tests.
+- Seven verified primary experiments.
+- 654 newly generated holdout prediction sets.
+- Four additional validation-only sensitivity runs.
+
+Do not launch further training or experiments.
+
+Save this exact prompt under:
+
+prompts/final_paper_preparation.txt
+
+## 2. Academic requirements
+
+The final paper must:
+- Follow the official IEEE conference Word template.
+- Contain no more than six pages, including references.
+- Use a two-column conference layout where specified by the template.
+- Use numbered sections with at most three heading levels.
+- Use IEEE-style numbered citations.
+- Order references alphabetically by first author, as required by the professor.
+- Include appropriate AI acknowledgement.
+- Accurately distinguish implemented methods from published methods.
+
+The student authors must produce the initial academic prose. AI may assist with refinement of individual paragraphs, formatting, organization and technical verification.
+
+Do not generate a complete submission-ready manuscript on behalf of the students.
+
+Prepare the document structure and verified evidence that the students will use to write their initial draft.
+
+## 3. Source materials
+
+Read:
+- documentation/final_research_audit.md
+- documentation/research_evidence_matrix.md
+- documentation/hypothesis_assessment.md
+- documentation/paper_outline.md
+- documentation/verified_references.md
+- documentation/submission_readiness.md
+- documentation/evaluation_protocol.md
+- documentation/exp07_execution.md
+- documentation/remasker_budget_sensitivity.md
+- data/README.md
+- results/research_summary/README.md
+- results/research_summary/figure_notes.md
+- results/research_summary/tables/
+- results/research_summary/figures/
+- results/research_summary/remasker_budget_sensitivity/
+
+Inspect the original progress report and proposal for continuity, but use the verified final experimental results as the authoritative source of numerical claims.
+
+## 4. Official Word template
+
+Locate any instructor-provided IEEE conference Word template in the project.
+
+If unavailable, obtain the official IEEE conference Word template from an authoritative IEEE source where possible.
+
+Do not substitute a generic academic layout while claiming official IEEE compliance.
+
+If acquisition is blocked, report the blocker and prepare the content components separately.
+
+Preserve the original template.
+
+## 5. Paper structure
+
+Use the working title:
+
+Missing Data Imputation Using Denoising Autoencoders
+
+Prepare the following structure:
+
+Abstract
+
+Index Terms
+
+I. Introduction
+
+II. Related Work
+
+III. Methodology
+
+A. Datasets and Preprocessing
+B. Missingness Mechanisms and Training Protocols
+C. Denoising Autoencoder Architecture
+D. Hybrid Reconstruction Objective
+E. Baselines and Evaluation Metrics
+
+IV. Experimental Results
+
+A. Architecture and Loss Ablation
+B. Robustness to MCAR
+C. Cross-Dataset Evaluation
+D. Structured Missingness
+E. Computational Efficiency and Neural Comparison
+
+V. Discussion and Limitations
+
+VI. Conclusion
+
+Acknowledgement and AI disclosure
+
+References
+
+Keep the structure adjustable if the final typeset paper requires consolidation.
+
+## 6. Student writing workspace
+
+Create:
+
+documentation/paper/student_draft.md
+
+For each section:
+- Insert clear student-writing placeholders.
+- Provide factual evidence bullets.
+- Provide relevant numerical results.
+- Identify the applicable experimental artifacts.
+- Identify relevant verified bibliography entries.
+- List the questions the student authors should answer.
+- Suggest an appropriate word budget.
+
+Do not convert the factual notes into submission-ready academic prose.
+
+Leave the abstract for completion after the results and discussion.
+
+## 7. Verified methodological equations
+
+Prepare editable mathematical equations for:
+- Binary observation mask.
+- Zero-filled standardized input.
+- Mask concatenation.
+- DAE reconstruction.
+- Missing-only reconstruction loss.
+- Visible-entry reconstruction loss.
+- Hybrid loss with alpha equal to 0.8.
+- Masked RMSE.
+- Masked MAE.
+- Logistic MAR probability.
+- Paired relative RMSE improvement.
+
+Clearly distinguish:
+- Original training availability.
+- Additional dynamic masking.
+- Deliberately hidden available targets.
+- Retained observed targets.
+- Originally unavailable targets excluded from supervision.
+
+Use editable Word equations where supported rather than raster screenshots.
+
+Verify every equation against the implemented source and evaluation protocol.
+
+## 8. Publication tables
+
+Prepare compact, editable publication table candidates.
+
+Table I — Dataset characteristics and training partitions.
+
+Table II — Selected DAE architecture and training configuration.
+
+Table III — Credit Card and Gas Sensor representative benchmark results.
+
+Table IV — Selected matched MCAR and MAR results, including RMSE and MAE.
+
+Table V — Inference efficiency and parameter counts.
+
+Table VI — ReMasker-inspired validation sensitivity analysis.
+
+Not all six tables must appear in the final paper.
+
+Prioritize a compact combination compatible with the six-page limit.
+
+Every value must be traceable to an existing result artifact.
+
+Preserve full precision in source files and use consistent rounding for publication.
+
+Distinguish validation scores from held-out test scores.
+
+Distinguish single-seed diagnostics from three-seed aggregates.
+
+Do not compare different mask grids as though they were identical.
+
+## 9. Figure selection
+
+Review the five existing publication figure candidates:
+- Loss ablation.
+- Credit Card MCAR robustness.
+- Cross-dataset forest comparison.
+- Matched missingness mechanisms.
+- Accuracy and inference efficiency.
+
+Prefer:
+1. Loss ablation.
+2. Credit Card MCAR robustness.
+3. Accuracy versus inference time.
+
+Use a compact numerical table for the cross-dataset and MAR findings when space is limited.
+
+Keep the ReMasker sensitivity figures as optional supplementary material.
+
+Prepare figure placement placeholders and concise factual caption notes.
+
+Use existing high-resolution figures or vector source files as appropriate.
+
+Do not recreate measured curves from rounded values when the original numerical artifacts are available.
+
+## 10. Bibliography
+
+Review the verified bibliography candidates.
+
+Prioritize directly relevant references for:
+- Missing data mechanisms.
+- Original denoising autoencoders.
+- MIDA.
+- DAE imputation research.
+- MICE.
+- MissForest.
+- ReMasker.
+- Both UCI datasets.
+
+Exclude the unverified Chen–Zhao–Kumar citation.
+
+Correct historical author misattributions.
+
+Prepare a compact IEEE-formatted reference list ordered alphabetically by first author.
+
+Maintain a citation mapping showing:
+- Reference number.
+- Source.
+- Supported claim.
+- Relevant section.
+
+Do not insert references that are unrelated to the actual research.
+
+## 11. Scientific interpretation requirements
+
+Preserve the following distinctions:
+- Hybrid loss produced controlled validation improvements.
+- Joint optimization produced additional held-out improvements.
+- The optimized DAE did not universally outperform classical methods.
+- H1 is supported for the implemented KNN and deterministic iterative Bayes comparators.
+- H2 is partially supported and comparator dependent.
+- H3 is inconclusive as a dimensionality claim.
+- H4 is partially supported for the bounded iterative forest.
+- Exact MissForest and full multiple imputation were not implemented.
+- Three seeds do not establish statistical significance.
+- Repeated holdout rows are not independent external validation.
+- Synthetic MCAR and MAR do not constitute naturally missing data evaluation.
+- The ReMasker-inspired experiment is not a faithful reproduction of the published method.
+
+For Milestone 4B:
+- Preserve the original exp07 held-out results.
+- Report the extension separately as validation-only.
+- Use the seed-42 original-best and extended-best comparisons.
+- Do not imply that extended training improved held-out test results.
+- Explain that longer training helped but did not resolve the Gas Sensor performance gap.
+
+## 12. Deliverables
+
+Create or organize:
+
+documentation/paper/
+
+Include:
+- Official IEEE Word template copy, if obtainable.
+- IEEE paper scaffold in DOCX.
+- student_draft.md
+- section_evidence_notes.md
+- publication_tables.md
+- equation_reference.md
+- figure_selection.md
+- citation_mapping.md
+- bibliography.md
+- claim_verification.csv
+- paper_requirements_checklist.md
+
+Prepare editable tables and equations where possible.
+
+Do not generate a final paper PDF until the students have supplied and approved their initial academic prose.
+
+## 13. Quality checks
+
+Verify:
+- All displayed numbers against source artifacts.
+- Consistent model names.
+- Correct dataset dimensions.
+- Correct training and validation protocols.
+- Accurate missingness definitions.
+- Appropriate interpretation of sample standard deviations.
+- Proper reference ordering.
+- No fabricated references.
+- No credentials or private account information.
+- No unsupported superiority claims.
+
+Do not modify original experiment results.
+
+## 14. Completion report
+
+Provide:
+1. Template acquisition status.
+2. Created files.
+3. Proposed paper structure.
+4. Section-level writing budgets.
+5. Recommended tables and figures.
+6. Verified equations.
+7. Bibliography selection.
+8. Numerical consistency checks.
+9. Recommended student writing responsibilities.
+10. Remaining blockers before final formatting.
+
+Stop after paper preparation.
+
+Do not create the final presentation, publish the repository or launch further experiments.

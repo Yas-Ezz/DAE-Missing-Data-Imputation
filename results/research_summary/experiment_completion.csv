@@ -1,0 +1,8 @@
+experiment,replay,verified_archives,scored_cells_in_replay,new_holdout_predictions,reused_reference_predictions,epochs_or_fits_from_new_evaluations,notebook,executed_cells_with_output,notebook_code_cells,notebook_error_outputs,figure_pairs,manifest,source_report
+exp01_classical_baselines,passed,24,495000,24,0,see run manifest,notebooks/exp01_classical_baselines.ipynb,4,4,0,5,results/exp01_classical_baselines/run_manifest.json,results/exp01_classical_baselines/integrity.json
+exp02_dae_architectures,passed,24,495000,24,0,see run manifest,notebooks/exp02_dae_architectures.ipynb,4,4,0,7,results/exp02_dae_architectures/run_manifest.json,results/exp02_dae_architectures/integrity.json
+exp03_hyperparameter_tuning,passed,6,123750,6,0,see run manifest,notebooks/exp03_hyperparameter_tuning.ipynb,5,5,0,8,results/exp03_hyperparameter_tuning/run_manifest.json,results/exp03_hyperparameter_tuning/integrity.json
+exp04_mcar_robustness,passed,162,5017356,132,30,see run manifest,notebooks/exp04_mcar_robustness.ipynb,4,4,0,8,results/exp04_mcar_robustness/run_manifest.json,results/exp04_mcar_robustness/integrity.json
+exp05_cross_dataset,passed,180,17470725,180,0,see run manifest,notebooks/exp05_cross_dataset.ipynb,4,4,0,8,results/exp05_cross_dataset/run_manifest.json,results/exp05_cross_dataset/integrity.json
+exp06_mar_evaluation,passed,240,13005720,240,0,see run manifest,notebooks/exp06_mar_evaluation.ipynb,4,4,0,8,results/exp06_mar_evaluation/run_manifest.json,results/exp06_mar_evaluation/integrity.json
+exp07_remasker_comparison,passed,48,2601144,48,240,see run manifest,notebooks/exp07_remasker_comparison.ipynb,4,4,0,8,results/exp07_remasker_comparison/run_manifest.json,results/exp07_remasker_comparison/integrity.json

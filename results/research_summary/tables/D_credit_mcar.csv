@@ -1,0 +1,101 @@
+protocol,model,requested_pct,metric,count,mean,std,phase,aggregation,source_path,source_line,prediction_origin
+A,iterative_bayesian,10,rmse,3,0.681376092858956,0.04478505070048638,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,2,exp04 new
+A,iterative_bayesian,10,mae,3,0.3680049407131077,0.005586138477127742,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,3,exp04 new
+A,iterative_bayesian,20,rmse,3,0.7078548155175475,0.02468272465994282,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,17,exp01/03 reused reference
+A,iterative_bayesian,20,mae,3,0.3938413238348206,0.0058557956886394385,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,18,exp01/03 reused reference
+A,iterative_bayesian,30,rmse,3,0.7810566570149108,0.08936922418380659,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,32,exp04 new
+A,iterative_bayesian,30,mae,3,0.4222769853937929,0.00935023094441872,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,33,exp04 new
+A,iterative_bayesian,40,rmse,3,0.8039203873023816,0.07331594211022821,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,47,exp04 new
+A,iterative_bayesian,40,mae,3,0.45188283794521,0.008289257847188739,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,48,exp04 new
+A,iterative_bayesian,50,rmse,3,0.8299271502239876,0.06336531793934339,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,62,exp04 new
+A,iterative_bayesian,50,mae,3,0.48246309845426855,0.007829529196775445,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,63,exp04 new
+A,iterative_forest,10,rmse,3,0.6312400072072205,0.03433647300921451,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,77,exp04 new
+A,iterative_forest,10,mae,3,0.29529810045021154,0.003796094615905247,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,78,exp04 new
+A,iterative_forest,20,rmse,3,0.6774150779301867,0.023787235667719515,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,92,exp01/03 reused reference
+A,iterative_forest,20,mae,3,0.33619607743854596,0.005932524308143993,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,93,exp01/03 reused reference
+A,iterative_forest,30,rmse,3,0.7720205427035319,0.08791521315057024,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,107,exp04 new
+A,iterative_forest,30,mae,3,0.3796471446422047,0.011027100745749151,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,108,exp04 new
+A,iterative_forest,40,rmse,3,0.8115071156098229,0.06483656187522431,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,122,exp04 new
+A,iterative_forest,40,mae,3,0.42303555498628126,0.010495874748211516,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,123,exp04 new
+A,iterative_forest,50,rmse,3,0.8575728617886887,0.06405019357544058,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,137,exp04 new
+A,iterative_forest,50,mae,3,0.46692220227089853,0.012593525556294883,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,138,exp04 new
+A,knn,10,rmse,3,0.7145926271068767,0.08729185567766952,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,152,exp04 new
+A,knn,10,mae,3,0.3417243543463156,0.006223121428590523,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,153,exp04 new
+A,knn,20,rmse,3,0.7009838419580342,0.046080415498568617,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,167,exp01/03 reused reference
+A,knn,20,mae,3,0.34115672325540336,0.005787561037646869,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,168,exp01/03 reused reference
+A,knn,30,rmse,3,0.7447352920938309,0.09016877999661796,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,182,exp04 new
+A,knn,30,mae,3,0.3472279410282611,0.008512883507694172,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,183,exp04 new
+A,knn,40,rmse,3,0.7459096153218332,0.07757485915157104,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,197,exp04 new
+A,knn,40,mae,3,0.35379432552153683,0.006529808581860624,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,198,exp04 new
+A,knn,50,rmse,3,0.7440227777809536,0.06616269277661882,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,212,exp04 new
+A,knn,50,mae,3,0.3610296752658784,0.0061742510127023205,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,213,exp04 new
+A,mean,10,rmse,3,0.9967524724838966,0.059222644362180665,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,227,exp04 new
+A,mean,10,mae,3,0.6312607191615746,0.0016202630296158738,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,228,exp04 new
+A,mean,20,rmse,3,0.9890580933939139,0.034742436433751106,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,241,exp01/03 reused reference
+A,mean,20,mae,3,0.6283344169726831,0.004804295995611561,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,242,exp01/03 reused reference
+A,mean,30,rmse,3,1.0190821101962955,0.09189373328157822,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,255,exp04 new
+A,mean,30,mae,3,0.6291742430241577,0.010866891296767113,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,256,exp04 new
+A,mean,40,rmse,3,1.0093750607808516,0.07633555942389349,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,269,exp04 new
+A,mean,40,mae,3,0.6297830167663905,0.009010509854573207,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,270,exp04 new
+A,mean,50,rmse,3,1.00182533343788,0.06235082924998978,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,283,exp04 new
+A,mean,50,mae,3,0.6300740330502054,0.009169225596204323,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,284,exp04 new
+A,optimized_dae,10,rmse,3,0.6569326106265786,0.03194564645042431,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,297,exp04 new
+A,optimized_dae,10,mae,3,0.3622097710569414,0.00491107002872262,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,298,exp04 new
+A,optimized_dae,20,rmse,3,0.6668352167377282,0.023308324662702357,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,312,exp01/03 reused reference
+A,optimized_dae,20,mae,3,0.37235317517290617,0.005491038383547206,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,313,exp01/03 reused reference
+A,optimized_dae,30,rmse,3,0.7326396442816958,0.09296565295399689,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,327,exp04 new
+A,optimized_dae,30,mae,3,0.3888105824245159,0.009553000363574744,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,328,exp04 new
+A,optimized_dae,40,rmse,3,0.7445134994692344,0.07083946588513786,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,342,exp04 new
+A,optimized_dae,40,mae,3,0.4082414697856507,0.00826718474006918,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,343,exp04 new
+A,optimized_dae,50,rmse,3,0.7692197821160213,0.06958248429043982,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,357,exp04 new
+A,optimized_dae,50,mae,3,0.43186541781921756,0.009025630456767693,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,358,exp04 new
+B,iterative_bayesian,10,rmse,3,0.6874876713553876,0.04936041032815989,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,372,exp04 new
+B,iterative_bayesian,10,mae,3,0.376056579874314,0.013086766707836144,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,373,exp04 new
+B,iterative_bayesian,20,rmse,3,0.6900941233115107,0.0320475248605117,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,387,exp01/03 reused reference
+B,iterative_bayesian,20,mae,3,0.37381780518133473,0.010237206774674691,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,388,exp01/03 reused reference
+B,iterative_bayesian,30,rmse,3,0.7403235574283361,0.0847039190258521,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,402,exp04 new
+B,iterative_bayesian,30,mae,3,0.38002190529782837,0.012035568553763695,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,403,exp04 new
+B,iterative_bayesian,40,rmse,3,0.7483320986640289,0.07115640059888449,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,417,exp04 new
+B,iterative_bayesian,40,mae,3,0.391091637474492,0.010331208889126493,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,418,exp04 new
+B,iterative_bayesian,50,rmse,3,0.7638452681307516,0.06534804053578036,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,432,exp04 new
+B,iterative_bayesian,50,mae,3,0.40611406005673234,0.010220600494266688,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,433,exp04 new
+B,iterative_forest,10,rmse,3,0.6347162846637112,0.06638968498021035,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,447,exp04 new
+B,iterative_forest,10,mae,3,0.27822524812415206,0.0034172236312277806,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,448,exp04 new
+B,iterative_forest,20,rmse,3,0.6434615523181543,0.04020423366102793,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,462,exp01/03 reused reference
+B,iterative_forest,20,mae,3,0.29399331503671433,0.0028377243529299034,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,463,exp01/03 reused reference
+B,iterative_forest,30,rmse,3,0.7163245587431047,0.08485887030014141,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,477,exp04 new
+B,iterative_forest,30,mae,3,0.31592305636148477,0.0058988302536209574,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,478,exp04 new
+B,iterative_forest,40,rmse,3,0.7414193082557642,0.07308410183492345,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,492,exp04 new
+B,iterative_forest,40,mae,3,0.3415716175405386,0.00520021211300822,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,493,exp04 new
+B,iterative_forest,50,rmse,3,0.7752441336452304,0.07002737813567854,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,507,exp04 new
+B,iterative_forest,50,mae,3,0.3716744926138858,0.007247551467047866,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,508,exp04 new
+B,knn,10,rmse,3,0.7702240054769914,0.10694626276791773,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,522,exp04 new
+B,knn,10,mae,3,0.3602992491276425,0.006603922570641724,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,523,exp04 new
+B,knn,20,rmse,3,0.7618774552986857,0.0615256805300336,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,537,exp01/03 reused reference
+B,knn,20,mae,3,0.3620968280463735,0.0070435902656307645,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,538,exp01/03 reused reference
+B,knn,30,rmse,3,0.8089559198811515,0.10905919577687988,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,552,exp04 new
+B,knn,30,mae,3,0.37134312760358884,0.011385939794056716,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,553,exp04 new
+B,knn,40,rmse,3,0.8094655148673718,0.08708782521516699,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,567,exp04 new
+B,knn,40,mae,3,0.3844443629834234,0.008132974577811737,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,568,exp04 new
+B,knn,50,rmse,3,0.8226092193921354,0.06875020084343957,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,582,exp04 new
+B,knn,50,mae,3,0.40713783242643614,0.00840008124711241,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,583,exp04 new
+B,mean,10,rmse,3,1.0052297622794089,0.077238449402567,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,597,exp04 new
+B,mean,10,mae,3,0.6318055424766229,0.0037527912162696655,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,598,exp04 new
+B,mean,20,rmse,3,0.9943863388059525,0.04401456063876462,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,611,exp01/03 reused reference
+B,mean,20,mae,3,0.6288560673995643,0.0060718695521511405,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,612,exp01/03 reused reference
+B,mean,30,rmse,3,1.0220429782368943,0.0928420826580452,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,625,exp04 new
+B,mean,30,mae,3,0.6297564333900999,0.012113594235238468,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,626,exp04 new
+B,mean,40,rmse,3,1.0118352932854973,0.07846488127796768,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,639,exp04 new
+B,mean,40,mae,3,0.6303003343118171,0.01052481354816891,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,640,exp04 new
+B,mean,50,rmse,3,1.0039352224146842,0.0648240659380262,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,653,exp04 new
+B,mean,50,mae,3,0.6305377495647795,0.010690762120271367,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,654,exp04 new
+B,optimized_dae,10,rmse,3,0.680942288313989,0.10075279716928588,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,667,exp04 new
+B,optimized_dae,10,mae,3,0.3582948767487382,0.017484359954756702,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,668,exp04 new
+B,optimized_dae,20,rmse,3,0.6775693001020882,0.0600346228247067,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,682,exp01/03 reused reference
+B,optimized_dae,20,mae,3,0.3621917204197611,0.016141926720795348,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,683,exp01/03 reused reference
+B,optimized_dae,30,rmse,3,0.7328605496119668,0.08885935198722417,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,697,exp04 new
+B,optimized_dae,30,mae,3,0.37235777420333394,0.017251172205722195,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,698,exp04 new
+B,optimized_dae,40,rmse,3,0.7380815477265704,0.07398072413597784,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,712,exp04 new
+B,optimized_dae,40,mae,3,0.38565252362794017,0.018151158374047058,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,713,exp04 new
+B,optimized_dae,50,rmse,3,0.7489157409859465,0.06541259330953658,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,727,exp04 new
+B,optimized_dae,50,mae,3,0.40248952577642355,0.016834788624071974,test,seed arithmetic mean and sample SD,results/exp04_mcar_robustness/metrics_summary.csv,728,exp04 new

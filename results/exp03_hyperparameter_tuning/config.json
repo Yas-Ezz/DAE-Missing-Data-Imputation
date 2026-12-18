@@ -1,0 +1,154 @@
+{
+  "config": {
+    "exp02_dir": "results/exp02_dae_architectures",
+    "output_dir": "results/exp03_hyperparameter_tuning",
+    "screen_budget_per_protocol": 16,
+    "workers": 4,
+    "search_seed": 2026,
+    "tie_tolerance": 0.0001,
+    "corruption_rates": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "screen_epochs": 150,
+    "screen_patience": 15,
+    "pilot": {
+      "train_rows": 1500,
+      "validation_rows": 350,
+      "max_epochs": 3,
+      "patience": 2
+    },
+    "space": {
+      "learning_rate": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "batch_size": [
+        64,
+        128,
+        256
+      ],
+      "dropout": [
+        0,
+        0.1,
+        0.2
+      ],
+      "weight_decay": [
+        0,
+        0.0001,
+        0.001
+      ],
+      "activation": [
+        "ReLU",
+        "LeakyReLU",
+        "Tanh"
+      ],
+      "hidden": [
+        [
+          30,
+          37,
+          44,
+          37,
+          30
+        ],
+        [
+          64,
+          128,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ]
+    }
+  },
+  "mode": "full",
+  "torch": "2.7.1+cpu",
+  "exp02_config_sha256": "1393ac8d701dea32c0c571128c83a90a10363929a99b4d9a94b5864a45e2798c",
+  "exp02_validation_sha256": "27f1ec2d46e30339bb768e6a0638d3478a2464df947b051c2a975b3e0d33036c",
+  "inputs": [
+    {
+      "seed": 42,
+      "sizes": {
+        "train": 21000,
+        "validation": 4500,
+        "test": 4500
+      },
+      "row_index_overlap": 0,
+      "exact_group_overlap": 0,
+      "split_hashes": {
+        "train": "b2b524d253a4642e4cce11de7d698ab9f448fdad2bd505376d21136bec7ec79a",
+        "validation": "367c9760bec88902f5399494120eadfb52672dfd65330d9404bdd372de249274",
+        "test": "7a95ad7e3fd0b3a146e9fe7565e3286bd6fddfe297b43c19310674ad6dc92093"
+      },
+      "mask_hashes": {
+        "train": "e8b9b46087279f6ca57b223c4ab539e090263836a2bf4f9c2e9106e021eacfc0",
+        "validation": "e31fca29ca45812adeae45f5cec602309f5ad58254608ff150293f0be3d27765",
+        "test": "8d93996bc6ea86133c13286676e59de9dd054349bbb1e83f25e65f1be16a6849"
+      },
+      "missing_pct": {
+        "train": 19.940786749482402,
+        "validation": 19.92367149758454,
+        "test": 19.828985507246376
+      }
+    },
+    {
+      "seed": 123,
+      "sizes": {
+        "train": 21000,
+        "validation": 4500,
+        "test": 4500
+      },
+      "row_index_overlap": 0,
+      "exact_group_overlap": 0,
+      "split_hashes": {
+        "train": "fab8717e8151b66c6bde2278ea26005ee265ed570f1cccc87d9c149c147609b8",
+        "validation": "d280349becfc1e459231e5ff30b0141fabbd14cee3864636710551ef9e4abe5d",
+        "test": "a2d544785bfab1ed01149c06137bbb4e274d1311269d9808ffc0fc99ecde9e12"
+      },
+      "mask_hashes": {
+        "train": "da0ebad139ad958a978f3168c882d79f31c4219f509cfe331326fdf83d8d1253",
+        "validation": "d99d11da247fb264fb6348e7973c0ad4cb848da272d29105fc4bf57b10c845ce",
+        "test": "05e8932f6aca3bb18b39db1c194332b9eeee9b4ce98ff563dd208594e31004e1"
+      },
+      "missing_pct": {
+        "train": 19.994824016563147,
+        "validation": 19.89951690821256,
+        "test": 19.935265700483093
+      }
+    },
+    {
+      "seed": 2026,
+      "sizes": {
+        "train": 21000,
+        "validation": 4500,
+        "test": 4500
+      },
+      "row_index_overlap": 0,
+      "exact_group_overlap": 0,
+      "split_hashes": {
+        "train": "9a8f1fcb4f552147b1ea19f2842a6b52cc87c2c69ba5d5ea9164ca0e5e438648",
+        "validation": "1fa34f2e83248fe53bf32b27d9786d3ecd8e8327932e9314e69fe7d332162eee",
+        "test": "8be3c7d8f778be15c28108327bb88775f2c095335442d777a5e6bc026c10d780"
+      },
+      "mask_hashes": {
+        "train": "1dca87dfb4b22866c11c7b567aef9342fb4a38d0dd4df9df6f4e6719a9912f5a",
+        "validation": "29b6e361e0751bd4cf65565597fac9682eab69fef22a50529dda8235eaf5088a",
+        "test": "2cbe02b37c62e0b512d8434f689ec0e6d9134fcc3ad2a503931e8965e6b765b8"
+      },
+      "missing_pct": {
+        "train": 19.948447204968943,
+        "validation": 20.093719806763286,
+        "test": 20.018357487922707
+      }
+    }
+  ],
+  "sources": {
+    "exp03_hyperparameter_tuning.py": "d73b6d4125de67dd1acbddfa0f15484bc35a3cd00dbd25c2bfb9d72b06ed5ba5",
+    "exp03_inputs.py": "3115a1f6b640faf23f36042e7f32cbf28687882497820a5cd44c4af272a54c05",
+    "exp03_training.py": "628f6f0356b5a86235c0e9912911af852cf5018be22086d29ddf0967f90de392"
+  }
+}

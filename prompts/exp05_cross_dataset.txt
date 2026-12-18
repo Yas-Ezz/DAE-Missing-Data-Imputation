@@ -1,0 +1,493 @@
+# Milestone 3B — Experiment 05: Cross-Dataset Evaluation
+
+Continue the existing Missing Data Imputation Using Denoising Autoencoders university research project.
+
+## 1. Current project status
+
+The project foundation and exp01–exp04 are completed.
+
+Exp04 verified:
+- 44 automated tests passed.
+- 150 primary fixed-training evaluations.
+- 12 secondary rate-adapted training runs and evaluations.
+- 162 verified prediction archives.
+- 5,017,356 verified masked entries.
+- All historical 20% predictions reproduced exactly.
+- Previous experiments preserved.
+
+The optimized DAE's relative RMSE advantage over the iterative forest increased across the 10–50% MCAR grid in both protocols.
+
+H2 is partially supported because the winner depends on the metric, missingness rate and competitor.
+
+Your task is to implement and execute exp05_cross_dataset only.
+
+Read the existing source modules, configurations, research plan, evaluation protocol, exp03 frozen selections, exp04 results and Gas Sensor foundation verification before making changes.
+
+## 2. Preserve existing work
+
+- Do not overwrite exp01–exp04 results.
+- Do not modify archived original research artifacts.
+- Reuse the current Python 3.11.9 and CPU PyTorch environment.
+- Do not reinstall dependencies unnecessarily.
+- Do not fabricate results.
+- Do not publish or push anything to GitHub.
+- Do not draft the final academic paper.
+- Save this exact prompt as `prompts/exp05_cross_dataset.txt`.
+
+## 3. Research objectives
+
+Investigate:
+- Whether the optimized DAE transfers successfully to higher-dimensional continuous tabular data.
+- Whether its relative advantage over classical imputers differs between Credit Card and Gas Sensor.
+- Whether the DAE remains robust as missingness increases.
+- Whether its inference efficiency remains competitive at higher dimensionality.
+- Whether temporal sensor drift affects reconstruction performance.
+
+H3 must remain an open hypothesis.
+
+Do not attribute all differences between the two datasets to dimensionality alone.
+
+## 4. Dataset preparation
+
+Use the locally acquired UCI Gas Sensor Array Drift dataset.
+
+Expected dimensions:
+- 13,910 rows.
+- 128 continuous predictive features.
+- Ten chronological batches.
+
+Reuse the existing verified loader.
+
+Verify:
+- Dataset checksum.
+- Feature ordering.
+- Batch identifiers.
+- Batch sizes.
+- Finite feature values.
+- Duplicate predictor rows.
+
+Exclude gas-class targets and batch identifiers from model inputs.
+
+Retain batch identifiers separately for temporal splitting and batch-level evaluation.
+
+Document the dataset characteristics and differences from Credit Card.
+
+## 5. Primary random-split protocol
+
+Use the existing verified Gas Sensor 70/15/15 splitting strategy, unless a demonstrated issue requires correction.
+
+Use seeds:
+- 42.
+- 123.
+- 2026.
+
+Verify disjoint row indices and duplicate-group integrity.
+
+Use:
+- Protocol A: complete training data.
+- Protocol B: fixed 20% MCAR training unavailability.
+
+For Protocol B, fit preprocessing using originally available training entries only.
+
+Fit scaling transformations exclusively on training data.
+
+Never expose unavailable training values to model fitting or DAE supervision.
+
+Save split indices, preprocessing statistics and fingerprints.
+
+## 6. Secondary chronological protocol
+
+Inspect the sizes of all ten batches before training.
+
+Predefine a chronological allocation consisting of contiguous earlier training batches, later validation batches and final test batches.
+
+Aim for reasonable sample counts rather than forcing exact 70/15/15 ratios.
+
+Do not choose batch boundaries based on model performance.
+
+Document:
+- Batch allocation.
+- Actual partition sizes.
+- Feature distribution differences between partitions.
+- Absence of temporal overlap.
+- Reasons for the chosen boundaries.
+
+Fit preprocessing exclusively on the earlier training batches.
+
+Use the same chronological split for all competing models.
+
+The three seeds may control corruption, model initialization and other stochastic processes without changing the chronological batch boundaries.
+
+Prioritize Protocol A at 20% and 50% MCAR for the chronological sensitivity experiment.
+
+Expand to Protocol B only if computationally feasible within the predefined budget.
+
+Keep chronological and random-split results separate.
+
+## 7. Paired missingness masks
+
+For the primary random-split benchmark, evaluate:
+- 10% MCAR.
+- 20% MCAR.
+- 30% MCAR.
+- 40% MCAR.
+- 50% MCAR.
+
+Generate reproducible nested validation and test masks.
+
+Reuse existing Gas Sensor foundation masks where compatible with the frozen experimental inputs. Otherwise generate new deterministic masks and document the reason.
+
+All competing models must receive identical masks.
+
+Both training protocols must share the same validation and test masks.
+
+Record requested and achieved missingness, fingerprints and missing-cell counts.
+
+Keep Protocol B training availability fixed across the entire test missingness sweep.
+
+Generate masks before examining model results.
+
+## 8. Classical baselines
+
+Implement the same four classical baseline categories used in exp04:
+1. Mean.
+2. KNN.
+3. Iterative Bayes.
+4. Iterative forest.
+
+Reuse the exp01 frozen baseline settings as the primary transfer configuration.
+
+For KNN, use the selected ten-neighbor configuration.
+
+For iterative Bayes, retain the BayesianRidge estimator and documented iteration settings.
+
+For iterative forest, retain the documented bounded numeric random-forest imputer settings:
+- Eight trees.
+- Maximum depth six.
+- Minimum five samples per leaf.
+- Two imputation rounds.
+- One worker per estimator.
+
+Verify these settings against the existing manifests.
+
+Do not describe this method as an exact implementation of MissForest.
+
+Fit or restore each classical model once per seed and protocol, then evaluate all five missingness rates.
+
+Do not fit on validation or test data.
+
+Record convergence warnings and actual iteration counts.
+
+If dimensionality makes a configuration computationally infeasible, report the issue instead of silently weakening that method.
+
+## 9. High-dimensional DAE adaptation
+
+Preserve the optimized architecture's design principles:
+- Explicit observation mask.
+- Overcomplete representation.
+- ReLU hidden layers.
+- Linear output.
+- Hybrid reconstruction objective with alpha = 0.8.
+- Adam optimizer.
+
+Proposed primary architecture:
+
+256 → 256 → 512 → 256 → 128
+
+The 256-dimensional input concatenates 128 standardized feature values and 128 mask values.
+
+Also evaluate a compact candidate:
+
+256 → 128 → 256 → 128 → 128
+
+Record exact trainable parameter counts.
+
+Do not copy the Credit Card input/output dimensions directly.
+
+Use the exp03 protocol-specific optimizer, batch size, dropout and weight decay settings as starting settings.
+
+Retain:
+- 150 maximum epochs.
+- Patience 15.
+- 20% dynamic corruption.
+
+Protocol B must exclude originally unavailable targets from every component of the hybrid loss.
+
+## 10. Bounded validation-only architecture selection
+
+Compare the two predefined Gas Sensor architectures using 20% MCAR validation masks.
+
+Evaluate both architectures across all three seeds and both protocols.
+
+Expected maximum: 12 architecture training runs for primary selection.
+
+Use validation masked RMSE to select one architecture per protocol.
+
+Do not perform another broad hyperparameter search.
+
+If a small pilot identifies an actual numerical or resource problem, document the issue and any necessary adaptation before full training.
+
+Freeze selected configurations and checkpoint metadata before opening test metrics.
+
+Do not select a configuration using historical Credit Card test scores or Gas Sensor test results.
+
+## 11. Primary fixed-training benchmark
+
+Evaluate:
+- Mean.
+- KNN.
+- Iterative Bayes.
+- Iterative forest.
+- Validation-selected optimized DAE.
+
+Use five MCAR missingness rates, three seeds and both training protocols.
+
+Expected primary workload:
+
+5 models × 5 missingness rates × 3 seeds × 2 protocols = 150 evaluations.
+
+Use the selected DAE checkpoints at every test rate without retraining.
+
+This must be comparable to exp04's fixed-training benchmark.
+
+Keep validation-only architecture selection results separate from held-out evaluation.
+
+## 12. Chronological sensitivity evaluation
+
+Use the predefined chronological batch split.
+
+Train the selected architecture using only the earlier training batches.
+
+Reuse the selected hyperparameters and classical baseline settings without further broad tuning.
+
+Evaluate all five models at 20% and 50% MCAR, prioritizing Protocol A and all three seeds.
+
+Use the chronological validation batches exclusively for early stopping.
+
+Save aggregate and individual test-batch results.
+
+Compare random-split and chronological-split behavior cautiously because the training distributions and partition sizes differ.
+
+Do not attribute all performance degradation to sensor drift without additional supporting analysis.
+
+## 13. Optional controlled dimensionality analysis
+
+A cross-dataset comparison alone cannot isolate dimensionality.
+
+If computationally feasible, add a small controlled feature-subset sensitivity analysis on Gas Sensor.
+
+Use predetermined feature counts such as:
+- 23.
+- 64.
+- 128.
+
+Select feature subsets using documented random seeds or domain-defined feature groups before observing results.
+
+Retain consistent rows and compatible paired masks across dimensions.
+
+Prioritize the DAE and iterative forest at 20% and 50% MCAR under Protocol A.
+
+Use all three seeds for any completed comparisons.
+
+Treat this analysis as secondary and exploratory because changing feature subsets also changes available feature relationships.
+
+If the computational budget is insufficient, omit this optional analysis and document the limitation.
+
+Do not compromise the main cross-dataset or chronological benchmark to complete it.
+
+## 14. Evaluation metrics
+
+Use the existing masked evaluation framework.
+
+Report:
+- Standardized masked RMSE.
+- Standardized masked MAE.
+- Per-feature standardized errors.
+- Per-feature raw-scale errors.
+- Actual missingness.
+- Training or fitting time.
+- Inference time.
+- Model parameter counts.
+- Convergence and early stopping.
+- Split and mask fingerprints.
+
+Gas Sensor has continuous features, so categorical and ordinal metrics are not applicable. Do not generate artificial category accuracy results.
+
+Aggregate across three seeds using mean and sample standard deviation.
+
+Compute paired differences within each dataset, training protocol, split strategy and missingness rate.
+
+## 15. Cross-dataset analysis
+
+Compare the Gas Sensor results against the frozen Credit Card exp04 results.
+
+Investigate:
+- Model rankings.
+- DAE relative RMSE and MAE advantage over the forest.
+- Relative performance against the strongest measured classical baseline.
+- Error degradation from 10% to 50%.
+- Normalized area under the missingness-error curve.
+- Accuracy versus inference efficiency.
+- Complete versus incomplete training behavior.
+
+Use relative improvements and model rankings as the principal cross-dataset comparisons.
+
+Standardized errors can still depend on feature distributions and task difficulty.
+
+Do not claim a causal dimensionality effect from the two datasets alone.
+
+Do not describe Gas Sensor test results as direct zero-shot transfer, because the models are trained on Gas Sensor training data.
+
+## 16. Computational budget
+
+Use the existing CPU environment.
+
+Run a lightweight pilot before full training.
+
+Inspect:
+- Peak process memory.
+- Classical fitting and inference times.
+- Wider DAE training runtime.
+- CPU thread settings.
+
+Avoid memory and thread oversubscription.
+
+Use incremental checkpointing and resumable execution.
+
+Do not rerun completed configurations unnecessarily.
+
+Benchmark inference under comparable timing boundaries and document the difference in dataset dimensions.
+
+Prioritize the workload in this order:
+1. Primary architecture selection.
+2. Primary 150-evaluation benchmark.
+3. Chronological Protocol A sensitivity.
+4. Chronological Protocol B if feasible.
+5. Optional dimensionality sensitivity.
+
+Do not silently reduce the final dataset size or number of seeds.
+
+If interrupted by usage limits, leave a complete manifest of finished and pending configurations.
+
+## 17. Repository deliverables
+
+Create:
+- `src/experiments/exp05_cross_dataset.py`
+- `configs/exp05_cross_dataset.yaml`
+- `notebooks/exp05_cross_dataset.ipynb`
+- Exp05 analysis module.
+- Exp05 figure generation module.
+- Exp05 integrity verifier.
+- Appropriate regression tests.
+
+Save results in:
+
+`results/exp05_cross_dataset/`
+
+Include:
+- Dataset metadata.
+- Split and mask manifests.
+- Validation architecture comparison.
+- Frozen selection manifest.
+- Metrics per seed.
+- Aggregate metrics.
+- Per-feature errors.
+- Batch-level errors.
+- Cross-dataset relative comparisons.
+- Robustness area summaries.
+- Runtime summaries.
+- Checkpoints.
+- Prediction archives.
+- Training histories.
+- Logs.
+- Run manifest.
+- Integrity report.
+
+Keep large or sensitive artifacts excluded from Git where appropriate.
+
+Provide pilot, full and resume CLI options.
+
+## 18. Figures and notebook
+
+Generate publication-quality figures from actual results:
+1. Gas Sensor RMSE versus MCAR rate.
+2. Gas Sensor MAE versus MCAR rate.
+3. Cross-dataset DAE versus forest relative improvement.
+4. Gas Sensor validation architecture comparison.
+5. Cross-dataset robustness-area comparison.
+6. Random versus chronological split comparison.
+7. Batch-level reconstruction errors.
+8. Accuracy versus inference efficiency.
+9. Controlled dimensionality analysis, if executed.
+
+Use readable IEEE-compatible figure sizes.
+
+Save PNG and PDF versions.
+
+The notebook must contain executed outputs and distinguish validation, primary test and secondary sensitivity results.
+
+## 19. Tests and integrity
+
+Run all existing automated tests.
+
+Add tests verifying:
+- Dimension-dependent model shapes.
+- Gas Sensor feature and target exclusion.
+- Chronological batch separation.
+- Training-only preprocessing.
+- Paired masks.
+- Protocol B target exclusion.
+- Observed-value preservation.
+- Continuous-only metric calculation.
+- Validation-only architecture selection.
+- Checkpoint reuse and resume.
+- Prediction metric reproduction.
+
+Independently verify saved prediction artifacts and configuration fingerprints.
+
+Verify exp01–exp04 remain unchanged.
+
+## 20. Documentation
+
+Update:
+- README experiment mapping.
+- Research plan.
+- Evaluation protocol.
+- Prompt log.
+- Execution instructions.
+
+Document the distinction between random and chronological evaluation.
+
+Document whether optional controlled dimensionality analysis was completed.
+
+Explain the limitations of cross-dataset conclusions.
+
+Do not draft the final academic paper.
+
+## 21. Completion report
+
+Provide:
+1. Automated test results.
+2. Pilot runtime and memory assessment.
+3. Gas Sensor dataset characteristics.
+4. Random and chronological partition sizes.
+5. Validation architecture comparison.
+6. Selected architecture and parameter counts.
+7. Completed training and evaluation counts.
+8. Full RMSE and MAE tables across missingness rates.
+9. Mean and sample standard deviation.
+10. DAE versus classical paired comparisons.
+11. Cross-dataset relative performance.
+12. Robustness-area results.
+13. Chronological sensitivity and batch-level findings.
+14. Controlled dimensionality results, if executed.
+15. Training and inference runtimes.
+16. Generated files and figures.
+17. Integrity verification.
+18. Remaining limitations.
+19. Assessment of H3.
+20. Recommended next steps for exp06.
+
+Report actual measured results only.
+
+Stop after exp05. Do not start MAR evaluation or ReMasker integration.

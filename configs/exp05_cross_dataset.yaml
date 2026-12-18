@@ -1,0 +1,21 @@
+{
+  "raw_dir": "data/raw",
+  "foundation": "results/foundation_real_data/verification.json",
+  "foundation_processed": "data/processed/gas_sensor",
+  "exp01_dir": "results/exp01_classical_baselines",
+  "exp03_dir": "results/exp03_hyperparameter_tuning",
+  "exp04_dir": "results/exp04_mcar_robustness",
+  "output_dir": "results/exp05_cross_dataset",
+  "seeds": [42, 123, 2026],
+  "rates": [10, 20, 30, 40, 50],
+  "chrono_batches": {"train": [1, 2, 3, 4, 5, 6], "validation": [7, 8], "test": [9, 10]},
+  "chrono_rates": [20, 50],
+  "chrono_protocols": ["A"],
+  "architectures": {"wide": [256, 256, 512, 256, 128], "compact": [256, 128, 256, 128, 128]},
+  "mask_namespace": 505,
+  "workers": 4,
+  "timing_repeats": 2,
+  "warmup_rows": 128,
+  "pilot": {"train_rows": 1000, "validation_rows": 256, "test_rows": 256, "epochs": 3}
+}
+
